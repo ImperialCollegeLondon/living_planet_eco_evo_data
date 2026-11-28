@@ -1352,11 +1352,11 @@ checksum = "md5:1410f91d9ac052c15c6eea3bc1c89672"
 
 [[package]]
 name = "posterior"
-version = "1.8.0"
+version = "1.8.1"
 source = "cran"
-raw_version = "1.8.0"
-url = "https://cran.r-project.org/src/contrib/posterior_1.8.0.tar.gz"
-checksum = "md5:f73464f53085dce71cafbc3ba73c823a"
+raw_version = "1.8.1"
+url = "https://cran.r-project.org/src/contrib/posterior_1.8.1.tar.gz"
+checksum = "md5:18d56f31cc6520707fcdaffa81c9ddf9"
 requires = [
     "abind",
     "checkmate",

@@ -118,18 +118,6 @@ url = "https://cran.r-project.org/src/contrib/Rcpp_1.1.2.tar.gz"
 checksum = "md5:353d35176db9c570705a0a324c06fdca"
 
 [[package]]
-name = "RcppArmadillo"
-version = "15.8.0-4.1"
-source = "cran"
-raw_version = "15.8.0-1"
-url = "https://cran.r-project.org/src/contrib/RcppArmadillo_15.8.0-1.tar.gz"
-checksum = "md5:adbd9d64fc6f9b5a423fa82738d2d442"
-requires = [
-    "Rcpp",
-    "Rcpp",
-]
-
-[[package]]
 name = "RcppEigen"
 version = "0.3.4-4.0.2"
 source = "cran"
@@ -223,6 +211,28 @@ source = "cran"
 raw_version = "0.1-6"
 url = "https://cran.r-project.org/src/contrib/base64enc_0.1-6.tar.gz"
 checksum = "md5:2c4ecc969451a673ee05eb2e725fcbaf"
+
+[[package]]
+name = "bayesplot"
+version = "1.17.0"
+source = "cran"
+raw_version = "1.17.0"
+url = "https://cran.r-project.org/src/contrib/bayesplot_1.17.0.tar.gz"
+checksum = "md5:4b2cac5c9d43888dfa611009e8fc1e15"
+requires = [
+    "dplyr",
+    "ggdist",
+    "ggplot2",
+    "ggridges",
+    "glue",
+    "lifecycle",
+    "posterior",
+    "reshape2",
+    "rlang",
+    "tibble",
+    "tidyr",
+    "tidyselect",
+]
 
 [[package]]
 name = "birdnetR"
@@ -430,23 +440,20 @@ requires = [
 name = "ctrest"
 version = "0.0.0-4.9000"
 source = "github"
-url = "https://api.github.com/repos/YoshihiroNakashima/ctrest/tarball/1b79fed7720f1710c3f84ced0fe8487624559823"
-checksum = "git:1b79fed7720f1710c3f84ced0fe8487624559823"
+url = "https://api.github.com/repos/YoshihiroNakashima/ctrest/tarball/e199848d954a8ece6caf1fc60354f12486eda84e"
+checksum = "git:e199848d954a8ece6caf1fc60354f12486eda84e"
 requires = [
     "dplyr",
     "tidyr",
     "purrr",
     "stringr",
     "ggplot2",
-    "magrittr",
     "nimble",
     "lubridate",
     "activity",
-    "extraDistr",
     "MCMCvis",
     "coda",
     "tibble",
-    "gtools",
     "rlang",
 ]
 
@@ -605,19 +612,6 @@ url = "https://cran.r-project.org/src/contrib/evaluate_1.0.5.tar.gz"
 checksum = "md5:64d96fee3845fd96d1eafaba37adf00e"
 
 [[package]]
-name = "extraDistr"
-version = "1.10.0-4.5"
-source = "cran"
-raw_version = "1.10.0.5"
-url = "https://cran.r-project.org/src/contrib/extraDistr_1.10.0.5.tar.gz"
-checksum = "md5:5e6afa82902974987687899eac40cf9a"
-requires = [
-    "Rcpp",
-    "Rcpp",
-    "RcppArmadillo",
-]
-
-[[package]]
 name = "fansi"
 version = "1.0.7"
 source = "cran"
@@ -686,6 +680,30 @@ requires = [
 ]
 
 [[package]]
+name = "ggdist"
+version = "3.3.3"
+source = "cran"
+raw_version = "3.3.3"
+url = "https://cran.r-project.org/src/contrib/ggdist_3.3.3.tar.gz"
+checksum = "md5:a86ba0cdc1040b4a5f2331b38b9c27fb"
+requires = [
+    "ggplot2",
+    "scales",
+    "rlang",
+    "cli",
+    "tibble",
+    "vctrs",
+    "withr",
+    "glue",
+    "gtable",
+    "distributional",
+    "numDeriv",
+    "quadprog",
+    "Rcpp",
+    "Rcpp",
+]
+
+[[package]]
 name = "ggplot2"
 version = "4.0.4"
 source = "cran"
@@ -701,6 +719,19 @@ requires = [
     "S7",
     "scales",
     "vctrs",
+    "withr",
+]
+
+[[package]]
+name = "ggridges"
+version = "0.5.7"
+source = "cran"
+raw_version = "0.5.7"
+url = "https://cran.r-project.org/src/contrib/ggridges_0.5.7.tar.gz"
+checksum = "md5:9996e462bbbd47b7e93ef634657d9cbd"
+requires = [
+    "ggplot2",
+    "scales",
     "withr",
 ]
 
@@ -768,14 +799,6 @@ requires = [
     "lifecycle",
     "rlang",
 ]
-
-[[package]]
-name = "gtools"
-version = "3.9.5"
-source = "cran"
-raw_version = "3.9.5"
-url = "https://cran.r-project.org/src/contrib/gtools_3.9.5.tar.gz"
-checksum = "md5:6d7837a6d8b8019e16a7c9eb567899db"
 
 [[package]]
 name = "here"
@@ -1343,6 +1366,18 @@ requires = [
 ]
 
 [[package]]
+name = "plyr"
+version = "1.8.9"
+source = "cran"
+raw_version = "1.8.9"
+url = "https://cran.r-project.org/src/contrib/plyr_1.8.9.tar.gz"
+checksum = "md5:5a8b129534abace172059ecc5c0b5072"
+requires = [
+    "Rcpp",
+    "Rcpp",
+]
+
+[[package]]
 name = "png"
 version = "0.1.9"
 source = "cran"
@@ -1482,6 +1517,14 @@ requires = [
 ]
 
 [[package]]
+name = "quadprog"
+version = "1.5.8"
+source = "cran"
+raw_version = "1.5-8"
+url = "https://cran.r-project.org/src/contrib/quadprog_1.5-8.tar.gz"
+checksum = "md5:4483c9a4606a3a19da46fa68f02c8486"
+
+[[package]]
 name = "ragg"
 version = "1.5.2"
 source = "cran"
@@ -1583,6 +1626,20 @@ requires = [
     "base64enc",
 ]
 dev = true
+
+[[package]]
+name = "reshape2"
+version = "1.4.5"
+source = "cran"
+raw_version = "1.4.5"
+url = "https://cran.r-project.org/src/contrib/reshape2_1.4.5.tar.gz"
+checksum = "md5:2b99f857c715d1ebca9416e8b4dd51c2"
+requires = [
+    "plyr",
+    "Rcpp",
+    "stringr",
+    "Rcpp",
+]
 
 [[package]]
 name = "reticulate"

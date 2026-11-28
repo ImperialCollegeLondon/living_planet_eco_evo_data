@@ -3,6 +3,7 @@ name = "living_planet_eco_evo_data_uvr"
 r_version = "4.6.1"
 
 [dependencies]
+bayesplot = "*"
 birdnetR = "*"
 devtools = "*"
 dplyr = "*"
@@ -20,7 +21,7 @@ tuneR = "*"
 
 [dependencies.ctrest]
 git = "YoshihiroNakashima/ctrest"
-rev = "v1.0"
+rev = "e199848"
 
 [dev-dependencies]
 IRkernel = "*"

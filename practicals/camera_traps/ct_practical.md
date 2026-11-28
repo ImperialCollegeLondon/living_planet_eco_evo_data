@@ -70,7 +70,7 @@ install the software.
 # install.packages("ggplot2")
 # # Used to install the ctrest package from github
 # install.packages("pak")
-# pak::pak("YoshihiroNakashima/ctrest@v1.0")
+# pak::pak("YoshihiroNakashima/ctrest@e199848d")
 
 library(ctrest)
 library(dplyr)
@@ -96,7 +96,7 @@ filenames to contain the plot, date and time of the detection, such as:
 `PLOT113__2026-07-20__11-29-46(1).AVI`
 
 These filenames are unique, which makes downstream data analysis much easier, instead of
-just having mutiple files named, for example, "IMG_001.AVI", which camera traps default
+just having multiple files named, for example, "IMG_001.AVI", which camera traps default
 to.
 
 The preprocessing also read in all the filenames and put them in a dataframe that will
@@ -131,6 +131,18 @@ The key advantage is that **individual animals do not need to be recognised**, o
 capture-recapture models rely. While this is feasible for some species with clear
 individual markings (think of leopards or tigers), it is pretty tricky for species in
 which individual recognition is not reliable (foxes or rabbits).
+
+:::{admonition} GitHub packages
+:class: warning
+
+You might have noticed that the `ctrest` package is installed from GitHub. If you are
+familiar with GitHub and versioning, you might also have noticed that we have not even
+installed a specific version of the package, but a specific commit (`e199848d`). In an
+ideal world, `ctrest` would all be packaged up neatly and submitted to CRAN, but it is
+often the case that the packaging of code for new methods lags a bit behind the
+scientific development.
+
+:::
 
 ## Identifying species in the videos
 
@@ -399,7 +411,7 @@ species with fewer detections, such as foxes. (This code may take a few minutes 
 result_multi <- bayes_rest_multi(
     formula_stay = Stay ~ 1,
     formula_density = ~1,
-    formula_enter = ~1,
+    # formula_enter = ~1,
     station_effort_data = station_effort_rest,
     stay_data = stay_data,
     activity_data = activity_data,
@@ -407,7 +419,7 @@ result_multi <- bayes_rest_multi(
     stay_family = "lognormal",
     C = 10,
     focal_area = 3.125,
-    iter = 1000,
+    iter = 10000,
     warmup = 1000,
     chains = 4,
     thin = 4,
@@ -481,3 +493,7 @@ species' activity patterns?
     give the image files unique names and generate the template for collecting detection
     data.
 [^2]: In the [statistical sense](https://en.wikipedia.org/wiki/Censoring_(statistics)).
+
+```{code-cell} r
+
+```

@@ -117,7 +117,7 @@ install.packages("ggplot2")
 
 # Install the ctrest packages directly from github
 install.packages("pak")
-pak::pak("YoshihiroNakashima/ctrest@v1.0")
+pak::pak("YoshihiroNakashima/ctrest@e199848d")
 ```
 
 ### Bioinformatics practicals

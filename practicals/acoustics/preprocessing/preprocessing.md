@@ -80,7 +80,8 @@ This is a bit finicky. Using the script requires:
   token](https://developer.box.com/guides/authentication/tokens/developer-tokens) that
   is used to grant programmatic access to your files. These only last for an hour, so
   the job needs to be submitted quickly. There are more complex authentication options
-  that auto refresh access tokens, but they need central approval.
+  that auto refresh access tokens, but they need central approval. It is only
+  short-lived but do not commit the file to GitHub once it has the token!
 * The folder ID number for the root directory containing the site directories. This is
   fairly straightforward as it is in the URL when you look at the directory (e.g.
   `https://imperialcollegelondon.app.box.com/folder/437155837291` --> "437155837291").

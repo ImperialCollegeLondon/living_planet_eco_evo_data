@@ -356,11 +356,11 @@ A few variables of interest:
 result_rest <- bayes_rest(
     formula_stay = Stay ~ 1,
     formula_density = ~1, # density model (no LHS)
-    # formula_enter = ~1, # required argument; ignored for REST
+    formula_enter = ~1, # required argument; ignored for REST
     station_effort_data = station_effort_rest,
     stay_data = stay_data,
     activity_data = activity_data,
-    # random_effect_stay = NULL,
+    random_effect_stay = NULL,
     activity_estimation = "mixture", # "kernel" or "mixture"
     bw_adj = 1.0, # bandwidth adjustment for kernel estimation
     stay_family = "lognormal", # from bayes_stay_selection output
@@ -421,7 +421,7 @@ species with fewer detections, such as foxes. (This code may take a few minutes 
 result_multi <- bayes_rest_multi(
     formula_stay = Stay ~ 1,
     formula_density = ~1,
-    # formula_enter = ~1,
+    formula_enter = ~1,
     station_effort_data = station_effort_rest,
     stay_data = stay_data,
     activity_data = activity_data,
@@ -447,16 +447,13 @@ looked at earlier in the practical. First, we extract the density estimates from
 model output and combine them with the detection counts:
 
 ```{code-cell} r
-# Find the posterior summary table in the model output
-est <- Filter(
-    function(x) is.data.frame(x) && any(grepl("^density\\[", x$Variable)),
-    result_multi
-)[[1]]
-
-# Keep the density estimate for each species
-density_est <- est %>%
-    filter(grepl("^density\\[", Variable)) %>%
-    select(Species, mean, lower, upper)
+# Extract the density parameter estimates from the
+# posterior summary table in the model output
+density_est <- subset(
+    result_multi$summary_result,
+    select=c("Species", "mean", "lower", "upper"),
+    subset=grepl('density', Variable)
+)
 
 # Combine with the number of detections per species, and express
 # both as a share of the total
@@ -503,7 +500,3 @@ species' activity patterns?
     give the image files unique names and generate the template for collecting detection
     data.
 [^2]: In the [statistical sense](https://en.wikipedia.org/wiki/Censoring_(statistics)).
-
-```{code-cell} r
-
-```

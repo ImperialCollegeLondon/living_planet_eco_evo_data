@@ -25,7 +25,7 @@ from pathlib import Path
 import pandas as pd
 from birdnet_analyzer import analyze
 
-ROOT_DIRECTORY = Path("/rds/general/users/dorme/acoustics_2026")
+ROOT_DIRECTORY = Path("/rds/general/user/dorme/acoustics_2026")
 
 
 def analyse_directory():

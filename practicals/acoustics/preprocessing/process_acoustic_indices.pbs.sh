@@ -11,7 +11,7 @@
 #PBS -lwalltime=24:00:00
 #PBS -J 1-13
 #PBS -j oe
-#PBS -o /rds/general/users/dorme/acoustics_2026/outputs/acoustic_indices_^array_index^.out
+#PBS -o /rds/general/user/dorme/acoustics_2026/outputs/acoustic_indices_^array_index^.out
 
 # Activate the conda environment containing the configured R environment
 eval "$(~/miniforge3/bin/conda shell.bash hook)"
@@ -23,7 +23,7 @@ echo -e "In PBS.SH and running"
 date
 
 # Run the acoustic indices R script
-Rscript --vanilla /rds/general/users/dorme/acoustics_2026/process_acoustic_indices.R
+Rscript --vanilla /rds/general/user/dorme/acoustics_2026/process_acoustic_indices.R
 
 # Echo the end time and deactivate the conda acoustics environment
 date

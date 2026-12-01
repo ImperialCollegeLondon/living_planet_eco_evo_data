@@ -11,11 +11,11 @@ checksum = "md5:4b82aea7c6223ea0048c3edbe1a2caa0"
 
 [[package]]
 name = "DBI"
-version = "1.3.0"
+version = "1.4.0"
 source = "cran"
-raw_version = "1.3.0"
-url = "https://cran.r-project.org/src/contrib/DBI_1.3.0.tar.gz"
-checksum = "md5:ce5e3153cc7395a2aac452db1099d003"
+raw_version = "1.4.0"
+url = "https://cran.r-project.org/src/contrib/DBI_1.4.0.tar.gz"
+checksum = "md5:ef3752140770dafc063a8fbd35ee18f8"
 
 [[package]]
 name = "IRdisplay"
@@ -1210,6 +1210,20 @@ checksum = "md5:4c90a780fe0e9d65448a28a06568dbd0"
 requires = ["askpass"]
 
 [[package]]
+name = "openxlsx"
+version = "4.2.9"
+source = "cran"
+raw_version = "4.2.9"
+url = "https://cran.r-project.org/src/contrib/openxlsx_4.2.9.tar.gz"
+checksum = "md5:5ec13f0bbd0b5fae4c385cb9810c35f7"
+requires = [
+    "Rcpp",
+    "stringi",
+    "zip",
+    "Rcpp",
+]
+
+[[package]]
 name = "otel"
 version = "0.3.0"
 source = "cran"
@@ -1691,11 +1705,11 @@ requires = [
 
 [[package]]
 name = "roxygen2"
-version = "8.1.1"
+version = "8.1.2"
 source = "cran"
-raw_version = "8.1.1"
-url = "https://cran.r-project.org/src/contrib/roxygen2_8.1.1.tar.gz"
-checksum = "md5:9c8666c36cdff91561fa7176dae67c98"
+raw_version = "8.1.2"
+url = "https://cran.r-project.org/src/contrib/roxygen2_8.1.2.tar.gz"
+checksum = "md5:ce146c075b39f718226cf313faa23c1a"
 requires = [
     "brew",
     "cli",
@@ -2280,11 +2294,11 @@ checksum = "md5:2f70ad0274a5d83a8a9de1dfe85da0ea"
 
 [[package]]
 name = "xfun"
-version = "0.62.0"
+version = "0.63.0"
 source = "cran"
-raw_version = "0.62"
-url = "https://cran.r-project.org/src/contrib/xfun_0.62.tar.gz"
-checksum = "md5:93bc01d797fcdf1e4014998e4c248bd7"
+raw_version = "0.63"
+url = "https://cran.r-project.org/src/contrib/xfun_0.63.tar.gz"
+checksum = "md5:7cd98bde947d959ebede747698411d85"
 
 [[package]]
 name = "xml2"

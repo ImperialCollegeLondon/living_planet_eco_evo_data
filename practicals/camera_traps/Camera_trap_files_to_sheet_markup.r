@@ -44,7 +44,7 @@ outDir <- paste0(inDir, "_renamed")
 file_formats <- c("avi", "mp4")
 template_output_path <- file.path(
   outDir,
-  paste0("RAD_data_", survey_round, ".xlsx")
+  paste0("REST_data_", survey_round, ".xlsx")
 )
 
 # ---- Renaming and copying video's  ------------------------------------------------------------

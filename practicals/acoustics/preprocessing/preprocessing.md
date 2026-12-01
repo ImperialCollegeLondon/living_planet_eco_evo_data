@@ -109,6 +109,9 @@ qsub -J 0-12 box_downloader_zipped.pbs.sh
 
 ::::
 
+After this download script has completed, you will need to unzip the directories so that
+the WAV files can be processed by the next scripts.
+
 ### Processing acoustic indices
 
 The processing for the acoustic indices is basically identical to the example code used

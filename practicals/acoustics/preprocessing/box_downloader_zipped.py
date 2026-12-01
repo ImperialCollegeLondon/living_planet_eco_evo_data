@@ -47,5 +47,36 @@ with open(site_dir, "wb") as file:
         download_file_name=zip_name,
     )
 
-    while stream:
-        file.write(stream.read(1024**2))
+    # Continue writing chunks to the file until the stream is empty.
+    while chunk := stream.read(1024**2):
+        file.write(chunk)
+
+
+# # Maybe use?
+# # with open(site_dir, "wb") as file:
+# #     shutil.copyfileobj(stream, file, length=1024**2)
+
+# # Stream the zipped file to the path in chunks
+# chunk_size = 10 * (1024**2)
+# chunk_number = 0
+# # Get the download URL and use it to stream the ZIP file, polling the status to track
+# # progress and any errors.
+# download_urls = client.zip_downloads.create_zip_download(
+#     [
+#         CreateZipDownloadItems(id=site.id, type=DownloadZipItemsTypeField.FOLDER),
+#     ],
+#     download_file_name=zip_name,
+# )
+
+# stream = client.zip_downloads.get_zip_download_content(download_urls.download_url)
+
+# with open(site_dir, "wb") as file:
+#     # Continue writing chunks to the file until the stream is empty.
+#     while chunk_data := stream.read(chunk_size):
+#         chunk_number += 1
+#         file.write(chunk_data)
+
+#         print(
+#             f"{chunk_number}: {status.downloaded_file_count} of "
+#             f"{status.total_file_count}, {status.state}"
+#         )

@@ -46,7 +46,7 @@ INPUT_FOLDER/
 The script
 [`Camera_trap_files_to_sheet_markup.r`](./Camera_trap_files_to_sheet_markup.r) will take
 your folder structure and rename the files so they contain time, plot and date. This
-script will also will produce two things:
+This script will also produce two things:
 
 * A copy of the entire camera trap dataset with proper names
 * A REST datasheet, the template that they will fill with camera trap identifications

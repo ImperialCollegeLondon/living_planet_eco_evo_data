@@ -22,7 +22,7 @@ estimate the densities of terrestrial mammals using camera trap data, as part of
 Ecological and Evolutionary Data Science module. This practical uses [the R programming
 language](https://cran.r-project.org).
 
-## Aims of the the practical
+## Aims of the practical
 
 The practical aims to:
 
@@ -101,7 +101,7 @@ to.
 
 The preprocessing also read in all the filenames and put them in a dataframe that will
 allow analysis using the Random Encounter and Staying Time (REST) model, which you can
-find in the 2026 camera trap folder (`REST_data_WINTER_2026.csv`).
+find in the 2026 camera trap folder (`REST_data_WINTER_2026.xlsx`).
 
 ## The REST model
 
@@ -148,7 +148,7 @@ scientific development.
 
 The datasheet in the Box folder contains the relevant variables we need for each video.
 Open the Excel workbook and look at all the column names and descriptions in the
-`detection_datasheet`.
+`detection_data` sheet.
 
 We will share this datasheet to log all animal identifications. As a group, ID all
 videos, taking note of all parameters necessary for the REST models in the relevant

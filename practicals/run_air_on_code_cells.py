@@ -19,7 +19,7 @@ def run_air(file: Path):
     code_cell_start = [
         line_no
         for line_no, line in enumerate(markdown_source)
-        if line.startswith("```{code-cell} r")
+        if line.lower().startswith("```{code-cell} r")
     ]
 
     formatted = []
@@ -43,7 +43,7 @@ def run_air(file: Path):
             chunk_file.writelines(chunk)
 
         # Run air:
-        subprocess.run(["air", "format", tmp.name], check=False)
+        subprocess.run(["air", "format", tmp.name], check=True)
 
         with open(tmp.name, "r") as chunk_file:
             formatted_chunk = chunk_file.readlines()

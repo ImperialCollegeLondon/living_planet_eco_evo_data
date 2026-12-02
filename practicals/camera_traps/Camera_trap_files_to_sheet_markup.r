@@ -131,7 +131,9 @@ write.csv(
   row.names = FALSE
 )
 if (!all(file_table$copy_success)) {
-  stop("One or more video files could not be copied; refusing to generate the REST workbook.")
+  stop(
+    "One or more video files could not be copied; refusing to generate the REST workbook."
+  )
 }
 
 # ---- Fill the camera trap data template   ------------------------------------------------------------

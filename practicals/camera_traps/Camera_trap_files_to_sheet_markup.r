@@ -130,7 +130,9 @@ write.csv(
   file.path(outDir, "renaming_table.csv"),
   row.names = FALSE
 )
-all(file_table$copy_success)
+if (!all(file_table$copy_success)) {
+  stop("One or more video files could not be copied; refusing to generate the REST workbook.")
+}
 
 # ---- Fill the camera trap data template   ------------------------------------------------------------
 

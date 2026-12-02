@@ -3,18 +3,26 @@ name = "living_planet_eco_evo_data_uvr"
 r_version = "4.6.1"
 
 [dependencies]
+bayesplot = "*"
 birdnetR = "*"
 dplyr = "*"
 ggplot2 = "*"
 janitor = "*"
+openxlsx = "*"
+pak = "*"
 patchwork = "*"
 rcartocolor = "*"
+readxl = "*"
 rpart = "*"
 seewave = "*"
 sf = "*"
 soundecology = "*"
 terra = "*"
 tuneR = "*"
+
+[dependencies.ctrest]
+git = "YoshihiroNakashima/ctrest"
+rev = "e199848"
 
 [dev-dependencies]
 IRkernel = "*"

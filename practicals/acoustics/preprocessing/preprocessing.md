@@ -79,6 +79,7 @@ directory.
 :class: dropdown
 
 :::{literalinclude} process_acoustic_indices.pbs.sh
+:language: bash
 :::
 
 ::::
@@ -108,6 +109,7 @@ output for each `.WAV` file, which the job script compiles into a single site fi
 :class: dropdown
 
 :::{literalinclude} process_birdnet.pbs.sh
+:language: bash
 :::
 
 ::::

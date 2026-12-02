@@ -155,9 +155,9 @@ videos, taking note of all parameters necessary for the REST models in the relev
 columns. A few house rules:
 
 - If a video contains more than one individual, insert a new row, copy paste the
-  context, and use one row per individual. So, let's say, a video contains two roe deer,
-  one roe deer spends 10 seconds in the focal area, and one spends 5 seconds in the
-  focal area, and both leave the camera's field of view before the end of the video:
+  context, and use one row per individual. For example, if a video contains two roe deer,
+  enter two rows: one with `Nfocal = 1` and `Stay = 10`, and one with `Nfocal = 1`
+  and `Stay = 5`; set `Cens = 0` for both when they leave the frame before the video ends.
 - For the species naming conventions, refer to the *Taxa* sheet. Since we are all using
   the same sheet, it is especially important to be consistent with species names! If you
   find a species that isn't on the list yet, you can add it to the *Taxa* sheet.

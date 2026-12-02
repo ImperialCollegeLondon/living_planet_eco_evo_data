@@ -20,4 +20,4 @@ Rscript -e "install.packages('soundecology', repo='https://packagemanager.posit.
 
 # Install python tools:
 conda config --append channels conda-pypi
-conda install -n acoustics birdnet-analyzer birdnet
+conda install -n acoustics birdnet-analyzer birdnet "boxsdk>=10"

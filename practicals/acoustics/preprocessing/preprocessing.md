@@ -32,8 +32,9 @@ generate the species identification files from the audio files for this year.
 ## Data collection and transfer
 
 The recorders were retrieved and downloaded during November before they ran out of
-storage and power and the files were all transferred onto the file storage used for the
-HPC. The data are arranged as site-by-site folders of WAV files.
+storage and power and the files were all transferred into Box. In order to process the
+files they then need to be transferred onto the file storage used for the HPC. The data
+are arranged as site-by-site folders of WAV files.
 
 ## Computing setup
 
@@ -52,8 +53,9 @@ containing all of the code needed. The file below shows the commands used to do 
 
 ## Running tasks on the HPC
 
-We need to run two bulk processing tasks:
+We need to run three bulk processing tasks:
 
+* download the acoustic files from Box onto the Research Data Store (RDS),
 * calculating acoustic indices for all of the files, and
 * identifying bird calls in all of the files using Birdnet.
 
@@ -66,14 +68,72 @@ Running each of these tasks on the HPC requires two files:
 Because there are a very large number of files and the processing is identical for each
 site file, we can run these tasks as _array jobs_. By doing this, we can run the folders
 in parallel: the HPC will submit the same task multiple times and we can use a subjob
-index number to select a different site folders for each run.
+index number to select a different site folders for each run. The scripts use the `-J`
+argument to set which indices to pass to array jobs using the `PBS_ARRAY_INDEX`
+environment variable.
+
+### Downloading files from Box
+
+This is a bit finicky. Using the script requires:
+
+* A [Box developer
+  token](https://developer.box.com/guides/authentication/tokens/developer-tokens) that
+  is used to grant programmatic access to your files. These only last for an hour, so
+  the job needs to be submitted quickly. There are more complex authentication options
+  that auto refresh access tokens, but they need central approval. It is only
+  short-lived but do not commit the file to GitHub once it has the token!
+* The folder ID number for the root directory containing the site directories. This is
+  fairly straightforward as it is in the URL when you look at the directory (e.g.
+  `https://imperialcollegelondon.app.box.com/folder/437155837291` --> "437155837291").
+
+You need to edit the `box_downloader_zipped.py` file to insert the token, folder ID and
+the root download directory and then submit the script:
+
+```bash
+qsub -J 0-12 box_downloader_zipped.pbs.sh
+```
+
+::::{admonition} Box download submission script
+:class: dropdown
+
+:::{literalinclude} box_downloader_zipped.pbs.sh
+:::
+
+::::
+
+::::{admonition} Box download script
+:class: dropdown
+
+:::{literalinclude} box_downloader_zipped.py
+:::
+
+::::
+
+After this download script has completed, you will need to unzip the directories so that
+the WAV files can be processed by the next scripts.
+
+```bash
+# Unzipping large zip files on Linux systems can trip a built-in protection mechanism
+# against zipbomb attacks. We need to turn this off to extract the acoustic files.
+export UNZIP_DISABLE_ZIPBOMB_DETECTION=TRUE
+for z in *.zip
+do
+  echo $z
+  unzip -q $z
+done
+```
 
 ### Processing acoustic indices
 
 The processing for the acoustic indices is basically identical to the example code used
 in the practical with the Monkswood and Parsonage Down files. We use the
 `soundecology::multiple_sounds` function and each subjob runs it on a single site
-directory.
+directory after submitting the script - because this is an R script and not Python, we
+use 1-13 rather than 0-12 to index over the sites.
+
+```bash
+qsub -J 1-13 process_acoustic_indices.pbs.sh
+```
 
 ::::{admonition} Acoustic index job submission script
 :class: dropdown
@@ -103,7 +163,12 @@ files within a directory.
 
 The job files for these two tasks are actually structurally very similar, just in
 different languages. The only extra complexity is that the `birdnet` task writes an
-output for each `.WAV` file, which the job script compiles into a single site file.
+output for each `.WAV` file, which the job script compiles into a single site file. The
+job is submitted using:
+
+```bash
+qsub -J 0-12 process_birdnet.pbs.sh
+```
 
 ::::{admonition} Birdnet job submission script
 :class: dropdown

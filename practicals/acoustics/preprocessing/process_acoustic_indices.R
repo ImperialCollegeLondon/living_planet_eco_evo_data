@@ -19,7 +19,7 @@
 library(soundecology)
 
 # Path handling
-root_directory <- "/rds/general/users/dorme/acoustics_2026"
+root_directory <- "/rds/general/user/dorme/home/acoustics_2026"
 output_directory <- file.path(root_directory, "outputs")
 if (!dir.exists(output_directory)) {
   dir.create(output_directory)

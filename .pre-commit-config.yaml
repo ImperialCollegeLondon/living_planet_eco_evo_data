@@ -27,7 +27,7 @@ repos:
   #     - id: markdownlint
   #       exclude: '(^|/)rendered/|\.ipynb_checkpoints'
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.2.73
+    rev: v0.3.10
     hooks:
       - id: rumdl      # Lint only; add args [--fix] to auto-fix
       - id: rumdl-fmt  # Pure format, exits 0 on violations
@@ -41,7 +41,7 @@ repos:
   - repo: https://github.com/posit-dev/air-pre-commit
     # Air formatter for R codes - unfortunately this doesn't currently handle MyST
     # notebooks
-    rev: 0.10.0
+    rev: 0.13.0
     hooks:
       - id: air-format
   - repo: https://github.com/codespell-project/codespell

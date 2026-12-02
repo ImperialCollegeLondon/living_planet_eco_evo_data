@@ -112,6 +112,17 @@ qsub -J 0-12 box_downloader_zipped.pbs.sh
 After this download script has completed, you will need to unzip the directories so that
 the WAV files can be processed by the next scripts.
 
+```bash
+# Unzipping large zip files on Linux systems can trip a built-in protection mechanism
+# against zipbomb attacks. We need to turn this off to extract the acoustic files.
+export UNZIP_DISABLE_ZIPBOMB_DETECTION=TRUE
+for z in *.zip
+do
+  echo $z
+  unzip -q $z
+done
+```
+
 ### Processing acoustic indices
 
 The processing for the acoustic indices is basically identical to the example code used

@@ -326,6 +326,19 @@ css = [
 ]
 
 [[package]]
+name = "boxsdk"
+version = "10.20.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "requests" },
+    { name = "urllib3" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/34/59/749945904dca1b3b22b7527ca700d4a73654109145e455ace86399fe1801/boxsdk-10.20.0.tar.gz", hash = "sha256:fe62752a2032a898f9a10d354e6a09182202a2a926e982c6c345705dc90c478d", size = 336080, upload-time = "2026-11-18T17:21:54.772Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/90/5e/2e77c58ce3ce78fc4df3ead1688bd6d906a63dc2f42b207a5289dec2908d/boxsdk-10.20.0-py3-none-any.whl", hash = "sha256:916b4554649d3f0c0ad69dfe45d4ac9cad4ca1e1b2312a4658becc18eb7675a0", size = 718416, upload-time = "2026-11-18T17:21:52.983Z" },
+]
+
+[[package]]
 name = "certifi"
 version = "2026.11.20"
 source = { registry = "https://pypi.org/simple" }
@@ -1518,6 +1531,7 @@ dependencies = [
     { name = "bio" },
     { name = "birdnet" },
     { name = "birdnet-analyzer" },
+    { name = "boxsdk" },
     { name = "ghp-import" },
     { name = "jupyter-book" },
     { name = "pre-commit" },
@@ -1529,6 +1543,7 @@ requires-dist = [
     { name = "bio", specifier = ">=1.8.4" },
     { name = "birdnet", specifier = ">=1.1.1" },
     { name = "birdnet-analyzer", specifier = ">=2.4.0" },
+    { name = "boxsdk", specifier = ">=10" },
     { name = "ghp-import", specifier = ">=2.1.0" },
     { name = "jupyter-book", specifier = ">=2.1.6" },
     { name = "pre-commit", specifier = ">=4.6.2" },

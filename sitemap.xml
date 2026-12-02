@@ -34,4 +34,7 @@
   <url>
     <loc>http://localhost:3000/bioinformatics-2</loc>
   </url>
+  <url>
+    <loc>http://localhost:3000/ct-practical</loc>
+  </url>
 </urlset>

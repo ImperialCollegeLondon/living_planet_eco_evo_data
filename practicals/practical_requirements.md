@@ -32,7 +32,7 @@ directory within the practicals directory and then create folders for each pract
     practical.
   * `microclimate`: for the
     [Microclimate](./microclimate/microclimate_sensor_analysis_EasyLog.md) practical.
-  * `bioinformatics`: for the [Bioinformatics](./bioinformatics/bioinformatics.md)
+  * `bioinformatics`: for the [Bioinformatics](./bioinformatics/bioinformatics_in_r.md)
     practicals.
   * `acoustics`: for the [Acoustics](./acoustics/introduction.md)
     practicals.
@@ -123,17 +123,23 @@ pak::pak("YoshihiroNakashima/ctrest@e199848d")
 ### Bioinformatics practicals
 
 ```r
-install.packages("dada2")
+# Install libraries
+if (!require("BiocManager", quietly = TRUE)) {
+  install.packages("BiocManager")
+}
+# a bioinformatic package to denoise amplicon sequencing data and infer ASVs
+BiocManager::install("dada2")
 # a bioinformatic package to import, store, analyse, and plot microbiome
 # (and phylogenetic) sequencing data
-install.packages("phyloseq")
+BiocManager::install("phyloseq")
+# a package for handling large biological sequences (e.g., DNA, RNA, proteins)
+BiocManager::install("Biostrings")
+BiocManager::install("DECIPHER") # this can take a little while to install
 # a package for plotting
 install.packages("ggplot2")
-# a useful package for community ecology
+ # a useful package for community ecology
 install.packages("vegan")
-# a memory-efficient package for the handling of large biological sequences
-# (e.g., DNA, RNA, and proteins)
-install.packages("Biostrings")
+install.packages("phangorn")
 ```
 
 ## Managing R project libraries

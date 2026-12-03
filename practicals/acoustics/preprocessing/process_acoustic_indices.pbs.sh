@@ -13,9 +13,8 @@
 #PBS -j oe
 #PBS -o /rds/general/user/dorme/home/acoustics_2026/outputs/acoustic_indices_^array_index^.out
 
-# Activate the conda environment containing the configured R environment
-eval "$(~/miniforge3/bin/conda shell.bash hook)"
-conda activate acoustics
+# Activate the R module
+module load R/4.6.1-gfbf-2026.1
 
 # Echo the R version and start time
 R --version
@@ -25,6 +24,6 @@ date
 # Run the acoustic indices R script
 Rscript --vanilla /rds/general/user/dorme/home/acoustics_2026/process_acoustic_indices.R
 
-# Echo the end time and deactivate the conda acoustics environment
+# Echo the end time and unload the module
 date
-conda deactivate
+module unload R/4.6.1-gfbf-2026.1

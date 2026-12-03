@@ -3,14 +3,18 @@ name = "living_planet_eco_evo_data_uvr"
 r_version = "4.6.1"
 
 [dependencies]
+DECIPHER = "*"
 bayesplot = "*"
 birdnetR = "*"
+dada2 = "*"
 dplyr = "*"
 ggplot2 = "*"
 janitor = "*"
 openxlsx = "*"
 pak = "*"
 patchwork = "*"
+phangorn = "*"
+phyloseq = "*"
 rcartocolor = "*"
 readxl = "*"
 rpart = "*"
@@ -19,6 +23,10 @@ sf = "*"
 soundecology = "*"
 terra = "*"
 tuneR = "*"
+vegan = "*"
+
+[dependencies.Biostrings]
+bioc = true
 
 [dependencies.ctrest]
 git = "YoshihiroNakashima/ctrest"

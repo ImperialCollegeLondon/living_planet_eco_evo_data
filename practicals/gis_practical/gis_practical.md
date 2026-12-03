@@ -1166,7 +1166,7 @@ polygons. We can then use the polygon features with `terra::extract` to get a da
 of the values from the digital elevation map associated with each EFN site location.
 
 ```{code-cell} r
-# Get the values within the 50m buffer for each sensor location,
+# Get the values within the 25m buffer for each sensor location,
 silwood_efn_heights <- extract(silwood_dtm, efn_sites_25)
 
 # How many values per site? This should be roughly (pi * 25^2) / (5^2) but the
@@ -1226,7 +1226,24 @@ efn_sites_LCM <- extract(silwood_LCM, efn_sites_25)
 efn_sites_LCM$name <- efn_sites_25$name[efn_sites_LCM$ID]
 
 # Land cover class counts within 25m of each sensor.
-xtabs(~  LandCover + name, data= efn_sites_LCM, drop.unused.levels=TRUE)
+efn_table <- xtabs(~  LandCover + name, data= efn_sites_LCM, drop.unused.levels=TRUE)
+print(efn_table)
+```
+
+We can use that data table to assign habitat classifications from the LCM to the fractal
+network sites, by finding the most common habitat within each 25m buffer around the
+site, breaking ties at random. This is only an approximation - some sites fall clearly
+in one habitat and others span several classes.
+
+```{code-cell} r
+# Find which land cover class has the largest count for each site. This is the
+# row index of the column maximum. For some reason, R only provides a function
+# to find the column index of row maximum values, but we can use the transform
+# function t() to rotate the matrix first.
+class_max_index <- max.col(t(efn_table), ties='random')
+
+site_habitats <- data.frame(site = colnames(efn_table), habitat=rownames(efn_table)[class_max_index])
+head(site_habitats)
 ```
 
 ```{admonition} Side note
@@ -1570,4 +1587,10 @@ familiar to other users.
 ```{code-cell} r
 # Save the sensors as shapefile
 st_write(efn_sites, dsn="efn_sites.shp")
+```
+
+We will also save our fractal network habitat table.
+
+```{code-cell} r
+write.csv(site_habitats, "efn_habitats.csv")
 ```

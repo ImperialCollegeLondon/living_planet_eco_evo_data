@@ -1,5 +1,6 @@
 [r]
 version = "4.6.1"
+bioc_version = "3.24"
 
 [[package]]
 name = "BH"
@@ -10,12 +11,131 @@ url = "https://cran.r-project.org/src/contrib/BH_1.90.0-1.tar.gz"
 checksum = "md5:4b82aea7c6223ea0048c3edbe1a2caa0"
 
 [[package]]
+name = "Biobase"
+version = "2.74.0"
+source = "bioconductor"
+raw_version = "2.74.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/Biobase_2.74.0.tar.gz"
+checksum = "md5:6d08ba7113681e458f1a9bd2ab3b30dd"
+requires = ["BiocGenerics"]
+
+[[package]]
+name = "BiocGenerics"
+version = "0.60.1"
+source = "bioconductor"
+raw_version = "0.60.1"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/BiocGenerics_0.60.1.tar.gz"
+checksum = "md5:203ca0ce6dbf90e95a1d529f7a1f04c5"
+requires = ["generics"]
+
+[[package]]
+name = "BiocParallel"
+version = "1.48.0"
+source = "bioconductor"
+raw_version = "1.48.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/BiocParallel_1.48.0.tar.gz"
+checksum = "md5:9627f336a5c0b9a9460af509bed4fed5"
+requires = [
+    "futile.logger",
+    "snow",
+    "codetools",
+    "BH",
+    "cpp11",
+]
+
+[[package]]
+name = "Biostrings"
+version = "2.82.0"
+source = "bioconductor"
+raw_version = "2.82.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/Biostrings_2.82.0.tar.gz"
+checksum = "md5:dfb3dcbb76def1dffdedf69d7a23e6cb"
+requires = [
+    "BiocGenerics",
+    "S4Vectors",
+    "IRanges",
+    "XVector",
+    "Seqinfo",
+    "crayon",
+    "S4Vectors",
+    "IRanges",
+    "XVector",
+]
+
+[[package]]
 name = "DBI"
 version = "1.4.0"
 source = "cran"
 raw_version = "1.4.0"
 url = "https://cran.r-project.org/src/contrib/DBI_1.4.0.tar.gz"
 checksum = "md5:ef3752140770dafc063a8fbd35ee18f8"
+
+[[package]]
+name = "DECIPHER"
+version = "3.10.0"
+source = "bioconductor"
+raw_version = "3.10.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/DECIPHER_3.10.0.tar.gz"
+checksum = "md5:23396fee892e2c4b3f92ac1d06bd39a2"
+requires = [
+    "Biostrings",
+    "DBI",
+    "S4Vectors",
+    "IRanges",
+    "XVector",
+    "Biostrings",
+    "S4Vectors",
+    "IRanges",
+    "XVector",
+]
+
+[[package]]
+name = "GenomicAlignments"
+version = "1.50.0"
+source = "bioconductor"
+raw_version = "1.50.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/GenomicAlignments_1.50.0.tar.gz"
+checksum = "md5:a1ac493943511e47f3a0bc883f845a0d"
+requires = [
+    "BiocGenerics",
+    "S4Vectors",
+    "IRanges",
+    "Seqinfo",
+    "GenomicRanges",
+    "Biostrings",
+    "Rsamtools",
+    "BiocParallel",
+    "cigarillo",
+    "S4Vectors",
+    "IRanges",
+]
+
+[[package]]
+name = "GenomicRanges"
+version = "1.66.0"
+source = "bioconductor"
+raw_version = "1.66.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/GenomicRanges_1.66.0.tar.gz"
+checksum = "md5:3bf29f68f3a3ccdb091702cfe19bbb13"
+requires = [
+    "BiocGenerics",
+    "S4Vectors",
+    "IRanges",
+    "Seqinfo",
+]
+
+[[package]]
+name = "IRanges"
+version = "2.48.0"
+source = "bioconductor"
+raw_version = "2.48.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/IRanges_2.48.0.tar.gz"
+checksum = "md5:8512272c72fc60402fac9b59dc6e40b3"
+requires = [
+    "BiocGenerics",
+    "S4Vectors",
+    "S4Vectors",
+]
 
 [[package]]
 name = "IRdisplay"
@@ -118,6 +238,18 @@ url = "https://cran.r-project.org/src/contrib/Rcpp_1.1.2.tar.gz"
 checksum = "md5:353d35176db9c570705a0a324c06fdca"
 
 [[package]]
+name = "RcppArmadillo"
+version = "15.8.0-4.1"
+source = "cran"
+raw_version = "15.8.0-1"
+url = "https://cran.r-project.org/src/contrib/RcppArmadillo_15.8.0-1.tar.gz"
+checksum = "md5:adbd9d64fc6f9b5a423fa82738d2d442"
+requires = [
+    "Rcpp",
+    "Rcpp",
+]
+
+[[package]]
 name = "RcppEigen"
 version = "0.3.4-4.0.2"
 source = "cran"
@@ -150,12 +282,95 @@ requires = [
 ]
 
 [[package]]
+name = "Rhtslib"
+version = "3.10.0"
+source = "bioconductor"
+raw_version = "3.10.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/Rhtslib_3.10.0.tar.gz"
+checksum = "md5:4215fdd93745ca497159712b87ac8d17"
+
+[[package]]
+name = "Rsamtools"
+version = "2.30.0"
+source = "bioconductor"
+raw_version = "2.30.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/Rsamtools_2.30.0.tar.gz"
+checksum = "md5:efc207791308f028bc0b3b1b7f0f15de"
+requires = [
+    "Seqinfo",
+    "GenomicRanges",
+    "Biostrings",
+    "BiocGenerics",
+    "S4Vectors",
+    "IRanges",
+    "XVector",
+    "bitops",
+    "BiocParallel",
+    "Rhtslib",
+    "S4Vectors",
+    "IRanges",
+    "XVector",
+    "Biostrings",
+]
+
+[[package]]
+name = "S4Vectors"
+version = "0.52.1"
+source = "bioconductor"
+raw_version = "0.52.1"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/S4Vectors_0.52.1.tar.gz"
+checksum = "md5:9ba196b9f3a92f8f1b5375511e2b64dd"
+requires = ["BiocGenerics"]
+
+[[package]]
 name = "S7"
 version = "1.0.0"
 source = "cran"
 raw_version = "1.0.0"
 url = "https://cran.r-project.org/src/contrib/S7_1.0.0.tar.gz"
 checksum = "md5:efb87f59334cee4c9ea0a8af20bf80e6"
+
+[[package]]
+name = "Seqinfo"
+version = "1.4.0"
+source = "bioconductor"
+raw_version = "1.4.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/Seqinfo_1.4.0.tar.gz"
+checksum = "md5:591b82edb8442041f4b1fb1c87c61dd8"
+requires = [
+    "BiocGenerics",
+    "S4Vectors",
+    "IRanges",
+]
+
+[[package]]
+name = "ShortRead"
+version = "1.72.0"
+source = "bioconductor"
+raw_version = "1.72.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/ShortRead_1.72.0.tar.gz"
+checksum = "md5:bb4cf3fc54bc65a400e246b43c04da5a"
+requires = [
+    "BiocGenerics",
+    "BiocParallel",
+    "Biostrings",
+    "Rsamtools",
+    "GenomicAlignments",
+    "Biobase",
+    "S4Vectors",
+    "IRanges",
+    "Seqinfo",
+    "GenomicRanges",
+    "pwalign",
+    "hwriter",
+    "lattice",
+    "latticeExtra",
+    "S4Vectors",
+    "IRanges",
+    "XVector",
+    "Biostrings",
+    "Rhtslib",
+]
 
 [[package]]
 name = "StanHeaders"
@@ -168,6 +383,24 @@ requires = [
     "RcppParallel",
     "RcppEigen",
     "RcppParallel",
+]
+
+[[package]]
+name = "XVector"
+version = "0.54.0"
+source = "bioconductor"
+raw_version = "0.54.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/XVector_0.54.0.tar.gz"
+checksum = "md5:5b85d5b12880daca9074993513b7b52e"
+requires = [
+    "BiocGenerics",
+    "S4Vectors",
+    "IRanges",
+    "BiocGenerics",
+    "S4Vectors",
+    "IRanges",
+    "S4Vectors",
+    "IRanges",
 ]
 
 [[package]]
@@ -186,6 +419,37 @@ raw_version = "1.3.4"
 url = "https://cran.r-project.org/src/contrib/activity_1.3.4.tar.gz"
 checksum = "md5:9957a7368285c1a0438094f319ca2db3"
 requires = ["pbapply"]
+
+[[package]]
+name = "ade4"
+version = "1.7.24"
+source = "cran"
+raw_version = "1.7-24"
+url = "https://cran.r-project.org/src/contrib/ade4_1.7-24.tar.gz"
+checksum = "md5:f624168b36f3ca96532744a64f311b53"
+requires = [
+    "MASS",
+    "pixmap",
+    "sp",
+    "Rcpp",
+    "Rcpp",
+    "RcppArmadillo",
+]
+
+[[package]]
+name = "ape"
+version = "5.8.1"
+source = "cran"
+raw_version = "5.8-1"
+url = "https://cran.r-project.org/src/contrib/ape_5.8-1.tar.gz"
+checksum = "md5:e3946ed9c8cf0abd3b86810fe7267bb9"
+requires = [
+    "nlme",
+    "lattice",
+    "Rcpp",
+    "digest",
+    "Rcpp",
+]
 
 [[package]]
 name = "backports"
@@ -227,6 +491,18 @@ requires = [
 ]
 
 [[package]]
+name = "biomformat"
+version = "1.42.0"
+source = "bioconductor"
+raw_version = "1.42.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/biomformat_1.42.0.tar.gz"
+checksum = "md5:7aff7b404ce21213ac22788c4878f60c"
+requires = [
+    "jsonlite",
+    "Matrix",
+]
+
+[[package]]
 name = "birdnetR"
 version = "0.3.2"
 source = "cran"
@@ -234,6 +510,14 @@ raw_version = "0.3.2"
 url = "https://cran.r-project.org/src/contrib/birdnetR_0.3.2.tar.gz"
 checksum = "md5:bb3470ab441aeb7768614400da355fde"
 requires = ["reticulate"]
+
+[[package]]
+name = "bitops"
+version = "1.1.0"
+source = "cran"
+raw_version = "1.1-0"
+url = "https://cran.r-project.org/src/contrib/bitops_1.1-0.tar.gz"
+checksum = "md5:6e2f8d461c60c5187313a4bce28dbf39"
 
 [[package]]
 name = "brew"
@@ -287,6 +571,22 @@ checksum = "md5:64da20583ae2453fe1c86df562eb031b"
 requires = ["backports"]
 
 [[package]]
+name = "cigarillo"
+version = "1.4.0"
+source = "bioconductor"
+raw_version = "1.4.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/cigarillo_1.4.0.tar.gz"
+checksum = "md5:bd16412a294332622ad813f46d8975e0"
+requires = [
+    "BiocGenerics",
+    "S4Vectors",
+    "IRanges",
+    "Biostrings",
+    "S4Vectors",
+    "IRanges",
+]
+
+[[package]]
 name = "class"
 version = "7.3.24"
 source = "cran"
@@ -331,6 +631,14 @@ raw_version = "0.19-4.1"
 url = "https://cran.r-project.org/src/contrib/coda_0.19-4.1.tar.gz"
 checksum = "md5:ad15d9b971ee8593ddfeb74430775c81"
 requires = ["lattice"]
+
+[[package]]
+name = "codetools"
+version = "0.2.20"
+source = "cran"
+raw_version = "0.2-20"
+url = "https://cran.r-project.org/src/contrib/codetools_0.2-20.tar.gz"
+checksum = "md5:b6d2fb49c00a528b04f574892359aa55"
 
 [[package]]
 name = "collections"
@@ -396,6 +704,43 @@ requires = [
 ]
 
 [[package]]
+name = "dada2"
+version = "1.42.0"
+source = "bioconductor"
+raw_version = "1.42.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/dada2_1.42.0.tar.gz"
+checksum = "md5:7faa87a3433fe6af2ff831e6f8b3fd09"
+requires = [
+    "Rcpp",
+    "Biostrings",
+    "ggplot2",
+    "reshape2",
+    "ShortRead",
+    "RcppParallel",
+    "IRanges",
+    "XVector",
+    "BiocGenerics",
+    "Rcpp",
+    "RcppParallel",
+]
+
+[[package]]
+name = "data.table"
+version = "1.18.6-4.1"
+source = "cran"
+raw_version = "1.18.6.1"
+url = "https://cran.r-project.org/src/contrib/data.table_1.18.6.1.tar.gz"
+checksum = "md5:0c0ad7916017c1657610ab16c36fecdd"
+
+[[package]]
+name = "deldir"
+version = "2.0.4"
+source = "cran"
+raw_version = "2.0-4"
+url = "https://cran.r-project.org/src/contrib/deldir_2.0-4.tar.gz"
+checksum = "md5:dba584ac3a3f26871618d7b2c0d2338a"
+
+[[package]]
 name = "desc"
 version = "1.4.3"
 source = "cran"
@@ -423,7 +768,6 @@ source = "cran"
 raw_version = "0.6.39"
 url = "https://cran.r-project.org/src/contrib/digest_0.6.39.tar.gz"
 checksum = "md5:2b7268922b0f86dbc8064ff8e3a1ca1b"
-dev = true
 
 [[package]]
 name = "distributional"
@@ -500,12 +844,60 @@ checksum = "md5:f53773acd6ba9a86413e8c2dc6441544"
 dev = true
 
 [[package]]
+name = "fastmatch"
+version = "1.1.8"
+source = "cran"
+raw_version = "1.1-8"
+url = "https://cran.r-project.org/src/contrib/fastmatch_1.1-8.tar.gz"
+checksum = "md5:001c87a7061d0e33363fef194e1bb950"
+
+[[package]]
+name = "foreach"
+version = "1.5.2"
+source = "cran"
+raw_version = "1.5.2"
+url = "https://cran.r-project.org/src/contrib/foreach_1.5.2.tar.gz"
+checksum = "md5:726beb5a50a3cec75261b4405158386c"
+requires = [
+    "codetools",
+    "iterators",
+]
+
+[[package]]
+name = "formatR"
+version = "1.14.0"
+source = "cran"
+raw_version = "1.14"
+url = "https://cran.r-project.org/src/contrib/formatR_1.14.tar.gz"
+checksum = "md5:8af25a6fd3fcd575a70800921362e63b"
+
+[[package]]
 name = "fs"
 version = "2.1.0"
 source = "cran"
 raw_version = "2.1.0"
 url = "https://cran.r-project.org/src/contrib/fs_2.1.0.tar.gz"
 checksum = "md5:6011a5e758c21acc297ed8bbcf97e7d9"
+
+[[package]]
+name = "futile.logger"
+version = "1.4.9"
+source = "cran"
+raw_version = "1.4.9"
+url = "https://cran.r-project.org/src/contrib/futile.logger_1.4.9.tar.gz"
+checksum = "md5:547e54942e85aaa758590784504b3847"
+requires = [
+    "lambda.r",
+    "futile.options",
+]
+
+[[package]]
+name = "futile.options"
+version = "1.0.1"
+source = "cran"
+raw_version = "1.0.1"
+url = "https://cran.r-project.org/src/contrib/futile.options_1.0.1.tar.gz"
+checksum = "md5:040daac5089839c104ffd0e0fbedb98d"
 
 [[package]]
 name = "generics"
@@ -660,6 +1052,14 @@ requires = [
 dev = true
 
 [[package]]
+name = "hwriter"
+version = "1.3.2-4.1"
+source = "cran"
+raw_version = "1.3.2.1"
+url = "https://cran.r-project.org/src/contrib/hwriter_1.3.2.1.tar.gz"
+checksum = "md5:2d97b0dcf19b3c9d6d60840b4703453f"
+
+[[package]]
 name = "igraph"
 version = "2.3.4"
 source = "cran"
@@ -694,6 +1094,20 @@ url = "https://cran.r-project.org/src/contrib/inline_0.3.21.tar.gz"
 checksum = "md5:acc2b04335978bf903c952d2a5139cd5"
 
 [[package]]
+name = "interp"
+version = "1.1.6"
+source = "cran"
+raw_version = "1.1-6"
+url = "https://cran.r-project.org/src/contrib/interp_1.1-6.tar.gz"
+checksum = "md5:0a20ffc3aa94cc878b13df35ba09d432"
+requires = [
+    "Rcpp",
+    "deldir",
+    "Rcpp",
+    "RcppEigen",
+]
+
+[[package]]
 name = "isoband"
 version = "0.3.0"
 source = "cran"
@@ -705,6 +1119,14 @@ requires = [
     "rlang",
     "cpp11",
 ]
+
+[[package]]
+name = "iterators"
+version = "1.0.14"
+source = "cran"
+raw_version = "1.0.14"
+url = "https://cran.r-project.org/src/contrib/iterators_1.0.14.tar.gz"
+checksum = "md5:e1d875f0ddec6834dd33e56c4f04a706"
 
 [[package]]
 name = "janitor"
@@ -727,6 +1149,14 @@ requires = [
     "tidyselect",
     "tidyr",
 ]
+
+[[package]]
+name = "jpeg"
+version = "0.1.11"
+source = "cran"
+raw_version = "0.1-11"
+url = "https://cran.r-project.org/src/contrib/jpeg_0.1-11.tar.gz"
+checksum = "md5:415c72850990d7889408dcfd29805613"
 
 [[package]]
 name = "jsonlite"
@@ -760,6 +1190,15 @@ url = "https://cran.r-project.org/src/contrib/labeling_0.4.3.tar.gz"
 checksum = "md5:915e6c823c1d8243641ce97253389f14"
 
 [[package]]
+name = "lambda.r"
+version = "1.2.6"
+source = "cran"
+raw_version = "1.2.6"
+url = "https://cran.r-project.org/src/contrib/lambda.r_1.2.6.tar.gz"
+checksum = "md5:cfd18ed648c858a7873506af81469de2"
+requires = ["formatR"]
+
+[[package]]
 name = "languageserver"
 version = "0.3.22"
 source = "cran"
@@ -789,6 +1228,22 @@ source = "cran"
 raw_version = "0.23-1"
 url = "https://cran.r-project.org/src/contrib/lattice_0.23-1.tar.gz"
 checksum = "md5:e449ab6441f74836e93869dd34cdf3ba"
+
+[[package]]
+name = "latticeExtra"
+version = "0.6.31"
+source = "cran"
+raw_version = "0.6-31"
+url = "https://cran.r-project.org/src/contrib/latticeExtra_0.6-31.tar.gz"
+checksum = "md5:355ce56f2895fd791612a698f0404000"
+requires = [
+    "lattice",
+    "png",
+    "jpeg",
+    "RColorBrewer",
+    "interp",
+    "MASS",
+]
 
 [[package]]
 name = "lifecycle"
@@ -853,6 +1308,20 @@ checksum = "md5:5a88e8ede6eab594a0399a8329f580e9"
 requires = [
     "nlme",
     "Matrix",
+]
+
+[[package]]
+name = "multtest"
+version = "2.70.0"
+source = "bioconductor"
+raw_version = "2.70.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/multtest_2.70.0.tar.gz"
+checksum = "md5:1a80ec94564e0cf0d916d72d1d9911a5"
+requires = [
+    "BiocGenerics",
+    "Biobase",
+    "survival",
+    "MASS",
 ]
 
 [[package]]
@@ -983,6 +1452,51 @@ url = "https://cran.r-project.org/src/contrib/permute_0.10-1.tar.gz"
 checksum = "md5:77db61dea2fca235e65f05cf8cf041a0"
 
 [[package]]
+name = "phangorn"
+version = "2.12.1"
+source = "cran"
+raw_version = "2.12.1"
+url = "https://cran.r-project.org/src/contrib/phangorn_2.12.1.tar.gz"
+checksum = "md5:796e970ad3d9b9677e3358bb32a9478d"
+requires = [
+    "ape",
+    "digest",
+    "fastmatch",
+    "generics",
+    "igraph",
+    "Matrix",
+    "quadprog",
+    "Rcpp",
+    "Rcpp",
+]
+
+[[package]]
+name = "phyloseq"
+version = "1.58.0"
+source = "bioconductor"
+raw_version = "1.58.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/phyloseq_1.58.0.tar.gz"
+checksum = "md5:3e1ea26d25865e3babdc529b92e64e02"
+requires = [
+    "ade4",
+    "ape",
+    "Biobase",
+    "BiocGenerics",
+    "biomformat",
+    "Biostrings",
+    "cluster",
+    "data.table",
+    "foreach",
+    "ggplot2",
+    "igraph",
+    "multtest",
+    "plyr",
+    "reshape2",
+    "scales",
+    "vegan",
+]
+
+[[package]]
 name = "pillar"
 version = "1.11.1"
 source = "cran"
@@ -997,6 +1511,14 @@ requires = [
     "utf8",
     "vctrs",
 ]
+
+[[package]]
+name = "pixmap"
+version = "0.4.14"
+source = "cran"
+raw_version = "0.4-14"
+url = "https://cran.r-project.org/src/contrib/pixmap_0.4-14.tar.gz"
+checksum = "md5:257d33ea7e5740e24f466ccee7860c3e"
 
 [[package]]
 name = "pkgbuild"
@@ -1159,6 +1681,24 @@ requires = [
     "rlang",
     "vctrs",
     "cli",
+]
+
+[[package]]
+name = "pwalign"
+version = "1.10.0"
+source = "bioconductor"
+raw_version = "1.10.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/pwalign_1.10.0.tar.gz"
+checksum = "md5:b2014fb32f770ee6b56687a71e98be56"
+requires = [
+    "BiocGenerics",
+    "S4Vectors",
+    "IRanges",
+    "Biostrings",
+    "S4Vectors",
+    "IRanges",
+    "XVector",
+    "Biostrings",
 ]
 
 [[package]]
@@ -1422,6 +1962,14 @@ requires = [
 ]
 
 [[package]]
+name = "snow"
+version = "0.4.4"
+source = "cran"
+raw_version = "0.4-4"
+url = "https://cran.r-project.org/src/contrib/snow_0.4-4.tar.gz"
+checksum = "md5:8a6ded9cae4a175619ad1e33cc31d4b9"
+
+[[package]]
 name = "soundecology"
 version = "1.3.3"
 source = "cran"
@@ -1436,6 +1984,15 @@ requires = [
     "tuneR",
     "seewave",
 ]
+
+[[package]]
+name = "sp"
+version = "2.2.4"
+source = "cran"
+raw_version = "2.2-4"
+url = "https://cran.r-project.org/src/contrib/sp_2.2-4.tar.gz"
+checksum = "md5:5485b51e22935da8e8f43c3cb35afe0d"
+requires = ["lattice"]
 
 [[package]]
 name = "stringi"
@@ -1461,6 +2018,15 @@ requires = [
     "stringi",
     "vctrs",
 ]
+
+[[package]]
+name = "survival"
+version = "3.8.13"
+source = "cran"
+raw_version = "3.8-13"
+url = "https://cran.r-project.org/src/contrib/survival_3.8-13.tar.gz"
+checksum = "md5:f6593695c00b6ee6f23190fff95691f2"
+requires = ["Matrix"]
 
 [[package]]
 name = "tensorA"

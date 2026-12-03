@@ -17,7 +17,8 @@ conda config --append channels conda-pypi
 conda install -n acoustics birdnet-analyzer birdnet "boxsdk>=10"
 
 # Can't install soundecology through conda, so use one of the provided module builds of
-# R and add additional packages into a local library
+# R and add additional packages into a local library to make sure all the libraries link
+# up as expected.
 
 module load R/4.6.1-gfbf-2026.1
-Rscript -e "install.packages(c('Matrix', 'soundecology'), lib='/rds/general/user/dorme/home/R/x86_64-pc-linux-gnu-library/4.6’)"
+Rscript -e "install.packages(c('Matrix', 'soundecology', 'parallely'), repos='https://cran.ma.imperial.ac.uk/', lib='/rds/general/user/dorme/home/R/x86_64-pc-linux-gnu-library/4.6’)"

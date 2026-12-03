@@ -40,9 +40,12 @@ def analyse_directory():
     output_directory = ROOT_DIRECTORY / "outputs"
     output_directory.mkdir(exist_ok=True)
 
-    # Get the path to the WAV file directory for this site
+    # Get the site directories - the sites directory may also have zipped archives so
+    # exclude those
+    sites = sorted((ROOT_DIRECTORY / "sites").glob("[!.]*[!.zip]"))
+
+    # Get the path to the WAV file directory for this site, expecting
     array_index = int(os.getenv("PBS_ARRAY_INDEX"))
-    sites = sorted((ROOT_DIRECTORY / "sites").glob("[!.]*"))
     site_directory = sites[array_index]
 
     # Write outputs to a temporary directory

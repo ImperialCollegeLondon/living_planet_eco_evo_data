@@ -35,63 +35,66 @@ The specific aims are to:
 This practical is an adaptation of the [DADA2 Pipeline Tutorial
 (1.16)](https://benjjneb.github.io/dada2/tutorial.html), a useful resource for beginners
 in microbial bioinformatics. If you have any questions that the instructors cannot help
-with, please reach out to Theo Brook (`T.Brook@kew.org`).
+with, please reach out to [Theo Brook](mailto:T.Brook@kew.org).
 
 ## Key terms
 
-- **Amplicon sequencing (metabarcoding)** = a technique where a specific, short region
-  of DNA (the "marker gene") shared by many organisms is amplified via PCR and sequenced
-  from a mixed environmental sample. This lets us profile every organism present at once
-  rather than sequencing one species at a time.
-- **Short-read sequencing** = a sequencing technology (e.g., Illumina platforms) that
-  reads DNA in short fragments (usually 50–300 base pairs long). Although "long-read"
-  technologies which read thousands of bases at once are available, short reads are
-  cheaper but require more computational work to reconstruct the full picture.
-- **Raw sequencing reads** = the unprocessed output straight off the sequencing machine,
-  usually stored as FASTQ files, containing both the DNA sequence and a quality score
-  for each base call.
-- **Quality control (QC)** = the process of filtering and trimming raw reads to remove
-  low-quality base calls, sequencing adapters, and other artefacts before any biological
-  analysis, so downstream results reflect real biology rather than sequencing noise.
-- **Amplicon sequence variant (ASV)** = a unique DNA sequence recovered from your
-  samples, inferred at single-nucleotide resolution. ASVs are the modern,
-  higher-resolution replacement for the older approach of clustering reads into OTUs
-  (operational taxonomic units).
-- **Taxonomy assignment** = matching each ASV against a reference database to determine
-  which organism (or group of organisms) it most likely came from.
-- **Virtual taxa (VT)** = clusters of ASVs that represent the same underlying taxon once
-  taxonomy has been assigned, used to consolidate sequence-level variation into
-  biologically meaningful groups for community analysis.
-- **Sample metadata** = information about each sample that isn't derived from the
-  sequencing itself. This includes things like where and when it was collected, or which
-  experimental group it belongs to. This is essential for community-level analysis
-  because the sequencing data tells you *what* is in each sample and the metadata lets
-  you ask *why* it differs between samples.
+**Amplicon sequencing (metabarcoding)**
+: a technique where a specific, short region of DNA (the "marker gene") shared by many
+  organisms is amplified via PCR and sequenced from a mixed environmental sample. This
+  lets us profile every organism present at once rather than sequencing one species at a
+  time.
+**Short-read sequencing**
+: a sequencing technology (e.g., Illumina platforms) that reads DNA in short fragments
+  (usually 50-300 base pairs long). Although "long-read" technologies which read
+  thousands of bases at once are available, short reads are cheaper but require more
+  computational work to reconstruct the full picture.
+**Raw sequencing reads**
+: the unprocessed output straight off the sequencing machine, usually stored as FASTQ
+  files, containing both the DNA sequence and a quality score for each base call.
+**Quality control (QC)**
+: the process of filtering and trimming raw reads to remove low-quality base calls,
+  sequencing adapters, and other artefacts before any biological analysis, so downstream
+  results reflect real biology rather than sequencing noise.
+**Amplicon sequence variant (ASV)**
+: a unique DNA sequence recovered from your samples, inferred at single-nucleotide
+  resolution. ASVs are the modern, higher-resolution replacement for the older approach
+  of clustering reads into OTUs (operational taxonomic units).
+**Taxonomy assignment**
+: matching each ASV against a reference database to determine which organism (or group
+  of organisms) it most likely came from.
+**Virtual taxa (VT)**
+: clusters of ASVs that represent the same underlying taxon once taxonomy has been
+  assigned, used to consolidate sequence-level variation into biologically meaningful
+  groups for community analysis.
+**Sample metadata**
+: information about each sample that isn't derived from the sequencing itself. This
+  includes things like where and when it was collected, or which experimental group it
+  belongs to. This is essential for community-level analysis because the sequencing data
+  tells you *what* is in each sample and the metadata lets you ask *why* it differs
+  between samples.
 
 ## The data
 
-This practical processes the 16S rRNA marker gene, targeting the bacterial community. We
-extracted DNA from the soil samples using the [Qiagen DNeasy PowerSoil Pro
+This practical processes the 18S rRNA marker gene, targeting the eukaryotic community.
+We extracted DNA from the soil samples using the [Qiagen DNeasy PowerSoil Pro
 Kit](https://www.qiagen.com/us/products/discovery-and-translational-research/dna-rna-purification/dna-purification/microbial-dna/dneasy-powersoil-pro-kit)
-and sequenced the samples on an Illumina MiSeq platform.
+and sequenced the samples on an Illumina NovaSeq platform.
 
-Before you receive the data, we have already removed the PCR primer sequences from the
-start of each read using [cutadapt](https://cutadapt.readthedocs.io/). Primers are the
-synthetic sequences that are added during PCR and so they don't tell us anything about
-the community. Furthermore, their degenerate (ambiguous) bases can also be mistaken for
-real biological variation during denoising. Removing them first is standard practice
-before running DADA2, which is why you won't need to trim them yourself in **Task 5**
-(e.g., with the `trimLeft` argument).
+Before you receive the data, we have already removed the PCR primer sequences
+(`TAReuk454FWD1` and `TAReukREV3`, which amplify the V4 region of 18S) from the start of
+each read using [cutadapt](https://cutadapt.readthedocs.io/). Primers are the synthetic
+sequences that are added during PCR and so they don't tell us anything about the
+community. Furthermore, their degenerate (ambiguous) bases can also be mistaken for real
+biological variation during denoising. Removing them first is standard practice before
+running DADA2, which is why you won't need to trim them yourself in **Task 5** (e.g.,
+with the `trimLeft` argument). Read pairs in which either primer could not be found were
+also discarded at this stage.
 
-For testing the functionality of the script, there are six samples (`Sample1` to
-`Sample6`), each with a forward and a reverse read file, e.g. `Sample1_1.fq.gz` and
-`Sample1_2.fq.gz`. You will, however, use the data described below.
-
-## Using R
-
-This practical relies on a basic understanding of the programming language R. I
-recommend that you create a new RStudio project in a
-`Silwood_Soil_Metabarcoding_Practical` directory to run this analysis within.
+To keep run times down, you will process only a few samples yourself, from raw reads to
+ASVs with taxonomy (**Tasks 3-13**). From **Task 14** onwards, you will load the
+processed results for **all** samples, which we generated by running exactly the same
+code on every file.
 
 ## Useful websites
 
@@ -113,48 +116,44 @@ they are doing and, crucially, that they are actually doing what you want!*
 TBD - confirm the download link and actions
 ```
 
-N.B. you might want to use OneDrive as your workspace as there is a large amount of data
-(**XGB - TBC!!!**).
-
 ```{code-cell} r
-# Once you have downloaded your data, set your path to the data directory (i.e.,
-# the folder that contains the .fq.gz files and sample_metadata.csv). You can find
-# the full file path for a directory by right clicking on the folder and either:
-# (a) copying the "Where" field (Mac) or
-# (b) selecting "Properties", and copying the "Location" field (Windows)
-path <- "../data/Bioinformatics/trial_data"
+path <- "../data/Bioinformatics/data"
 
-# Check the data downloaded successfully - you should see 62 .fq.gz files and
-# sample_metadata.csv
+# Check the data downloaded successfully - you should the .fq.gz files (two per sample)
+# and the full_data folder.
 list.files(path)
 
 # Set your save_path, this is where all your outputs will be saved
-save_path <- file.path(path, "outputs")
+save_path <- file.path("outputs")
 dir.create(save_path, recursive = TRUE, showWarnings = FALSE)
 ```
 
-Alongside the FASTQ files, the `data/` folder also contains `sample_metadata.csv` - a
-table with one row per sample, recording which habitat type each sample was collected
-from. This file will be important when we come to analyse the data in Section 3.
+Alongside the FASTQ files, the `data/` folder contains a `full_data/` folder with the
+processed results for **all** samples: the sequence table (`seqtab.nochim.rds`), the
+taxonomy (`taxa.rds`), and `sample_metadata.csv` - a table with one row per sample,
+recording which habitat type each sample was collected from. You will use these from
+**Task 13** onwards.
 
 ### Task 2: Install and load packages (libraries)
 
 ```{code-cell} r
-# Install libraries
-if (!require("BiocManager", quietly = TRUE)) {
-  install.packages("BiocManager")
-}
-# a bioinformatic package to denoise amplicon sequencing data and infer ASVs
-BiocManager::install("dada2")
-# a bioinformatic package to import, store, analyse, and plot microbiome
-# (and phylogenetic) sequencing data
-BiocManager::install("phyloseq")
-# a package for handling large biological sequences (e.g., DNA, RNA, proteins)
-BiocManager::install("Biostrings")
-# a package for plotting
-install.packages("ggplot2")
- # a useful package for community ecology
-install.packages("vegan")
+# # Install libraries
+# if (!require("BiocManager", quietly = TRUE)) {
+#   install.packages("BiocManager")
+# }
+# # a bioinformatic package to denoise amplicon sequencing data and infer ASVs
+# BiocManager::install("dada2")
+# # a bioinformatic package to import, store, analyse, and plot microbiome
+# # (and phylogenetic) sequencing data
+# BiocManager::install("phyloseq")
+# # a package for handling large biological sequences (e.g., DNA, RNA, proteins)
+# BiocManager::install("Biostrings")
+# BiocManager::install("DECIPHER") # this can take a little while to install
+# # a package for plotting
+# install.packages("ggplot2")
+#  # a useful package for community ecology
+# install.packages("vegan")
+# install.packages("phangorn")
 
 # Load libraries
 library(dada2)
@@ -178,19 +177,28 @@ The data must be read into the R environment. First point R at the folder contai
 your downloaded FASTQ files, then list and pair up the forward and reverse reads:
 
 ```{code-cell} r
-# Forward and reverse fastq filenames have format:
-#   SAMPLENAME_1.fq.gz and SAMPLENAME_2.fq.gz
-fnFs <- sort(list.files(path, pattern = "_1\\.fq\\.gz$", full.names = TRUE))
-fnRs <- sort(list.files(path, pattern = "_2\\.fq\\.gz$", full.names = TRUE))
+# List ALL forward and reverse fastq files
+# (format: SAMPLENAME_1.fq.gz and SAMPLENAME_2.fq.gz)
+fnFs_all <- sort(list.files(path, pattern = "_1\\.fq\\.gz$", full.names = TRUE))
+fnRs_all <- sort(list.files(path, pattern = "_2\\.fq\\.gz$", full.names = TRUE))
+length(fnFs_all)   # how many samples there are in total
+```
 
-# Extract sample names (e.g. "Sample1_1.fq.gz" -> "Sample1")
+```{code-cell} r
+# To keep run times down, we will only process the first few samples in Tasks 3-13.
+# You COULD process every sample by running fnFs <- fnFs_all and fnRs <- fnRs_all
+# instead - but this would take many hours on a laptop.
+n_subset <- 3
+fnFs <- fnFs_all[1:n_subset]
+fnRs <- fnRs_all[1:n_subset]
+
 sample.names <- sub("_1\\.fq\\.gz$", "", basename(fnFs))
 ```
 
 Before moving on, check that everything has loaded and paired up correctly:
 
 ```{code-cell} r
-# You should see one name per sample (Sample1 to Sample6)
+# You should see one name per sample in your subset
 sample.names
 
 # Both of these should return TRUE
@@ -293,11 +301,11 @@ names(filtRs) <- sample.names
 
 # Filter and trim
 out <- filterAndTrim(
-  fnFs,
-  filtFs,
-  fnRs,
-  filtRs,
-  truncLen = 0, # c(X, Y), # DO: need to give initial values
+  fwd=fnFs,
+  filt=filtFs,
+  rev=fnRs,
+  filt.rev=filtRs,
+  truncLen = c(200, 210),
   maxN = 0,
   maxEE = c(2, 2),
   truncQ = 2,
@@ -308,41 +316,30 @@ out <- filterAndTrim(
 
 head(out)
 saveRDS(out, file = file.path(save_path, "out.rds"))
-
-# Continue after filtering
-filt_path <- file.path(save_path, "filtered")
-
-# List filtered files
-filtFs <- sort(list.files(
-  filt_path,
-  pattern = "_F_filt.fastq.gz",
-  full.names = TRUE
-))
-filtRs <- sort(list.files(
-  filt_path,
-  pattern = "_R_filt.fastq.gz",
-  full.names = TRUE
-))
-
-# Extract sample names from filtered files
-sample.names <- sapply(strsplit(basename(filtFs), "_"), function(x) {
-  paste(x[1:(length(x) - 2)], collapse = "_")
-})
 ```
 
-**Checkpoint:** Set `X` and `Y` to the position at which you want to truncate the
-forward and reverse reads. These were sequenced as 250 bp reads, but because the primers
-were already removed with cutadapt, the reads are now a little shorter (ca. 230 bp) –
-check the x-axis of your quality profiles from Task 4. For example, if forward-read
-quality drops off around position 200, you would set `X` to 200.
+```{code-cell} r
+# TODO - this isn't required - but there should be a warning if you lose all your data?
+# Keep only samples that still have reads after filtering
+keep <- file.exists(filtFs)
+filtFs <- filtFs[keep]
+filtRs <- filtRs[keep]
+sample.names <- sample.names[keep]
+```
+
+**Checkpoint:** Set `X` and `Y` (currently set to `200` and `210`, respectively) to the
+position at which you want to truncate the forward and reverse reads. These were
+sequenced as 250 bp reads, but because the primers were already removed with cutadapt,
+the reads are now a little shorter (ca. 230 bp) - check the x-axis of your quality
+profiles from Task 4.
 
 When choosing your values, keep two rules in mind:
 
 - **Don't set them longer than the reads.** `filterAndTrim()` discards any read shorter
   than `truncLen`, so values that are too high will throw away most of your data.
 - **Leave enough overlap to merge.** The forward and reverse reads must still overlap by
-  at least ~20 bp after truncation, so `X` + `Y` needs to be at least ~20 bp longer than
-  your amplicon (≈ 253 bp for the 16S V4 region with primers removed).
+  at least ~20 bp after truncation, so `X + Y` needs to be at least ~20 bp longer than
+  your amplicon (ca. 380 bp for the 18S V4 region with primers removed).
 
 ### Task 6: Learn error rates
 
@@ -393,10 +390,6 @@ take a break!**
 dadaFs <- dada(filtFs, err = errF, multithread = TRUE)
 dadaRs <- dada(filtRs, err = errR, multithread = TRUE)
 
-# Inspect the returned dada-class object for the first sample
-dadaFs[[1]]
-dadaRs[[1]]
-
 # Save RDS - this allows you to reload the R data, rather than running the whole
 # script above (e.g. if your R session crashes for whatever reason)
 saveRDS(dadaFs, file = file.path(save_path, "dadaFs.rds"))
@@ -407,7 +400,12 @@ saveRDS(dadaRs, file = file.path(save_path, "dadaRs.rds"))
 # dadaRs <- readRDS(file.path(save_path, "dadaRs.rds"))
 ```
 
-**Checkpoint:** Look at the printed summary for `dadaFs[[1]]`. Ut should read something
+```{code-cell} r
+# Inspect the returned dada-class object for the first sample
+summary(dadaFs[[1]])
+```
+
+**Checkpoint:** Look at the printed summary for `dadaFs[[1]]`. It should read something
 like `X sequence variants were inferred from Y input unique sequences.` Why is X usually
 much smaller than Y? What does that tell you about the relationship between unique
 sequences and real biological variants?
@@ -423,7 +421,7 @@ mergers <- mergePairs(dadaFs, filtFs, dadaRs, filtRs, verbose = TRUE)
 saveRDS(mergers, file = file.path(save_path, "merged_pairs.rds"))
 
 # Inspect the merged pairs for the first sample
-head(mergers[[1]])
+str(mergers[[1]])
 ```
 
 ### Task 9: Construct sequence table
@@ -451,12 +449,17 @@ write.csv(
 )
 ```
 
+```{code-cell} r
+hist(seq_length_distribution)
+```
+
 **Checkpoint:** Open `sequence_length_distribution.csv` in (e.g.) Excel. Given your
 amplicon target, what length would you expect most sequences to be? Are there any
-sequences at unexpected lengths, and if so, what might explain them? **Optional
-extension:** filter `seqtab` down to only the expected length range before continuing
-(e.g., `seqtab <- seqtab[, nchar(colnames(seqtab)) %in% seq(250, 256)]`, adjusted to
-your expected range).
+sequences at unexpected lengths, and if so, what might explain them?
+
+**Optional extension:** filter `seqtab` down to only the expected length range before
+continuing (e.g., `seqtab <- seqtab[, nchar(colnames(seqtab)) %in% seq(360, 400)]`,
+adjusted to your expected range).
 
 ### Task 10: Remove chimeras
 
@@ -547,38 +550,47 @@ writeXStringSet(asv_dna, filepath = file.path(save_path, "seqtab_asvs.fasta"))
 
 ### Task 13: Assign taxonomy
 
-Taxonomy assignment against a full reference database can take hours to run, so rather
-than have you run it live, we've pre-computed it for you. `assignTaxonomy()` classifies
-each ASV against a reference database (down to genus level), and `addSpecies()` adds
-species-level calls where the match is confident enough.
+Taxonomy assignment against a full reference database can take a long time to run, so
+rather than have you run it live, we've pre-computed it for you. `assignTaxonomy()`
+compares each ASV against a reference database and assigns it to a lineage, only keeping
+ranks where it is confident enough in the assignment - so many ASVs will be classified
+to, say, Family but not Genus or Species.
 
-We used the [SILVA v138.2 reference database](https://www.arb-silva.de), which contains
-reference 18S sequences from across eukaryotes.
+We used the [PR2 database](https://github.com/pr2database/pr2database) (version 5.1.1),
+a curated reference database of eukaryotic 18S sequences. PR2 classifies each ASV into
+nine ranks (domain, supergroup, division, subdivision, class, order, family, genus, and
+species). Because PR2 already includes species names, `assignTaxonomy()` assigns species
+directly and we don't need the separate `addSpecies()` step that you will find in other
+pipelines (e.g., analyses of 16S bacterial data).
 
 ```{code-block} r
 # For your reference, this is how the pre-computed results were generated
 # (you do not need to run it):
 
-silva_genus <- file.path(
-  path,
-  "silva_reference_database/silva_nr99_v138.2_toGenus_trainset.fa.gz"
-)
-silva_species <- file.path(
-  path,
-  "silva_reference_database/silva_v138.2_assignSpecies.fa.gz"
-)
-
-set.seed(123) # assignTaxonomy bootstraps, so set a seed for reproducibility
-
-taxa <- assignTaxonomy(
-  seqtab.nochim,
-  file.path(path, "silva_nr99_v138.2_toGenus_trainset.fa.gz"),
-  multithread = TRUE
-)
-species <- addSpecies(taxa, file.path(path, "silva_v138.2_assignSpecies.fa.gz"))
-
+pr2 <- "pr2_version_5.1.1_SSU_dada2.fasta.gz"
+taxa <- assignTaxonomy(seqtab.nochim, pr2, multithread = TRUE,
+                        taxLevels = c("Domain", "Supergroup", "Division", "Subdivision",
+                                      "Class", "Order", "Family", "Genus", "Species"))
 saveRDS(taxa, "taxa.rds")
-saveRDS(species, "species.rds")
+```
+
+```{code-cell} r
+# Load the pre-computed taxonomy (this covers the ASVs from ALL samples)
+taxa <- readRDS(file.path(path, "full_data", "taxa.rds"))
+```
+
+```{code-cell} r
+str(taxa)
+```
+
+```{code-cell} r
+# Check that your ASVs are in the pre-computed taxonomy (this should be close to 1)
+mean(colnames(seqtab.nochim) %in% rownames(taxa))
+
+# Preview (without the long ASV sequence as rownames, for readability)
+taxa.print <- taxa
+rownames(taxa.print) <- NULL
+head(taxa.print)
 ```
 
 **Checkpoint:** The taxonomy table is matched to your ASVs by their DNA sequence. If the
@@ -587,6 +599,22 @@ check above is well below 1, some of your ASVs differ from the ones we pre-compu
 when the phyloseq object is built in Section 3. Ask a demonstrator if this happens.
 
 ### Task 14: Inspect rarefaction curves
+
+**From here on we switch to the full dataset.** You have now processed a subset of
+samples from raw reads to ASVs with taxonomy. If you had run Tasks 3-13 on every sample
+(using `fnFs_all` and `fnRs_all` in Task 3), you would have produced exactly the files
+below. We have done that for you, so you can carry on with the full dataset without
+waiting hours. These objects replace your own `seqtab.nochim` and `taxa`, so the rest of
+the code stays the same.
+
+```{code-cell} r
+seqtab.nochim <- readRDS(file.path(path, "full_data", "seqtab.nochim.rds"))
+taxa          <- readRDS(file.path(path, "full_data", "taxa.rds"))
+
+dim(seqtab.nochim)   # number of samples x number of ASVs in the full dataset
+
+rownames(seqtab.nochim)
+```
 
 Due to forces outside our control, different samples were sequenced to different depths
 and so richness estimates aren't directly comparable across samples until that's
@@ -605,7 +633,7 @@ cat("Samples retained:", nrow(seqtab_keep), "of", nrow(seqtab.nochim), "\n")
 raref_plot_dir <- file.path(save_path, "rarefaction_curves")
 dir.create(raref_plot_dir, recursive = TRUE, showWarnings = FALSE)
 
-pdf(file.path(raref_plot_dir, "rarefaction_curves.pdf"), width = 10, height = 8)
+#pdf(file.path(raref_plot_dir, "rarefaction_curves.pdf"), width = 10, height = 8)
 rarecurve(
   seqtab_keep,
   step = 50,
@@ -616,14 +644,13 @@ rarecurve(
   xlab = "Sequencing depth (reads per sample)",
   ylab = "Observed ASV richness"
 )
-dev.off()
+#dev.off()
 ```
 
 **Checkpoint:** Open the rarefaction curve PDF. Have all retained samples' curves
 flattened off? Are there any samples with an unusually low read depth that you'd
 consider excluding entirely, rather than letting them drag down the rarefaction depth
-for every other sample? With only six samples, think carefully about the cost of losing
-one.
+for every other sample?
 
 ### Task 15: Rarefy the sequence table
 
@@ -678,28 +705,19 @@ write.csv(
 
 ### Task 16: Match taxonomy to the rarefied ASVs
 
-Since rarefaction can drop some ASVs entirely, subset your taxonomy tables so they only
-contain the ASVs still present in your rarefied data.
+Since rarefaction can drop some ASVs entirely, subset your taxonomy table so it only
+contains the ASVs still present in your rarefied data.
 
 ```{code-cell} r
 rarefied_asvs <- colnames(seqtab.nochim.rarefied)
 
 taxa_rarefied <- taxa[rownames(taxa) %in% rarefied_asvs, , drop = FALSE]
-species_rarefied <- species[
-  rownames(species) %in% rarefied_asvs,
-  ,
-  drop = FALSE
-]
 
 saveRDS(taxa_rarefied, file = file.path(save_path, "taxa_rarefied.rds"))
-saveRDS(species_rarefied, file = file.path(save_path, "species_rarefied.rds"))
+
 write.csv(
   as.data.frame(taxa_rarefied),
   file = file.path(save_path, "taxonomy_assignment_rarefied.csv")
-)
-write.csv(
-  as.data.frame(species_rarefied),
-  file = file.path(save_path, "species_assignment_rarefied.csv")
 )
 ```
 
@@ -712,12 +730,19 @@ collapsing ASVs that share the same taxonomic assignment into a single combined 
 giving a coarser but often more biologically interpretable summary.
 
 ```{code-cell} r
+otu_tab <- otu_table(seqtab.nochim.rarefied, taxa_are_rows = FALSE)
+dim(otu_tab)
+```
+
+```{code-cell} r
+tax_tab <- tax_table(as.matrix(taxa_rarefied))
+dim(tax_tab)
+```
+
+```{code-cell} r
 # Build a phyloseq object from just the ASV table and taxonomy
-#(sample metadata comes in Section 3)
-ps_asv <- phyloseq(
-  otu_table(seqtab.nochim.rarefied, taxa_are_rows = FALSE),
-  tax_table(as.matrix(taxa_rarefied))
-)
+# (sample metadata comes in Section 3)
+ps_asv <- phyloseq(otu_tab, tax_tab)
 
 # Collapse ASVs sharing the same genus-level assignment into VTs
 ps_vt <- tax_glom(ps_asv, taxrank = "Genus", NArm = FALSE)
@@ -747,30 +772,22 @@ Section 3 analyses at that coarser level as an extension.*
 
 ### Task 18: Import sample metadata
 
-Load the metadata file you downloaded back in **Task 1**. This is what lets us connect
-the community composition of each sample to which habitat it came from.
+Load the EFN site habitat file from the `full_data` folder you downloaded in **Task 1**.
+This is what lets us connect the community composition of each sample to a land cover
+classification [^1].
 
-The file has one row per sample, with a `Sample` column that matches your `sample.names`
-exactly (`Sample1` to `Sample6`) and a `Habitat_type` column, e.g.:
+```{code-cell} r
+site_habitats <- read.csv(file.path(path, "full_data", "efn_habitats.csv"))
+rownames(site_habitats) <- site_habitats$site
 
-```text
-Sample,Habitat_type
-Sample1,Woodland
-Sample2,Woodland
-...
+head(site_habitats)
 ```
 
 ```{code-cell} r
-metadata <- read.csv(
-  file.path(path, "sample_metadata.csv"),
-  row.names = "Sample"
-)
-
-head(metadata)
-table(metadata$Habitat_type)
+table(site_habitats$habitat)
 ```
 
-**Checkpoint:** `table(metadata$Habitat_type)` shows how many samples fall into each
+**Checkpoint:** `table(site_habitats$habitat)` shows how many samples fall into each
 habitat type. Are your groups reasonably balanced, or is one habitat type represented by
 far fewer samples than the others? Keep this in mind when interpreting later results -
 comparisons built on very few samples are less reliable.
@@ -783,14 +800,15 @@ analysis from here on works directly from this object.
 
 ```{code-cell} r
 # Check every sample in your sequence table has a matching metadata row (and vice versa)
-setdiff(rownames(seqtab.nochim.rarefied), rownames(metadata))
-setdiff(rownames(metadata), rownames(seqtab.nochim.rarefied))
+setdiff(rownames(site_habitats), rownames(seqtab.nochim.rarefied))
+```
 
+```{code-cell} r
 # Assemble the phyloseq object from the rarefied data
 ps <- phyloseq(
-  otu_table(seqtab.nochim.rarefied, taxa_are_rows = FALSE),
-  sample_data(metadata),
-  tax_table(as.matrix(taxa_rarefied))
+  otu_tab,
+  sample_data(site_habitats),
+  tax_tab
 )
 
 ps
@@ -812,16 +830,16 @@ ASVs), and the Shannon index (which accounts for both richness and evenness).
 ```{code-cell} r
 # Calculate diversity metrics per sample
 alpha_div <- estimate_richness(ps, measures = c("Observed", "Shannon"))
-alpha_div$Habitat_type <- sample_data(ps)$Habitat_type
+alpha_div$habitat <- sample_data(ps)$habitat
 
 write.csv(alpha_div, file = file.path(save_path, "alpha_diversity.csv"))
 
 # Plot richness and Shannon diversity by habitat type
 p <- plot_richness(
   ps,
-  x = "Habitat_type",
+  x = "habitat",
   measures = c("Observed", "Shannon"),
-  color = "Habitat_type"
+  color = "habitat"
 ) +
   theme_bw()
 p
@@ -833,7 +851,7 @@ ggsave(
 )
 
 # Does diversity differ significantly between habitat types?
-kruskal.test(Shannon ~ Habitat_type, data = alpha_div)
+kruskal.test(Shannon ~ habitat, data = alpha_div)
 ```
 
 **Checkpoint:** Looking at the plot, does one habitat type appear consistently more or
@@ -855,7 +873,7 @@ relative distances between samples as closely as possible.
 # Ordinate samples using Bray-Curtis dissimilarity and NMDS
 ord <- ordinate(ps, method = "NMDS", distance = "bray")
 
-p <- plot_ordination(ps, ord, color = "Habitat_type") +
+p <- plot_ordination(ps, ord, type="samples", color = "habitat") +
   geom_point(size = 3) +
   theme_bw()
 p
@@ -871,10 +889,8 @@ ggsave(
 scattered throughout the plot? Also check the printed "stress" value from `ord` (run
 `ord` to see it) - as a rough guide, stress below 0.2 suggests the 2D plot is a
 reasonably faithful representation of the underlying community differences; much above
-that, and the plot should be interpreted more cautiously. With only six samples, you may
-get a warning that stress is (nearly) zero: with so few points, NMDS can almost always
-find a near-perfect 2D arrangement, so a very low stress here is not a sign of a
-particularly good result.
+that, and the plot should be interpreted more cautiously. You also need to be wary of
+stress that is nearly zero: this happens when you have few sites.
 
 ### Task 22: Testing whether habitat type explains community composition
 
@@ -888,7 +904,7 @@ bray_dist <- vegdist(comm_matrix, method = "bray")
 
 # PERMANOVA
 permanova_result <- adonis2(
-  bray_dist ~ Habitat_type,
+  bray_dist ~ habitat,
   data = as(sample_data(ps), "data.frame")
 )
 permanova_result
@@ -900,22 +916,19 @@ result compare with your visual impression from the ordination plot in **Task 21
 look at the `R2` value, which tells you the proportion of variation explained by habitat
 type.
 
-PERMANOVA works by shuffling the habitat labels between samples. With six samples there
-are only a handful of distinct ways to do this (e.g. 10 ways to split six samples into
-two groups of three), so the smallest possible p-value is limited (0.1 in that case).
-How many samples per habitat would you want in a real study?
-
 ### Task 23 (Bonus): Taxonomic composition by habitat type
 
 It's often useful to look beyond overall diversity and see *which* taxa are actually
 driving differences between habitats.
 
 ```{code-cell} r
-# Summarise relative abundance at a chosen taxonomic rank (e.g. Phylum)
+# Summarise relative abundance at a chosen taxonomic rank (e.g. Subdivision)
 ps_rel <- transform_sample_counts(ps, function(x) x / sum(x))
+```
 
-p <- plot_bar(ps_rel, fill = "Phylum") +
-  facet_wrap(~Habitat_type, scales = "free_x") +
+```{code-cell} r
+p <- plot_bar(ps_rel, fill = "Subdivision") +
+  facet_wrap(~ habitat, scales = "free_x") +
   theme_bw() +
   labs(y = "Relative abundance")
 p
@@ -927,7 +940,7 @@ ggsave(
 )
 ```
 
-**Checkpoint:** Are there any phyla that appear consistently more abundant in one
+**Checkpoint:** Are there any groups that appear consistently more abundant in one
 habitat type than others? Does this help explain the pattern (or lack of one) you found
 in **Tasks 21-22**?
 
@@ -943,13 +956,11 @@ treat it as a bonus if you have time and interest.
 ### Task 24 (Optional): Build a phylogenetic tree of your ASVs
 
 ```{code-cell} r
-BiocManager::install("DECIPHER") # this can take a little while to install
-install.packages("phangorn")
-
 library(DECIPHER)
 library(phangorn)
 
-seqs <- getSequences(seqtab.nochim.rarefied)
+# Use the 300 most abundant ASVs to keep run time manageable
+seqs <-  names(sort(colSums(seqtab.nochim.rarefied), decreasing = TRUE))[1:300]
 names(seqs) <- seqs
 
 # Alignment can take a while for many ASVs
@@ -966,8 +977,8 @@ plot(treeNJ, main = "Neighbour-joining tree of ASVs", cex = 0.5)
 dev.off()
 ```
 
-**Checkpoint:** Open the saved tree plot. Do ASVs assigned to the same phylum in **Task
-13** tend to sit near each other on the tree?
+**Checkpoint:** Open the saved tree plot. Do ASVs assigned to the same subdivision in
+**Task 13** tend to sit near each other on the tree?
 
 ### Task 25 (Optional): Phylogenetically-informed ordination
 
@@ -992,6 +1003,12 @@ ggsave(
 )
 ```
 
+*Note: `phyloseq()` keeps only the ASVs that are in the tree, so this ordination is
+based on the 300 most abundant ASVs from Task 24.*
+
 **Checkpoint:** How does this compare to the Bray-Curtis ordination from **Task 21**?
 UniFrac accounts for evolutionary relatedness between ASVs, while Bray-Curtis treats
 every ASV as equally different from every other.
+
+[^1]:  How was this file created? We'll revisit this in the [GIS
+    practical](../gis_practical/gis_pratical.md).

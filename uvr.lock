@@ -1,6 +1,6 @@
 [r]
 version = "4.6.1"
-bioc_version = "3.23"
+bioc_version = "3.24"
 
 [[package]]
 name = "BH"
@@ -12,29 +12,29 @@ checksum = "md5:4b82aea7c6223ea0048c3edbe1a2caa0"
 
 [[package]]
 name = "Biobase"
-version = "2.72.0"
+version = "2.74.0"
 source = "bioconductor"
-raw_version = "2.72.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/Biobase_2.72.0.tar.gz"
-checksum = "md5:b3b23749597ddfccf0daeee65d1ec8f8"
+raw_version = "2.74.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/Biobase_2.74.0.tar.gz"
+checksum = "md5:6d08ba7113681e458f1a9bd2ab3b30dd"
 requires = ["BiocGenerics"]
 
 [[package]]
 name = "BiocGenerics"
-version = "0.58.1"
+version = "0.60.0"
 source = "bioconductor"
-raw_version = "0.58.1"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/BiocGenerics_0.58.1.tar.gz"
-checksum = "md5:6aa4beaff2e84c0ff9d155a346a66eaa"
+raw_version = "0.60.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/BiocGenerics_0.60.0.tar.gz"
+checksum = "md5:43ed232e58d239d7841e93b8755063fb"
 requires = ["generics"]
 
 [[package]]
 name = "BiocParallel"
-version = "1.46.0"
+version = "1.48.0"
 source = "bioconductor"
-raw_version = "1.46.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/BiocParallel_1.46.0.tar.gz"
-checksum = "md5:6b273932d1944fa81ae0e2cf8a2cc471"
+raw_version = "1.48.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/BiocParallel_1.48.0.tar.gz"
+checksum = "md5:9627f336a5c0b9a9460af509bed4fed5"
 requires = [
     "futile.logger",
     "snow",
@@ -45,11 +45,11 @@ requires = [
 
 [[package]]
 name = "Biostrings"
-version = "2.80.2"
+version = "2.82.0"
 source = "bioconductor"
-raw_version = "2.80.2"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/Biostrings_2.80.2.tar.gz"
-checksum = "md5:1ca4c420eb164cef95edad78b9a8baea"
+raw_version = "2.82.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/Biostrings_2.82.0.tar.gz"
+checksum = "md5:dfb3dcbb76def1dffdedf69d7a23e6cb"
 requires = [
     "BiocGenerics",
     "S4Vectors",
@@ -64,48 +64,43 @@ requires = [
 
 [[package]]
 name = "DBI"
-version = "1.3.0"
+version = "1.4.0"
 source = "cran"
-raw_version = "1.3.0"
-url = "https://cran.r-project.org/src/contrib/DBI_1.3.0.tar.gz"
-checksum = "md5:ce5e3153cc7395a2aac452db1099d003"
+raw_version = "1.4.0"
+url = "https://cran.r-project.org/src/contrib/DBI_1.4.0.tar.gz"
+checksum = "md5:ef3752140770dafc063a8fbd35ee18f8"
 
 [[package]]
-name = "DelayedArray"
-version = "0.38.2"
+name = "DECIPHER"
+version = "3.10.0"
 source = "bioconductor"
-raw_version = "0.38.2"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/DelayedArray_0.38.2.tar.gz"
-checksum = "md5:01223fbdc2a77a81a05b2683f1bd317f"
+raw_version = "3.10.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/DECIPHER_3.10.0.tar.gz"
+checksum = "md5:23396fee892e2c4b3f92ac1d06bd39a2"
 requires = [
-    "Matrix",
-    "BiocGenerics",
-    "MatrixGenerics",
+    "Biostrings",
+    "DBI",
     "S4Vectors",
     "IRanges",
-    "S4Arrays",
-    "SparseArray",
+    "XVector",
+    "Biostrings",
+    "S4Vectors",
+    "IRanges",
+    "XVector",
 ]
 
 [[package]]
 name = "GenomicAlignments"
-version = "1.48.0"
+version = "1.50.0"
 source = "bioconductor"
-raw_version = "1.48.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/GenomicAlignments_1.48.0.tar.gz"
-checksum = "md5:37dc95156b10e04873ca4d08f13802ce"
+raw_version = "1.50.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/GenomicAlignments_1.50.0.tar.gz"
+checksum = "md5:a1ac493943511e47f3a0bc883f845a0d"
 requires = [
     "BiocGenerics",
     "S4Vectors",
     "IRanges",
     "Seqinfo",
-    "GenomicRanges",
-    "SummarizedExperiment",
-    "Biostrings",
-    "Rsamtools",
-    "BiocGenerics",
-    "S4Vectors",
-    "IRanges",
     "GenomicRanges",
     "Biostrings",
     "Rsamtools",
@@ -117,11 +112,11 @@ requires = [
 
 [[package]]
 name = "GenomicRanges"
-version = "1.64.0"
+version = "1.66.0"
 source = "bioconductor"
-raw_version = "1.64.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/GenomicRanges_1.64.0.tar.gz"
-checksum = "md5:16b687fa031d965176f4e50532fef0a1"
+raw_version = "1.66.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/GenomicRanges_1.66.0.tar.gz"
+checksum = "md5:3bf29f68f3a3ccdb091702cfe19bbb13"
 requires = [
     "BiocGenerics",
     "S4Vectors",
@@ -131,11 +126,11 @@ requires = [
 
 [[package]]
 name = "IRanges"
-version = "2.46.0"
+version = "2.48.0"
 source = "bioconductor"
-raw_version = "2.46.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/IRanges_2.46.0.tar.gz"
-checksum = "md5:19207bce0e7449363d4bd4e1f4c84dd0"
+raw_version = "2.48.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/IRanges_2.48.0.tar.gz"
+checksum = "md5:8512272c72fc60402fac9b59dc6e40b3"
 requires = [
     "BiocGenerics",
     "S4Vectors",
@@ -195,15 +190,6 @@ raw_version = "1.7-6"
 url = "https://cran.r-project.org/src/contrib/Matrix_1.7-6.tar.gz"
 checksum = "md5:92502b5e17bc36390d9e52c0f2c2e0f0"
 requires = ["lattice"]
-
-[[package]]
-name = "MatrixGenerics"
-version = "1.24.0"
-source = "bioconductor"
-raw_version = "1.24.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/MatrixGenerics_1.24.0.tar.gz"
-checksum = "md5:4695a279932ea75cf770fc4e3327e854"
-requires = ["matrixStats"]
 
 [[package]]
 name = "R6"
@@ -275,19 +261,19 @@ requires = [
 
 [[package]]
 name = "Rhtslib"
-version = "3.8.0"
+version = "3.10.0"
 source = "bioconductor"
-raw_version = "3.8.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/Rhtslib_3.8.0.tar.gz"
-checksum = "md5:eb9cfc0b4db5c7cd7f6aa4c76d23b74e"
+raw_version = "3.10.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/Rhtslib_3.10.0.tar.gz"
+checksum = "md5:4215fdd93745ca497159712b87ac8d17"
 
 [[package]]
 name = "Rsamtools"
-version = "2.28.0"
+version = "2.30.0"
 source = "bioconductor"
-raw_version = "2.28.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/Rsamtools_2.28.0.tar.gz"
-checksum = "md5:25f396ca7d0e44d30f6e46d70c7c1fc6"
+raw_version = "2.30.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/Rsamtools_2.30.0.tar.gz"
+checksum = "md5:efc207791308f028bc0b3b1b7f0f15de"
 requires = [
     "Seqinfo",
     "GenomicRanges",
@@ -306,28 +292,12 @@ requires = [
 ]
 
 [[package]]
-name = "S4Arrays"
-version = "1.12.1"
-source = "bioconductor"
-raw_version = "1.12.1"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/S4Arrays_1.12.1.tar.gz"
-checksum = "md5:de6c0e780bffc8fdd8d016f368769246"
-requires = [
-    "Matrix",
-    "abind",
-    "BiocGenerics",
-    "S4Vectors",
-    "IRanges",
-    "S4Vectors",
-]
-
-[[package]]
 name = "S4Vectors"
-version = "0.50.3"
+version = "0.52.0"
 source = "bioconductor"
-raw_version = "0.50.3"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/S4Vectors_0.50.3.tar.gz"
-checksum = "md5:78e199c653ffa787875688cd5f1cef3f"
+raw_version = "0.52.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/S4Vectors_0.52.0.tar.gz"
+checksum = "md5:2d2b7ad1f9a3d901f4d6bf9fe9148c7f"
 requires = ["BiocGenerics"]
 
 [[package]]
@@ -340,11 +310,11 @@ checksum = "md5:efb87f59334cee4c9ea0a8af20bf80e6"
 
 [[package]]
 name = "Seqinfo"
-version = "1.2.0"
+version = "1.4.0"
 source = "bioconductor"
-raw_version = "1.2.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/Seqinfo_1.2.0.tar.gz"
-checksum = "md5:b6bda99a95704fab8638e7caaf4646e4"
+raw_version = "1.4.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/Seqinfo_1.4.0.tar.gz"
+checksum = "md5:591b82edb8442041f4b1fb1c87c61dd8"
 requires = [
     "BiocGenerics",
     "S4Vectors",
@@ -353,11 +323,11 @@ requires = [
 
 [[package]]
 name = "ShortRead"
-version = "1.70.0"
+version = "1.72.0"
 source = "bioconductor"
-raw_version = "1.70.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/ShortRead_1.70.0.tar.gz"
-checksum = "md5:856d3095a8ffbcfcbd0ac30436d46b90"
+raw_version = "1.72.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/ShortRead_1.72.0.tar.gz"
+checksum = "md5:bb4cf3fc54bc65a400e246b43c04da5a"
 requires = [
     "BiocGenerics",
     "BiocParallel",
@@ -381,53 +351,12 @@ requires = [
 ]
 
 [[package]]
-name = "SparseArray"
-version = "1.12.3"
-source = "bioconductor"
-raw_version = "1.12.3"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/SparseArray_1.12.3.tar.gz"
-checksum = "md5:5fa998d87e368b0afd8b589cd9a421f9"
-requires = [
-    "Matrix",
-    "BiocGenerics",
-    "MatrixGenerics",
-    "S4Vectors",
-    "S4Arrays",
-    "matrixStats",
-    "IRanges",
-    "XVector",
-    "S4Vectors",
-    "IRanges",
-    "XVector",
-]
-
-[[package]]
-name = "SummarizedExperiment"
-version = "1.42.0"
-source = "bioconductor"
-raw_version = "1.42.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/SummarizedExperiment_1.42.0.tar.gz"
-checksum = "md5:03714c185f20dd1c45bb8772d544d750"
-requires = [
-    "MatrixGenerics",
-    "GenomicRanges",
-    "Biobase",
-    "Matrix",
-    "BiocGenerics",
-    "S4Vectors",
-    "IRanges",
-    "Seqinfo",
-    "S4Arrays",
-    "DelayedArray",
-]
-
-[[package]]
 name = "XVector"
-version = "0.52.0"
+version = "0.54.0"
 source = "bioconductor"
-raw_version = "0.52.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/XVector_0.52.0.tar.gz"
-checksum = "md5:d3f45d565b9d6804c95d4ca1a4ec81d2"
+raw_version = "0.54.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/XVector_0.54.0.tar.gz"
+checksum = "md5:5b85d5b12880daca9074993513b7b52e"
 requires = [
     "BiocGenerics",
     "S4Vectors",
@@ -438,14 +367,6 @@ requires = [
     "S4Vectors",
     "IRanges",
 ]
-
-[[package]]
-name = "abind"
-version = "1.4.8"
-source = "cran"
-raw_version = "1.4-8"
-url = "https://cran.r-project.org/src/contrib/abind_1.4-8.tar.gz"
-checksum = "md5:7a440111cd1e24356d558ac55a65dc98"
 
 [[package]]
 name = "ade4"
@@ -489,11 +410,11 @@ dev = true
 
 [[package]]
 name = "biomformat"
-version = "1.40.0"
+version = "1.42.0"
 source = "bioconductor"
-raw_version = "1.40.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/biomformat_1.40.0.tar.gz"
-checksum = "md5:a3efbb0be515b21f050dd1f41e86c680"
+raw_version = "1.42.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/biomformat_1.42.0.tar.gz"
+checksum = "md5:7aff7b404ce21213ac22788c4878f60c"
 requires = [
     "jsonlite",
     "Matrix",
@@ -541,11 +462,11 @@ dev = true
 
 [[package]]
 name = "cigarillo"
-version = "1.2.1"
+version = "1.4.0"
 source = "bioconductor"
-raw_version = "1.2.1"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/cigarillo_1.2.1.tar.gz"
-checksum = "md5:68182faeb5bef61b9543067b36fc8347"
+raw_version = "1.4.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/cigarillo_1.4.0.tar.gz"
+checksum = "md5:bd16412a294332622ad813f46d8975e0"
 requires = [
     "BiocGenerics",
     "S4Vectors",
@@ -636,11 +557,11 @@ checksum = "md5:bb290c70d23b2200006187ac7839116f"
 
 [[package]]
 name = "dada2"
-version = "1.40.0"
+version = "1.42.0"
 source = "bioconductor"
-raw_version = "1.40.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/dada2_1.40.0.tar.gz"
-checksum = "md5:7b804276d0f5e33f11d07da065b5a716"
+raw_version = "1.42.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/dada2_1.42.0.tar.gz"
+checksum = "md5:7faa87a3433fe6af2ff831e6f8b3fd09"
 requires = [
     "Rcpp",
     "Biostrings",
@@ -750,6 +671,14 @@ raw_version = "1.2.0"
 url = "https://cran.r-project.org/src/contrib/fastmap_1.2.0.tar.gz"
 checksum = "md5:f53773acd6ba9a86413e8c2dc6441544"
 dev = true
+
+[[package]]
+name = "fastmatch"
+version = "1.1.8"
+source = "cran"
+raw_version = "1.1-8"
+url = "https://cran.r-project.org/src/contrib/fastmatch_1.1-8.tar.gz"
+checksum = "md5:001c87a7061d0e33363fef194e1bb950"
 
 [[package]]
 name = "foreach"
@@ -1125,14 +1054,6 @@ url = "https://cran.r-project.org/src/contrib/magrittr_2.0.5.tar.gz"
 checksum = "md5:4ee23a88bc1589527696d777d7e68dfc"
 
 [[package]]
-name = "matrixStats"
-version = "1.5.0"
-source = "cran"
-raw_version = "1.5.0"
-url = "https://cran.r-project.org/src/contrib/matrixStats_1.5.0.tar.gz"
-checksum = "md5:8bece992ad950d8528407acee0bc2d1e"
-
-[[package]]
 name = "mgcv"
 version = "1.9.5"
 source = "cran"
@@ -1146,11 +1067,11 @@ requires = [
 
 [[package]]
 name = "multtest"
-version = "2.68.0"
+version = "2.70.0"
 source = "bioconductor"
-raw_version = "2.68.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/multtest_2.68.0.tar.gz"
-checksum = "md5:c81ab89af8bded821d492ba42393c5d3"
+raw_version = "2.70.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/multtest_2.70.0.tar.gz"
+checksum = "md5:1a80ec94564e0cf0d916d72d1d9911a5"
 requires = [
     "BiocGenerics",
     "Biobase",
@@ -1222,12 +1143,31 @@ url = "https://cran.r-project.org/src/contrib/permute_0.10-1.tar.gz"
 checksum = "md5:77db61dea2fca235e65f05cf8cf041a0"
 
 [[package]]
+name = "phangorn"
+version = "2.12.1"
+source = "cran"
+raw_version = "2.12.1"
+url = "https://cran.r-project.org/src/contrib/phangorn_2.12.1.tar.gz"
+checksum = "md5:796e970ad3d9b9677e3358bb32a9478d"
+requires = [
+    "ape",
+    "digest",
+    "fastmatch",
+    "generics",
+    "igraph",
+    "Matrix",
+    "quadprog",
+    "Rcpp",
+    "Rcpp",
+]
+
+[[package]]
 name = "phyloseq"
-version = "1.56.0"
+version = "1.58.0"
 source = "bioconductor"
-raw_version = "1.56.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/phyloseq_1.56.0.tar.gz"
-checksum = "md5:f4df760d610386a41c3eec7418603251"
+raw_version = "1.58.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/phyloseq_1.58.0.tar.gz"
+checksum = "md5:3e1ea26d25865e3babdc529b92e64e02"
 requires = [
     "ade4",
     "ape",
@@ -1391,11 +1331,11 @@ requires = [
 
 [[package]]
 name = "pwalign"
-version = "1.8.0"
+version = "1.10.0"
 source = "bioconductor"
-raw_version = "1.8.0"
-url = "https://bioconductor.org/packages/3.23/bioc/src/contrib/pwalign_1.8.0.tar.gz"
-checksum = "md5:284cea12f42e5fdb06af15c4e80a1fcc"
+raw_version = "1.10.0"
+url = "https://bioconductor.org/packages/3.24/bioc/src/contrib/pwalign_1.10.0.tar.gz"
+checksum = "md5:b2014fb32f770ee6b56687a71e98be56"
 requires = [
     "BiocGenerics",
     "S4Vectors",
@@ -1406,6 +1346,14 @@ requires = [
     "XVector",
     "Biostrings",
 ]
+
+[[package]]
+name = "quadprog"
+version = "1.5.8"
+source = "cran"
+raw_version = "1.5-8"
+url = "https://cran.r-project.org/src/contrib/quadprog_1.5-8.tar.gz"
+checksum = "md5:4483c9a4606a3a19da46fa68f02c8486"
 
 [[package]]
 name = "rappdirs"
@@ -1495,11 +1443,11 @@ checksum = "md5:b52c165e43f4d7fe5cfa15c5c9467ff4"
 
 [[package]]
 name = "roxygen2"
-version = "8.1.1"
+version = "8.1.2"
 source = "cran"
-raw_version = "8.1.1"
-url = "https://cran.r-project.org/src/contrib/roxygen2_8.1.1.tar.gz"
-checksum = "md5:9c8666c36cdff91561fa7176dae67c98"
+raw_version = "8.1.2"
+url = "https://cran.r-project.org/src/contrib/roxygen2_8.1.2.tar.gz"
+checksum = "md5:ce146c075b39f718226cf313faa23c1a"
 requires = [
     "brew",
     "cli",
@@ -1847,11 +1795,11 @@ checksum = "md5:2f70ad0274a5d83a8a9de1dfe85da0ea"
 
 [[package]]
 name = "xfun"
-version = "0.62.0"
+version = "0.63.0"
 source = "cran"
-raw_version = "0.62"
-url = "https://cran.r-project.org/src/contrib/xfun_0.62.tar.gz"
-checksum = "md5:93bc01d797fcdf1e4014998e4c248bd7"
+raw_version = "0.63"
+url = "https://cran.r-project.org/src/contrib/xfun_0.63.tar.gz"
+checksum = "md5:7cd98bde947d959ebede747698411d85"
 dev = true
 
 [[package]]

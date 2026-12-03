@@ -24,7 +24,7 @@ Because these practicals link up and share data, you will need to create a `data
 directory within the practicals directory and then create folders for each practical:
 
 * Create a directory for the practicals (e.g. `eco_evo_data_science`).
-* Within this directory, create the `data`directory. This will contain subfolders with
+* Within this directory, create the `data` directory. This will contain subfolders with
   the data needed for each practical, which can be downloaded from:
   [https://imperialcollegelondon.app.box.com/v/eco-evo-data-science](https://imperialcollegelondon.app.box.com/v/eco-evo-data-science)
 * For each practical, create a new directory to use for each practical:
@@ -71,14 +71,13 @@ You will need to install the following packages:
 # Core GIS package
 install.packages('terra')
 install.packages('sf')
+library(rcartocolor) # plotting
+library(rpart)       # classification models
 ```
 
 You will also need to download the practical data bundle:
 
 * Download the SpatialMethods directory in the [Box site for the
-  module](https://imperialcollegelondon.app.box.com/folder/353759097415) into the `data`
-  directory.
-* Download the SensorSites directory in the [Box site for the
   module](https://imperialcollegelondon.app.box.com/folder/353759097415) into the `data`
   directory.
 

@@ -1242,7 +1242,10 @@ in one habitat and others span several classes.
 # function t() to rotate the matrix first.
 class_max_index <- max.col(t(efn_table), ties='random')
 
-site_habitats <- data.frame(site = colnames(efn_table), habitat=rownames(efn_table)[class_max_index])
+site_habitats <- data.frame(
+  name = colnames(efn_table),
+  habitat=rownames(efn_table)[class_max_index]
+)
 head(site_habitats)
 ```
 
@@ -1589,8 +1592,13 @@ familiar to other users.
 st_write(efn_sites, dsn="efn_sites.shp")
 ```
 
-We will also save our fractal network habitat table.
+We will also save our fractal network sites as BNG coordinates along with the LCM
+habitat type data, and also use this to demonstrate exporting point data back into a CSV
+file.
 
 ```{code-cell} r
-write.csv(site_habitats, "efn_habitats.csv")
+# Merge habitat data to sf object using site name
+efn_sites <- merge(efn_sites, site_habitats)
+
+st_write(efn_sites, "Silwood_EFN_sites_habitat.csv", layer_options = "GEOMETRY=AS_XY")
 ```

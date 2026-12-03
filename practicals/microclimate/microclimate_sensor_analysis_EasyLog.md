@@ -64,15 +64,12 @@ maintain. If you move your data later, you only need to change the code in one p
 # Define the full paths to the folder containing your sensor data and to the
 # metadata file
 sensor_data_folder <- "../data/Microclimate/2025"
-sensor_metadata_file <- "../data/SensorSites/2025/sensor_sites_2025.csv"
+sensor_metadata_file <- "../data/SpatialMethods/sensor_sites_2025.csv"
 
 # Get the paths to all of the TXT files containing climate data from this year.
 # We will use just one file in the main practical, and use all of the files only in
 # the optional extension at the end.
-microclimate_files <- dir(
-  path=sensor_data_folder, pattern="*.txt",
-  recursive = TRUE, full.names = TRUE
-)
+microclimate_files <- dir(path=sensor_data_folder, pattern="*.txt",full.names = TRUE)
 
 # Check what files we found
 print(microclimate_files)
@@ -367,8 +364,13 @@ ggplot(diurnal_data, aes(x = hour, y = mean_temperature, group = 1)) +
 
 ## Export the cleaned logger data
 
+We will save the cleaned data to a new output folder within the practical directory
+
 ```{code-cell} r
-clean_file <- file.path(sensor_data_folder, paste0(sensor_id, "_cleaned.csv"))
+output_folder <- "outputs"
+dir.create(output_folder)
+
+clean_file <- file.path(output_folder, paste0(sensor_id, "_cleaned.csv"))
 write.csv(clean_data, clean_file, row.names = FALSE)
 print(clean_file)
 ```
@@ -382,7 +384,7 @@ step with a single dataset first.
 ### Read and combine logger files
 
 ```{code-cell} r
-all_data <- NULL
+all_data <- list()
 
 for (each_file in microclimate_files) {
   data <- read.csv(each_file, encoding = "latin1")
@@ -394,8 +396,11 @@ for (each_file in microclimate_files) {
   )
 
   data$sensor_id <- sensor_id_each
-  all_data <- rbind(all_data, data)
+  all_data[[each_file]] <- data
 }
+
+names(all_data) <- NULL
+all_data <- do.call(rbind, all_data)
 
 all_data$datetime <- as.POSIXct(all_data$datetime)
 all_data$temperature <- suppressWarnings(as.numeric(all_data$temperature))

@@ -803,8 +803,8 @@ This is what lets us connect the community composition of each sample to a land 
 classification [^1].
 
 ```{code-cell} r
-site_habitats <- read.csv(file.path(path, "full_data", "efn_habitats.csv"))
-rownames(site_habitats) <- site_habitats$site
+site_habitats <- read.csv("../data/SpatialMethods/silwood_EFN_sites_habitat.csv")
+rownames(site_habitats) <- site_habitats$name
 
 head(site_habitats)
 ```

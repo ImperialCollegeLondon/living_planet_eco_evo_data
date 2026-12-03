@@ -22,6 +22,8 @@ model](https://birdnet-web.tucmi.de/) to identify bird species present in the da
 from their calls.
 
 ```{code-cell} R
+:tags: ['remove-output']
+
 # Load packages
 library(birdnetR)
 library(stringr)
@@ -32,6 +34,15 @@ library(dplyr)
 library(ggplot2)
 library(vegan)
 ```
+
+:::{admonition} Field datasets
+:class: important
+
+The two small Monkswood and Parsonage Down datasets are used here to provide a quicker
+demonstration of how to use these techniques. We have
+[pre-processed](preprocessing/preprocessing.md) the much bulkier course data so that it
+can be explored and used in coursework.
+:::
 
 ## Setting up the model
 
@@ -108,6 +119,7 @@ time. The time data here is tricky:
 * We are not interested in the date and time, but just the time itself, to look at when
   birds are singing during the diel cycle. So we use the `hms()` function to get a pure
   time value rather than a date time.
+
 * We need to extract the time components from the file name. The code here uses regular
   expressions to extract the data. You can look at a [detailed
   breakdown](https://regex101.com/r/gYuXBU/2) of the regular expression, but the basic

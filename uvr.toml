@@ -4,15 +4,19 @@ r_version = "4.6.1"
 
 [dependencies]
 DECIPHER = "*"
+bayesplot = "*"
 birdnetR = "*"
 dada2 = "*"
 dplyr = "*"
 ggplot2 = "*"
 janitor = "*"
+openxlsx = "*"
+pak = "*"
 patchwork = "*"
 phangorn = "*"
 phyloseq = "*"
 rcartocolor = "*"
+readxl = "*"
 rpart = "*"
 seewave = "*"
 sf = "*"
@@ -23,6 +27,10 @@ vegan = "*"
 
 [dependencies.Biostrings]
 bioc = true
+
+[dependencies.ctrest]
+git = "YoshihiroNakashima/ctrest"
+rev = "e199848"
 
 [dev-dependencies]
 IRkernel = "*"

@@ -58,14 +58,20 @@ assessment, so you will need to:
 
 1. Follow [this guide](../practical_requirements.md) on setting up packages and data for
    this practical.
+
 1. Create a new R script file to run the practical analyses.
+
 1. Copy example code from the practical into your script and run it from your script.
+
 1. Check you understand what the code is doing - add extra comments, ask questions.
+
 1. The practical contains exercises where you are asked to use previous examples as a
    guide to write and run your own code. Write your solution into your script file and
    again add comments for when you come back to it!
+
 1. The practical contains solutions for all the exercises, but do try and solve them
   yourself.
+
 1. At the end of the practical, you should have:
 
     * A set of GIS data files that allow you to add further environmental context to the
@@ -812,7 +818,7 @@ plot(ext(silwood_aerial), border="black", add=TRUE)
 The plot above uses a few useful plotting tricks for spatial data:
 
 * changing the spatial extent of the plot to include more than one dataset,
-* adding mutiple layers to a spatial plot, and
+* adding multiple layers to a spatial plot, and
 * using coordinates to add text.
 
 You do not need to know these details for the practical, but this might be something to
@@ -993,7 +999,7 @@ n_within_25 <- colSums(within_25)
 ## Raster calculations
 
 A layer in a continuous raster dataset is basically just a large numeric matrix. This
-means you can use raster layers in equations to calulate new composite indices that
+means you can use raster layers in equations to calculate new composite indices that
 emphasize different parts of the spectral signal. There are a very large number of
 remote sensing indices and the [Sentinel-Hub scripts
 site](https://custom-scripts.sentinel-hub.com/custom-scripts/sentinel/sentinel-2/) is a

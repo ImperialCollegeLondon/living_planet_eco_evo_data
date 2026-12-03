@@ -10,6 +10,8 @@ project:
       - file: acoustics/visualisation.md
       - file: acoustics/acoustic_indices.md
       - file: acoustics/birdnet.md
+      - file: acoustics/preprocessing/preprocessing.md
+        hidden: true
     - file: gis_practical/gis_practical.md
       children:
       - file: gis_practical/why_r_for_gis.md
@@ -30,6 +32,11 @@ project:
       children:
       - file: bioinformatics/bioinformatics_1.md
       - file: bioinformatics/bioinformatics_2.md
+    - file: camera_traps/ct_practical.md
+      children:
+      - file: camera_traps/preprocessing.md
+        hidden: true
+
 
 site:
   options:

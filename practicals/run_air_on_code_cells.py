@@ -13,19 +13,30 @@ from pathlib import Path
 
 
 def run_air(file: Path):
+    """Run air on a Myst markdown file.
+
+    Args:
+        file: Path to markdown file
+    """
+
+    # Load the source code
     with open(file) as md_file:
         markdown_source = md_file.readlines()
 
+    # Detect start line of R code cells
     code_cell_start = [
         line_no
         for line_no, line in enumerate(markdown_source)
-        if line.startswith("```{code-cell} r")
+        if line.lower().startswith("```{code-cell} r")
     ]
 
+    # Start compiling an output file where we can add newly formatted chunks to replace
+    # the original source
     formatted = []
     non_code_start = 0
 
     for cell in code_cell_start:
+        # For each code cell start, load the contents through until the end marker.
         chunk = []
         non_code_end = cell
         while True:
@@ -37,23 +48,28 @@ def run_air(file: Path):
 
             chunk.append(line)
 
-        tmp = tempfile.NamedTemporaryFile(suffix=".R")  # noqa: SIM115
+        # Write the chunk to a temporary file, run air on it and read in the result
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "chunk.R"
+            with open(path, "w") as chunk_file:
+                chunk_file.writelines(chunk)
 
-        with open(tmp.name, "w") as chunk_file:
-            chunk_file.writelines(chunk)
+            # Run air:
+            subprocess.run(["air", "format", path], check=True)
 
-        # Run air:
-        subprocess.run(["air", "format", tmp.name], check=False)
+            with open(path, "r") as chunk_file:
+                formatted_chunk = chunk_file.readlines()
 
-        with open(tmp.name, "r") as chunk_file:
-            formatted_chunk = chunk_file.readlines()
-
+        # Build the formatted version  - add the content before the code (including the
+        # code cell marker) and then the formatted code chunk
         formatted.extend(markdown_source[non_code_start : (non_code_end + 1)])
         formatted.extend(formatted_chunk)
         non_code_start = cell
 
+    # Add any trailing content after the last code cell
     formatted.extend(markdown_source[non_code_start:])
 
+    # Write to file
     outfile = file.parent / (file.name.removesuffix(".md") + "_air" + ".md")
     with open(outfile, "w") as formatted_outfile:
         formatted_outfile.writelines(formatted)

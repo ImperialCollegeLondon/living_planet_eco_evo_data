@@ -39,35 +39,42 @@ with, please reach out to [Theo Brook](mailto:T.Brook@kew.org).
 
 ## Key terms
 
-**Amplicon sequencing (metabarcoding)**
+Amplicon sequencing (metabarcoding)
 : a technique where a specific, short region of DNA (the "marker gene") shared by many
   organisms is amplified via PCR and sequenced from a mixed environmental sample. This
   lets us profile every organism present at once rather than sequencing one species at a
   time.
-**Short-read sequencing**
+
+Short-read sequencing
 : a sequencing technology (e.g., Illumina platforms) that reads DNA in short fragments
   (usually 50-300 base pairs long). Although "long-read" technologies which read
   thousands of bases at once are available, short reads are cheaper but require more
   computational work to reconstruct the full picture.
-**Raw sequencing reads**
+
+Raw sequencing reads
 : the unprocessed output straight off the sequencing machine, usually stored as FASTQ
   files, containing both the DNA sequence and a quality score for each base call.
-**Quality control (QC)**
+
+Quality control (QC)
 : the process of filtering and trimming raw reads to remove low-quality base calls,
   sequencing adapters, and other artefacts before any biological analysis, so downstream
   results reflect real biology rather than sequencing noise.
-**Amplicon sequence variant (ASV)**
+
+Amplicon sequence variant (ASV)
 : a unique DNA sequence recovered from your samples, inferred at single-nucleotide
   resolution. ASVs are the modern, higher-resolution replacement for the older approach
   of clustering reads into OTUs (operational taxonomic units).
-**Taxonomy assignment**
+
+Taxonomy assignment
 : matching each ASV against a reference database to determine which organism (or group
   of organisms) it most likely came from.
-**Virtual taxa (VT)**
+
+Virtual taxa (VT)
 : clusters of ASVs that represent the same underlying taxon once taxonomy has been
   assigned, used to consolidate sequence-level variation into biologically meaningful
   groups for community analysis.
-**Sample metadata**
+
+Sample metadata
 : information about each sample that isn't derived from the sequencing itself. This
   includes things like where and when it was collected, or which experimental group it
   belongs to. This is essential for community-level analysis because the sequencing data

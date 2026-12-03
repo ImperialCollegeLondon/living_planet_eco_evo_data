@@ -21,4 +21,4 @@ conda install -n acoustics birdnet-analyzer birdnet "boxsdk>=10"
 # up as expected.
 
 module load R/4.6.1-gfbf-2026.1
-Rscript -e "install.packages(c('Matrix', 'soundecology', 'parallelly'), repos='https://cran.ma.imperial.ac.uk/', lib='/rds/general/user/dorme/home/R/x86_64-pc-linux-gnu-library/4.6’)"
+Rscript -e "install.packages(c('Matrix', 'soundecology', 'parallelly'), repos='https://cran.ma.imperial.ac.uk/', lib='/rds/general/user/dorme/home/R/x86_64-pc-linux-gnu-library/4.6')"

@@ -12,7 +12,7 @@ kernelspec:
   name: uvr-ecoevodata
   display_name: R (ecoevodata)
   language: R
-short_title: Bioinformatics 1
+short_title: Bioinformatics Intro
 ---
 
 # Bioinformatics and Genomics Practical 1

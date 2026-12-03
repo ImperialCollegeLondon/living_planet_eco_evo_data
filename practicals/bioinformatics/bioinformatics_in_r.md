@@ -1,6 +1,6 @@
 ---
 authors:
-- name: Theo Brooks
+- name: Theo Brook
 jupytext:
   formats: md:myst
   text_representation:
@@ -12,7 +12,7 @@ kernelspec:
   name: uvr-ecoevodata
   display_name: R (ecoevodata)
   language: R
-short_title: Bioinformatics
+short_title: Bioinformatics in R
 ---
 
 # Bioinformatics using metabarcoding data practical
@@ -90,13 +90,32 @@ and sequenced the samples on an Illumina NovaSeq platform.
 
 Before you receive the data, we have already removed the PCR primer sequences
 (`TAReuk454FWD1` and `TAReukREV3`, which amplify the V4 region of 18S) from the start of
-each read using [cutadapt](https://cutadapt.readthedocs.io/). Primers are the synthetic
-sequences that are added during PCR and so they don't tell us anything about the
-community. Furthermore, their degenerate (ambiguous) bases can also be mistaken for real
-biological variation during denoising. Removing them first is standard practice before
-running DADA2, which is why you won't need to trim them yourself in **Task 5** (e.g.,
-with the `trimLeft` argument). Read pairs in which either primer could not be found were
-also discarded at this stage.
+each read using [`cutadapt`](https://cutadapt.readthedocs.io/). Primers are the
+synthetic sequences that are added during PCR and so they don't tell us anything about
+the community. Furthermore, their degenerate (ambiguous) bases can also be mistaken for
+real biological variation during denoising. Removing them first is standard practice
+before running DADA2, which is why you won't need to trim them yourself in **Task 5**
+(e.g., with the `trimLeft` argument). Read pairs in which either primer could not be
+found were also discarded at this stage.
+
+:::{note} `cutadapt` details
+:class: dropdown
+
+The following command example shows the `cutadapt` command used to preprocess sequences
+to remove primers and denoise the sequences. This has already been applied to all the
+data.
+
+```{code-block} bash
+cutadapt -g CCAGCASCYGCGGTAATTCC -G ACTTTCGTTCTTGATYRA \
+  -e 0.1 --overlap 15 \
+  --discard-untrimmed --pair-filter any \
+  --minimum-length 100 \
+  -o SAMPLE_1.fq.gz -p SAMPLE_2.fq.gz \
+  Eukaryotes_<SEQUENCING_ID>_good_1.fq.gz Eukaryotes_<SEQUENCING_ID>_good_2.fq.gz
+
+```
+
+:::
 
 To keep run times down, you will process only a few samples yourself, from raw reads to
 ASVs with taxonomy (**Tasks 3-13**). From **Task 14** onwards, you will load the
@@ -811,13 +830,9 @@ setdiff(rownames(site_habitats), rownames(seqtab.nochim.rarefied))
 ```
 
 ```{code-cell} r
-# Assemble the phyloseq object from the rarefied data
-ps <- phyloseq(
-  otu_tab,
-  sample_data(site_habitats),
-  tax_tab
-)
-
+# Assemble the phyloseq object from the rarefied data including the sample table data
+sample_tab <- sample_data(site_habitats)
+ps <- phyloseq(otu_tab, sample_tab, tax_tab)
 ps
 ```
 
@@ -990,12 +1005,7 @@ dev.off()
 ### Task 25 (Optional): Phylogenetically-informed ordination
 
 ```{code-cell} r
-ps_tree <- phyloseq(
-  otu_table(seqtab.nochim.rarefied, taxa_are_rows = FALSE),
-  tax_table(as.matrix(taxa_rarefied)),
-  sample_data(metadata),
-  phy_tree(treeNJ)
-)
+ps_tree <- phyloseq(otu_tab, sample_tab, tax_tab,  phy_tree(treeNJ))
 
 ord_unifrac <- ordinate(ps_tree, method = "PCoA", distance = "unifrac")
 p <- plot_ordination(ps_tree, ord_unifrac, color = "Habitat_type") +
@@ -1018,4 +1028,4 @@ UniFrac accounts for evolutionary relatedness between ASVs, while Bray-Curtis tr
 every ASV as equally different from every other.
 
 [^1]:  How was this file created? We'll revisit this in the [GIS
-    practical](../gis_practical/gis_pratical.md).
+    practical](../gis_practical/gis_practical.md).

@@ -19,6 +19,7 @@ folder.
 """
 
 import os
+import re
 import tempfile
 from pathlib import Path
 
@@ -40,9 +41,12 @@ def analyse_directory():
     output_directory = ROOT_DIRECTORY / "outputs"
     output_directory.mkdir(exist_ok=True)
 
-    # Get the path to the WAV file directory for this site
+    # Get the site directories - the sites directory may also have zipped archives so
+    # exclude those
+    sites = sorted((ROOT_DIRECTORY / "sites").glob("[!.]*[!.zip]"))
+
+    # Get the path to the WAV file directory for this site, expecting
     array_index = int(os.getenv("PBS_ARRAY_INDEX"))
-    sites = sorted((ROOT_DIRECTORY / "sites").glob("[!.]*"))
     site_directory = sites[array_index]
 
     # Write outputs to a temporary directory
@@ -61,19 +65,29 @@ def analyse_directory():
             output=tmp,
             batch_size=32,
             min_conf=0.1,
+            lat=51.412,
+            lon=-0.643,
+            # week=39,
         )
 
         # Compile the per-WAV outputs into a single dataframe
-        outputs = list(Path(tmp).glob("*.BirdNET.selection.table.txt"))
+        output_data = Path(tmp) / "Data"
+        outputs = list(output_data.glob("*.BirdNET.selection.table.txt"))
         data_frames = [pd.read_csv(f, delimiter=r"\t") for f in outputs]
         site_data = pd.concat(data_frames, ignore_index=True)
 
     # Process the columns to reduce to key data and use cleaner names
+    # - get file name from path
     site_data["file"] = [Path(x).name for x in site_data["Begin Path"]]
+    # - use capture groups to pull timestamp from file name
+    site_data["timestamp"] = site_data["file"].str.extract("([0-9]+_[0-9]+).wav$")
+    # - convert timestamp of file start to actual time of call start
     site_data["start_time"] = pd.to_datetime(
-        site_data["file"], format="%Y%m%d_%H%M%S.wav"
+        site_data["timestamp"], format="%Y%m%d_%H%M%S"
     ) + pd.to_timedelta(site_data["File Offset (s)"], "s")
+    # - calculate call length
     site_data["length"] = site_data["End Time (s)"] - site_data["Begin Time (s)"]
+    # - add site ID
     site_data["site"] = site_directory.name
 
     # Reduce the data frame to only the required fields

@@ -186,3 +186,19 @@ qsub -J 0-12 process_birdnet.pbs.sh
 :::
 
 ::::
+
+## Compiling data
+
+The acoustic index processing generates a CSV output for each site and acoustic index
+(ACI, BI, NDSI). The `compile_acoustic_indices.R` is expecting to find a zip file
+containing these outputs in `data/Acoustics/acoustic_indices_from_hpc.zip` and extracts
+a single CSV across sites with a column for each index. It also save a YAML file
+containing values that are constant across all files for each index.
+
+::::{admonition} Acoustic index compilation
+:class: dropdown
+
+:::{literalinclude} process_birdnet.py
+:::
+
+::::

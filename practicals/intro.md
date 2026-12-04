@@ -33,7 +33,7 @@ added to this website
 ```
 
 * [Spatial methods in Ecological and Evolutionary Data Science](./spatial_methods/spatial_methods.md)
-* [Analysing microclimate sensor data](./microclimate/microclimate_sensor_analysis_EasyLog.md)
+* [Analysing microclimate sensor data](./microclimate/microclimate.md)
 
 ## Getting started
 

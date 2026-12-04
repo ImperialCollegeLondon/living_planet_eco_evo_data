@@ -31,7 +31,7 @@ directory within the practicals directory and then create folders for each pract
   * `spatial_methods`: for the [Spatial Methods](./spatial_methods/spatial_methods.md)
     practical.
   * `microclimate`: for the
-    [Microclimate](./microclimate/microclimate_sensor_analysis_EasyLog.md) practical.
+    [Microclimate](./microclimate/microclimate.md) practical.
   * `bioinformatics`: for the [Bioinformatics](./bioinformatics/bioinformatics_in_r.md)
     practicals.
   * `acoustics`: for the [Acoustics](./acoustics/introduction.md)

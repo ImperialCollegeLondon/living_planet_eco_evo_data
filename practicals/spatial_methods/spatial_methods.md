@@ -1538,10 +1538,6 @@ file suffix of the file name you provide to set the output format: there are lot
 formats, but GeoTIFF is widely used and a good general choice.
 
 ```{code-cell} r
-# Create an output directory
-dir.create("spatial_method_practical_outputs")
-setwd("spatial_method_practical_outputs")
-
 # Save the NDVI and EVI data
 writeRaster(ndvi_silwood, "NDVI_Silwood.tiff")
 writeRaster(evi_silwood, "EVI_Silwood.tiff")

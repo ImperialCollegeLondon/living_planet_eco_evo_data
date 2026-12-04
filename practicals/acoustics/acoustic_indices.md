@@ -49,7 +49,7 @@ We will use R to compare three acoustic indices. We will start by using the firs
 from Monkswood to compare the three indices:
 
 ```{code-cell} r
-audio <- readWave('../data/Acoustics/Monkswood_dawn/20240802_054502.wav')
+audio <- readWave('../data/acoustics/Monkswood_dawn/20240802_054502.wav')
 print(audio)
 ```
 
@@ -150,7 +150,7 @@ cores).
 ```{code-cell} r
 # Calculate acoustic_complexity using all but one core
 multiple_sounds(
-  directory = "../data/Acoustics/Monkswood_dawn",
+  directory = "../data/acoustics/Monkswood_dawn",
   resultfile = "outputs/monkswood_aci.csv",
   soundindex = "acoustic_complexity",
   min_freq = 1000,
@@ -161,7 +161,7 @@ multiple_sounds(
 
 ```{code-cell} r
 multiple_sounds(
-  directory = "../data/Acoustics/Monkswood_dawn",
+  directory = "../data/acoustics/Monkswood_dawn",
   resultfile = "outputs/monkswood_ndsi.csv",
   soundindex = "ndsi",
   no_cores = -1
@@ -170,7 +170,7 @@ multiple_sounds(
 
 ```{code-cell} r
 multiple_sounds(
-  directory = "../data/Acoustics/Monkswood_dawn",
+  directory = "../data/acoustics/Monkswood_dawn",
   resultfile = "outputs/monkswood_bi.csv",
   soundindex = "bioacoustic_index",
   no_cores = -1,
@@ -318,7 +318,7 @@ The code below runs the acoustic processing for the Parsonage data:
 ```{code-cell} r
 # Calculate indices
 multiple_sounds(
-  directory = "../data/Acoustics/Parsonage_dawn",
+  directory = "../data/acoustics/Parsonage_dawn",
   resultfile = "outputs/parsonage_aci.csv",
   soundindex = "acoustic_complexity",
   min_freq = 1000,
@@ -326,13 +326,13 @@ multiple_sounds(
   no_cores = -1
 )
 multiple_sounds(
-  directory = "../data/Acoustics/Parsonage_dawn",
+  directory = "../data/acoustics/Parsonage_dawn",
   resultfile = "outputs/parsonage_ndsi.csv",
   soundindex = "ndsi",
   no_cores = -1
 )
 multiple_sounds(
-  directory = "../data/Acoustics/Parsonage_dawn",
+  directory = "../data/acoustics/Parsonage_dawn",
   resultfile = "outputs/parsonage_bi.csv",
   soundindex = "bioacoustic_index",
   min_freq = 1000,

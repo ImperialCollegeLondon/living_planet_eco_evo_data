@@ -36,7 +36,7 @@ data directory contains a set of files recorded across dawn on a single day.
 ```{code-cell} r
 #Check which sound files are in your directory
 monkswood_files <- list.files(
-    path='../data/Acoustics/Monkswood_dawn', pattern = "wav", full.names=TRUE
+    path='../data/acoustics/Monkswood_dawn', pattern = "wav", full.names=TRUE
 )
 length(monkswood_files)
 ```

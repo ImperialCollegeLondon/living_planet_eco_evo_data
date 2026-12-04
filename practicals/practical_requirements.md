@@ -28,7 +28,7 @@ directory within the practicals directory and then create folders for each pract
   the data needed for each practical, which can be downloaded from:
   [https://imperialcollegelondon.app.box.com/v/eco-evo-data-science](https://imperialcollegelondon.app.box.com/v/eco-evo-data-science)
 * For each practical, create a new directory to use for each practical:
-  * `spatial_methods`: for the [Spatial Methods](./gis_practical/gis_practical.md)
+  * `spatial_methods`: for the [Spatial Methods](./spatial_methods/spatial_methods.md)
     practical.
   * `microclimate`: for the
     [Microclimate](./microclimate/microclimate_sensor_analysis_EasyLog.md) practical.
@@ -93,9 +93,6 @@ install.packages(patchwork)
 You will also need to download the practical data bundle:
 
 * Download the Microclimate directory in the [Box site for the
-  module](https://imperialcollegelondon.app.box.com/folder/353759097415) into the `data`
-  directory.
-* Download the SensorSites directory in the [Box site for the
   module](https://imperialcollegelondon.app.box.com/folder/353759097415) into the `data`
   directory.
 

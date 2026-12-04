@@ -32,7 +32,7 @@ This site is a work in progress - not all of the practicals in the module have b
 added to this website
 ```
 
-* [Spatial methods in Ecological and Evolutionary Data Science](./gis_practical/gis_practical.md)
+* [Spatial methods in Ecological and Evolutionary Data Science](./spatial_methods/spatial_methods.md)
 * [Analysing microclimate sensor data](./microclimate/microclimate_sensor_analysis_EasyLog.md)
 
 ## Getting started

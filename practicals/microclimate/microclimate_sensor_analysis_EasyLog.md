@@ -64,7 +64,7 @@ maintain. If you move your data later, you only need to change the code in one p
 # Define the full paths to the folder containing your sensor data and to the
 # metadata file
 sensor_data_folder <- "../data/microclimate/2025"
-sensor_metadata_file <- "../data/SpatialMethods/sensor_sites_2025.csv"
+sensor_metadata_file <- "../data/spatial_methods/sensor_sites_2025.csv"
 
 # Get the paths to all of the TXT files containing climate data from this year.
 # We will use just one file in the main practical, and use all of the files only in

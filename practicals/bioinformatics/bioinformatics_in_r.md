@@ -803,7 +803,7 @@ This is what lets us connect the community composition of each sample to a land 
 classification [^1].
 
 ```{code-cell} r
-site_habitats <- read.csv("../data/SpatialMethods/silwood_EFN_sites_habitat.csv")
+site_habitats <- read.csv("../data/spatial_methods/silwood_EFN_sites_habitat.csv")
 rownames(site_habitats) <- site_habitats$name
 
 head(site_habitats)
@@ -1028,4 +1028,4 @@ UniFrac accounts for evolutionary relatedness between ASVs, while Bray-Curtis tr
 every ASV as equally different from every other.
 
 [^1]:  How was this file created? We'll revisit this in the [GIS
-    practical](../gis_practical/gis_practical.md).
+    practical](../spatial_methods/spatial_methods.md).

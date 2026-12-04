@@ -1516,8 +1516,8 @@ write.csv(df, "../data/spatial_methods/S2_classification_data.csv", row.names=FA
 
 # Remove any existing data output folder rather than have to stick a load of
 # overwrite=TRUE arguments in the student facing text.
-if (dir.exists("spatial_method_practical_outputs")) {
-  unlink("spatial_method_practical_outputs", recursive=TRUE)
+if (dir.exists("outputs")) {
+  unlink("outputs", recursive=TRUE)
 }
 ```
 
@@ -1526,8 +1526,8 @@ future use. The first thing to do is create a new directory to save the data fil
 
 ```{code-cell} r
 # Create an output directory
-dir.create("spatial_method_practical_outputs")
-setwd("spatial_method_practical_outputs")
+dir.create("outputs")
+setwd("outputs")
 ```
 
 ### Saving raster data

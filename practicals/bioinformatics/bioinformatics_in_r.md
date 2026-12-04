@@ -143,7 +143,7 @@ TBD - confirm the download link and actions
 ```
 
 ```{code-cell} r
-path <- "../data/Bioinformatics/data"
+path <- "../data/bioinformatics/data"
 
 # Check the data downloaded successfully - you should the .fq.gz files (two per sample)
 # and the full_data folder.

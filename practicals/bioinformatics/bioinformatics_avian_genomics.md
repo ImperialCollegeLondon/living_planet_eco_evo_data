@@ -104,7 +104,7 @@ obtained.
 
 A small subset of the sequences recovered are shown below:
 
-:::{literalinclude} microbiome_cleaned.fasta
+:::{literalinclude} ../data/bioinformatics/microbiome_cleaned.fasta
 :::
 
 Select the top sequence and try to identify the species from which it

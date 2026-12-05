@@ -52,12 +52,16 @@ The practical aims to:
 
 ## How to use the practical
 
+:::{admonition} Setup check
+
+Check the [setup instructions](../setup.md): have you installed the data and required
+libraries for this practical.
+
+:::
+
 This practical is self-paced: work through it at your own speed and ask questions as
 needed! It builds up and then saves a set of datasets that you can use in your
 assessment, so you will need to:
-
-1. Follow [this guide](../practical_requirements.md) on setting up packages and data for
-   this practical.
 
 1. Create a new R script file to run the practical analyses.
 

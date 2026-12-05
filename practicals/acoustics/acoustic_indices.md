@@ -17,10 +17,17 @@ short_title: Acoustic Indices
 
 # Calculating Acoustic Indices in R
 
+:::{admonition} Setup check
+
+Check the [setup instructions](../setup.md): have you installed the data and required
+libraries for this practical
+
+:::
+
 This practical introduces acoustic indices: values measured from an acoustic
 recording that have been designed to capture the acoustic environment along ecologically
 interesting axes. Again can start by cleaning up your R environment and loading the
-[required packages](../practical_requirements.md).
+required packages:
 
 ```{code-cell} r
 :tags: ['remove-output']

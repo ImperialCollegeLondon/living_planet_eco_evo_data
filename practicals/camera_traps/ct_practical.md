@@ -34,6 +34,16 @@ The practical aims to:
 
 ## How to use the practical
 
+:::{admonition} Setup check
+
+Check the [setup instructions](../setup.md): have you installed the data and required
+libraries for this practical.
+
+In particular, this practical requires an in-development package from GitHub that needs
+C code compilers. Check the setup instructions.
+
+:::
+
 This practical is self-paced: work through it at your own speed and ask questions as
 needed! It builds up and then saves a set of datasets that you can use in your
 assessment.
@@ -46,31 +56,8 @@ assessment.
 
 ## Required packages
 
-Before you start this practical, it is important to download and install
-[Xcode Command Line
-Tools](https://developer.apple.com/documentation/xcode/command-line-tools)
-(for macOS users) or
-[Rtools](https://cran.r-project.org/bin/windows/Rtools/) (for Windows
-users). For windows users, check what appropriate version of Rtools is,
-and download and install it. For mac users, the easiest way to install
-this is by opening the terminal app, copy-pasting
-`xcode-select --install`, and pressing enter. Follow the instruction to
-install the software.
-
-**We will need to download and load following packages :**
-
 ```{code-cell} r
 :tags: [remove-stderr]
-
-# # used to read the Excel datasheet
-# install.packages("readxl")
-# # used to wrangle data
-# install.packages("dplyr")
-# # used for plotting
-# install.packages("ggplot2")
-# # Used to install the ctrest package from github
-# install.packages("pak")
-# pak::pak("YoshihiroNakashima/ctrest@e199848d")
 
 library(ctrest)
 library(dplyr)

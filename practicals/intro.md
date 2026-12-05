@@ -31,7 +31,9 @@ added to this website
 
 The module has computer practicals covering six topics:
 
+<!-- rumdl-disable MD057 -->
 * [Metadata in data science](./metadata/metadata.md)
+<!-- rumdl-enable MD057 -->
 * [Microclimate data handling](./microclimate/microclimate.md)
 * [Analysing acoustic data](./acoustics/introduction.md)
 * [Bioinformatics](./bioinformatics/bioinformatics_intro.md)

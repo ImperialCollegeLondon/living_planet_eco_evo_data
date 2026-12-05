@@ -113,7 +113,7 @@ The following packages are used by several of the practicals:
 
 ```r
 # General plotting, data manipulation tools and datetime handling
-pak::pak("ggplot2", "patchwork", "dplyr", "tidyr", "lubridate", "hms")
+pak::pak("ggplot2", "patchwork", "dplyr", "tidyr", "lubridate", "hms", "stringr")
 # Community ecology functions
 pak::pak("vegan")
 ```
@@ -124,7 +124,7 @@ You will need to install the following packages:
 
 ```r
 # Core packages for handling WAV files in R and calculating acoustic indices
-pak::pak('tuneR', 'seewave', 'soundecology')
+pak::pak('tuneR', 'seewave', 'soundecology', 'birdnetR')
 ```
 
 ### Bioinformatics practicals
@@ -144,6 +144,42 @@ pak::pak("phangorn")
 ```
 
 ### Camera trap practical
+
+This practical uses the `ctrest` package to model camera trap data. This uses
+statistical models fitted using the [Stan program for Bayesian
+analysis](https://mc-stan.org/). Unfortunately Stan requires code compilers for C++ to
+define and run models, you will need to install compilers for your operating system:
+
+::::{tab-set}
+
+:::{tab-item} Mac OS
+
+The easiest way to install compilers is using the [XCode Command Line
+Tools](https://developer.apple.com/documentation/xcode/command-line-tools). You can do
+this by opening the Terminal app, copy-pasting
+`xcode-select --install`, and pressing enter. Follow the instruction to
+install the software - it can take a while.
+
+You can also use the [`brew` package manager](https://brew.sh/) to install Stan and
+compilers, but XCode is easier.
+
+:::
+
+:::{tab-item} Windows
+
+The CRAN repository provides a bundled set of developer tools for working with R on
+Windows: [Rtools](https://cran.r-project.org/bin/windows/Rtools/). On that page, check
+what appropriate version of `Rtools` for your R version and then download and install it.
+
+:::
+
+:::{tab-item} Linux
+
+You may already have the required compilers on your machine but you can use the
+following command to install the required tool chain: `sudo apt-get install build-essential`.
+:::
+
+::::
 
 ```r
 # Reading data from XSLX files

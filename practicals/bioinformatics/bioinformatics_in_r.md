@@ -136,11 +136,14 @@ they are doing and, crucially, that they are actually doing what you want!*
 
 ## Section 1: Set up
 
-### Task 1: Download data
+:::{admonition} Setup check
 
-```{danger}
-TBD - confirm the download link and actions
-```
+Check the [setup instructions](../setup.md): have you installed the data and required
+libraries for this practical
+
+:::
+
+### Task 1: Locate data
 
 ```{code-cell} r
 path <- "../data/bioinformatics/data"

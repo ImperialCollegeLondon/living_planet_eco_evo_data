@@ -39,6 +39,13 @@ datasets.
 
 ## Load required libraries
 
+:::{admonition} Setup check
+
+Check the [setup instructions](../setup.md): have you installed the data and required
+libraries for this practical
+
+:::
+
 You will use several R packages that simplify data manipulation, date handling,
 and plotting:
 
@@ -54,8 +61,7 @@ library(patchwork)   # for combining plots
 ## Set up file paths
 
 In this practical, we expect to find the sensor data and habitat classification data in
-the directories described in the [practical requirements](../practical_requirements.md)
-notes.
+the directories described in the [setup notes](../setup.md).
 
 More generally, storing file paths in variables makes your code easier to update and
 maintain. If you move your data later, you only need to change the code in one place.

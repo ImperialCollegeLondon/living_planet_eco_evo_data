@@ -4,7 +4,7 @@ project:
   github: imperialcollegelondon/living_planet_eco_evo_data
   toc:
     - file: intro.md
-    - file: practical_requirements.md
+    - file: setup.md
     - file: acoustics/introduction.md
       children:
       - file: acoustics/visualisation.md

@@ -113,7 +113,7 @@ The following packages are used by several of the practicals:
 
 ```r
 # General plotting, data manipulation tools and datetime handling
-pak::pak("ggplot2", "patchwork", "dplyr", "tidyr", "lubridate", "hms", "stringr")
+pak::pak(c("ggplot2", "patchwork", "dplyr", "tidyr", "lubridate", "hms", "stringr"))
 # Community ecology functions
 pak::pak("vegan")
 ```
@@ -124,7 +124,7 @@ You will need to install the following packages:
 
 ```r
 # Core packages for handling WAV files in R and calculating acoustic indices
-pak::pak('tuneR', 'seewave', 'soundecology', 'birdnetR')
+pak::pak(c('tuneR', 'seewave', 'soundecology', 'birdnetR'))
 ```
 
 ### Bioinformatics practicals
@@ -202,7 +202,7 @@ You will need to install the following packages:
 
 ```r
 # GIS functionality for raster and vector data and a colour palette for maps
-pak::pak("terra", "sf", "rcartocolor")
+pak::pak(c("terra", "sf", "rcartocolor"))
 # Regression tree models for classification
 pak::pak("rpart")
 ```

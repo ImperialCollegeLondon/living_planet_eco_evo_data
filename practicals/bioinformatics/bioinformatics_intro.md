@@ -197,7 +197,7 @@ tree building.
 You are now going to construct a multiple alignment. The sequence dataset is shown below
 in the FASTA file format, which is a standard file structure for sequence data.
 
-```{literalinclude} multiple_alignment_80.fasta
+```{literalinclude} ../data/bioinformatics/multiple_alignment_80.fasta
 ```
 
 Sequence alignment programs use a ‘matrix’ or look up table to assign values between

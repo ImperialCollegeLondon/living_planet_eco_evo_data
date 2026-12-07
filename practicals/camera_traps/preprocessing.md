@@ -55,5 +55,4 @@ This script will also produce two things:
 When you run the script, make sure to give it the correct path and the name of the
 sampling campaign (structured as SEASONYEAR, e.g. WINTER2026).
 
-Upload the full dataset and REST datasheet to the CameraTraps folder, in the subfolder
-of the correct year.
+Upload the full dataset and REST datasheet to the `data/camera_traps` folder.

@@ -52,12 +52,16 @@ The practical aims to:
 
 ## How to use the practical
 
+:::{admonition} Setup check
+
+Check the [setup instructions](../setup.md): have you installed the data and required
+libraries for this practical.
+
+:::
+
 This practical is self-paced: work through it at your own speed and ask questions as
 needed! It builds up and then saves a set of datasets that you can use in your
 assessment, so you will need to:
-
-1. Follow [this guide](../practical_requirements.md) on setting up packages and data for
-   this practical.
 
 1. Create a new R script file to run the practical analyses.
 
@@ -156,7 +160,7 @@ could have more attributes.
 
 ```{code-cell} r
 # Load the data from the CSV file
-efn_sites <- read.csv("../data/SpatialMethods/Silwood_EFN_sites.csv")
+efn_sites <- read.csv("../data/spatial_methods/Silwood_EFN_sites.csv")
 
 # Convert to an sf object by setting the fields containing coordinate data and
 # the projection of the dataset
@@ -178,7 +182,7 @@ the widely used [shapefile format](https://en.wikipedia.org/wiki/Shapefile). The
 object.
 
 ```{code-cell} r
-nest_boxes <- st_read("../data/SpatialMethods/NestBoxes/NestBoxes.shp")
+nest_boxes <- st_read("../data/spatial_methods/NestBoxes/NestBoxes.shp")
 ```
 
 As you can see from the output above, loading a GIS file using `sf::st_read` produces
@@ -212,7 +216,7 @@ spatial context of each pixel in the image and the projection information.
 Raster data can be loaded using the `terra::rast` function.
 
 ```{code-cell} r
-silwood_aerial <- rast('../data/SpatialMethods/aerial/silwood_aerial.tiff')
+silwood_aerial <- rast('../data/spatial_methods/aerial/silwood_aerial.tiff')
 ```
 
 Printing out one of those files shows the spatial information of the raster and then a
@@ -240,7 +244,7 @@ within the 500 x 500 km `S` cell. You can add more digits to give more resolutio
 digit grid reference has a 10 metre precision: the Hamilton building is at
 `SU 94696871`.
 
-See [here for more details](<https://digimap.edina.ac.uk/help/our-maps-and-../data/SpatialMethods/bng/>).
+See [here for more details](<https://digimap.edina.ac.uk/help/our-maps-and-data/bng/>).
 ```
 
 These files are `ASC` format files - a very simple text based format that contains the
@@ -248,8 +252,8 @@ cell coordinates but _not_ the projection metadata, so we need to add that infor
 
 ```{code-cell} r
 # Load the DTM data from ASC format files
-silwood_dtm_SU96NE <- rast("../data/SpatialMethods/dtm_5m/SU96NE.asc")
-silwood_dtm_SU96NW <- rast("../data/SpatialMethods/dtm_5m/SU96NW.asc")
+silwood_dtm_SU96NE <- rast("../data/spatial_methods/dtm_5m/SU96NE.asc")
+silwood_dtm_SU96NW <- rast("../data/spatial_methods/dtm_5m/SU96NW.asc")
 ```
 
 If we look at one of those datasets, you can see that the cell coordinates, resolution
@@ -285,7 +289,7 @@ signatures that most closely match the spectral signature of the cell.
 
 ```{code-cell} r
 # Load the land cover map datasets
-silwood_LCM <- rast("../data/SpatialMethods/lcm_2024/Silwood_LCM2024.tiff")
+silwood_LCM <- rast("../data/spatial_methods/lcm_2024/Silwood_LCM2024.tiff")
 
 # Look at the raster details
 print(silwood_LCM)
@@ -304,7 +308,7 @@ We can add category labels and better category colours to make the data easier t
 The labels and some colours are defined in a separate CSV file:
 
 ```{code-cell} r
-lcm_info <- read.csv("../data/SpatialMethods/lcm_2024/LCM2024_info.csv")
+lcm_info <- read.csv("../data/spatial_methods/lcm_2024/LCM2024_info.csv")
 
 # Set the band names, the category code labels and the colour tables
 coltab(silwood_LCM) <- lcm_info[c("value", "color")]
@@ -355,7 +359,7 @@ below uses the `sf::st_layers` command to show the available layers within one o
 VML datasets.
 
 ```{code-cell} r
-print(st_layers("../data/SpatialMethods/VML/vml-su96ne.gpkg"))
+print(st_layers("../data/spatial_methods/VML/vml-su96ne.gpkg"))
 ```
 
 We can then use the `sf::st_read` function to read specific different layers for
@@ -366,18 +370,18 @@ Silwood Park.
 
 # Load the two panes of VML road centrelines
 vml_su96nw_roads <- st_read(
-  dsn = "../data/SpatialMethods/VML/vml-su96nw.gpkg", layer = "Road_Centreline"
+  dsn = "../data/spatial_methods/VML/vml-su96nw.gpkg", layer = "Road_Centreline"
 )
 vml_su96ne_roads <- st_read(
-  dsn = "../data/SpatialMethods/VML/vml-su96ne.gpkg", layer = "Road_Centreline"
+  dsn = "../data/spatial_methods/VML/vml-su96ne.gpkg", layer = "Road_Centreline"
 )
 
 # Same for VML water area
 vml_su96nw_water <- st_read(
-  dsn = "../data/SpatialMethods/VML/vml-su96nw.gpkg", layer = "Water_Area"
+  dsn = "../data/spatial_methods/VML/vml-su96nw.gpkg", layer = "Water_Area"
 )
 vml_su96ne_water <- st_read(
-  dsn = "../data/SpatialMethods/VML/vml-su96ne.gpkg", layer = "Water_Area"
+  dsn = "../data/spatial_methods/VML/vml-su96ne.gpkg", layer = "Water_Area"
 )
 ```
 
@@ -409,10 +413,10 @@ converting to actual values, in this case by dividing by 10000.
 # Load the four 10m resolution Sentinel 2 bands for Silwood and rescale from integer
 s2_silwood_10m <- rast(
     c(
-        "../data/SpatialMethods/sentinel_2/R10m/T30UXC_20250711T110651_B02_10m.tiff",
-        "../data/SpatialMethods/sentinel_2/R10m/T30UXC_20250711T110651_B03_10m.tiff",
-        "../data/SpatialMethods/sentinel_2/R10m/T30UXC_20250711T110651_B04_10m.tiff",
-        "../data/SpatialMethods/sentinel_2/R10m/T30UXC_20250711T110651_B08_10m.tiff"
+        "../data/spatial_methods/sentinel_2/R10m/T30UXC_20250711T110651_B02_10m.tiff",
+        "../data/spatial_methods/sentinel_2/R10m/T30UXC_20250711T110651_B03_10m.tiff",
+        "../data/spatial_methods/sentinel_2/R10m/T30UXC_20250711T110651_B04_10m.tiff",
+        "../data/spatial_methods/sentinel_2/R10m/T30UXC_20250711T110651_B08_10m.tiff"
     ),
 )  / 10000
 
@@ -443,12 +447,12 @@ should be named `RE5`, `RE6`, `RE7`, `NNIR`, `SWIR1` and `SWIR2`.
 # Load the six 20m resolution Sentinel 2 bands for Silwood
 s2_silwood_20m <- rast(
     c(
-        "../data/SpatialMethods/sentinel_2/R20m/T30UXC_20250711T110651_B05_20m.tiff",
-        "../data/SpatialMethods/sentinel_2/R20m/T30UXC_20250711T110651_B06_20m.tiff",
-        "../data/SpatialMethods/sentinel_2/R20m/T30UXC_20250711T110651_B07_20m.tiff",
-        "../data/SpatialMethods/sentinel_2/R20m/T30UXC_20250711T110651_B8A_20m.tiff",
-        "../data/SpatialMethods/sentinel_2/R20m/T30UXC_20250711T110651_B11_20m.tiff",
-        "../data/SpatialMethods/sentinel_2/R20m/T30UXC_20250711T110651_B12_20m.tiff"
+        "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B05_20m.tiff",
+        "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B06_20m.tiff",
+        "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B07_20m.tiff",
+        "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B8A_20m.tiff",
+        "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B11_20m.tiff",
+        "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B12_20m.tiff"
     ),
 ) / 10000
 
@@ -466,7 +470,7 @@ Silmas fun run and walking route. The GPX format is a commonly used format to re
 routes and points from GPS devices. Again, the format holds multiple layers:
 
 ```{code-cell} r
-print(st_layers("../data/SpatialMethods/Silmas_Fun_Run.gpx"))
+print(st_layers("../data/spatial_methods/Silmas_Fun_Run.gpx"))
 ```
 
 With GPX files, there are a fixed set of layers and they do not all contain data in this
@@ -476,7 +480,7 @@ points along along that route. We will load the `tracks` layer:
 
 ```{code-cell} r
 silmas_route <- st_read(
-  dsn="../data/SpatialMethods/Silmas_Fun_Run.gpx", layer="tracks"
+  dsn="../data/spatial_methods/Silmas_Fun_Run.gpx", layer="tracks"
 )
 ```
 
@@ -559,7 +563,7 @@ the default settings.
 ```{code-cell} r
 # Load the L2A TCI image for Silwood and plot using defaults.
 s2_silwood_tci <- rast(
-  "../data/SpatialMethods/sentinel_2/R10m/T30UXC_20250711T110651_TCI_10m.tiff"
+  "../data/spatial_methods/sentinel_2/R10m/T30UXC_20250711T110651_TCI_10m.tiff"
 )
 plotRGB(s2_silwood_tci)
 ```
@@ -1242,7 +1246,10 @@ in one habitat and others span several classes.
 # function t() to rotate the matrix first.
 class_max_index <- max.col(t(efn_table), ties='random')
 
-site_habitats <- data.frame(site = colnames(efn_table), habitat=rownames(efn_table)[class_max_index])
+site_habitats <- data.frame(
+  name = colnames(efn_table),
+  habitat=rownames(efn_table)[class_max_index]
+)
 head(site_habitats)
 ```
 
@@ -1385,7 +1392,7 @@ for each class, giving a distribution of signatures associated with each class.
 
 ```{code-cell} r
 # Load the classification data and convert it to an SF point dataset
-training_sites <- read.csv("../data/SpatialMethods/S2_classification_data.csv")
+training_sites <- read.csv("../data/spatial_methods/S2_classification_data.csv")
 training_sites <- st_as_sf(training_sites, coords=c("x","y"), crs="EPSG:27700")
 
 # Plot the data over the top of an aerial image. This is a bit of a hack
@@ -1501,7 +1508,7 @@ df <- pick_training_sites("Woodland", df=df)
 df <- pick_training_sites("Road", df=df)
 
 # Export the data
-write.csv(df, "../data/SpatialMethods/S2_classification_data.csv", row.names=FALSE)
+write.csv(df, "../data/spatial_methods/S2_classification_data.csv", row.names=FALSE)
 ```
 
 :::
@@ -1513,8 +1520,8 @@ write.csv(df, "../data/SpatialMethods/S2_classification_data.csv", row.names=FAL
 
 # Remove any existing data output folder rather than have to stick a load of
 # overwrite=TRUE arguments in the student facing text.
-if (dir.exists("spatial_method_practical_outputs")) {
-  unlink("spatial_method_practical_outputs", recursive=TRUE)
+if (dir.exists("outputs")) {
+  unlink("outputs", recursive=TRUE)
 }
 ```
 
@@ -1523,8 +1530,8 @@ future use. The first thing to do is create a new directory to save the data fil
 
 ```{code-cell} r
 # Create an output directory
-dir.create("spatial_method_practical_outputs")
-setwd("spatial_method_practical_outputs")
+dir.create("outputs")
+setwd("outputs")
 ```
 
 ### Saving raster data
@@ -1535,10 +1542,6 @@ file suffix of the file name you provide to set the output format: there are lot
 formats, but GeoTIFF is widely used and a good general choice.
 
 ```{code-cell} r
-# Create an output directory
-dir.create("spatial_method_practical_outputs")
-setwd("spatial_method_practical_outputs")
-
 # Save the NDVI and EVI data
 writeRaster(ndvi_silwood, "NDVI_Silwood.tiff")
 writeRaster(evi_silwood, "EVI_Silwood.tiff")
@@ -1589,8 +1592,13 @@ familiar to other users.
 st_write(efn_sites, dsn="efn_sites.shp")
 ```
 
-We will also save our fractal network habitat table.
+We will also save our fractal network sites as BNG coordinates along with the LCM
+habitat type data, and also use this to demonstrate exporting point data back into a CSV
+file.
 
 ```{code-cell} r
-write.csv(site_habitats, "efn_habitats.csv")
+# Merge habitat data to sf object using site name
+efn_sites <- merge(efn_sites, site_habitats)
+
+st_write(efn_sites, "Silwood_EFN_sites_habitat.csv", layer_options = "GEOMETRY=AS_XY")
 ```

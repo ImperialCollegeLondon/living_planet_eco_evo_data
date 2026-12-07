@@ -22,9 +22,6 @@ Natural History Museum:
 * the Taxonomy, Biodiversity and Evolution MSc at the NHM, and
 * the Biosystematics MRes at the NHM.
 
-All of these practicals are **self-paced**: you can work through them at your own speed
-and call out when you need help.
-
 ```{admonition} Work in progress
 :class: attention
 
@@ -32,21 +29,51 @@ This site is a work in progress - not all of the practicals in the module have b
 added to this website
 ```
 
-* [Spatial methods in Ecological and Evolutionary Data Science](./gis_practical/gis_practical.md)
-* [Analysing microclimate sensor data](./microclimate/microclimate_sensor_analysis_EasyLog.md)
+The module has computer practicals covering six topics:
+
+<!-- rumdl-disable MD057 -->
+* [Metadata in data science](./metadata/metadata.md)
+<!-- rumdl-enable MD057 -->
+* [Microclimate data handling](./microclimate/microclimate.md)
+* [Analysing acoustic data](./acoustics/introduction.md)
+* [Bioinformatics](./bioinformatics/bioinformatics_intro.md)
+* [Camera trap data](./camera_traps/ct_practical.md)
+* [Spatial methods in Ecological and Evolutionary Data Science](./spatial_methods/spatial_methods.md)
+
+## Getting help
+
+All of these practicals are **self-paced**: you can work through them at your own speed
+and call out when you need help. There will be a team of demonstrators to help you when
+you get stuck but please do remember that helping yourself is actually a far better way
+to learn. We do *not* want you to struggle but before you reach out to a demonstrator,
+please try and follow the **three before me** strategy
+
+1. Ask *yourself* what you are trying to do: often stepping back and trying to write out
+   an explanation for your problem helps you solve it.
+
+1. Ask the *internet* or an AI tool. Sites like
+   [stackoverflow.com](https://stackoverflow.com) used to be the go to solution - do use
+   *tags* on `stackoverflow` (e.g. `[R]` or `[sf]`) to narrow down your search - but
+   most AI tools are now pretty good at suggesting solutions. They might be
+   hallucinating an answer.
+
+1. Ask *each other*: it can be really helpful to get together in a small group, either
+   in person or online, and crowd source an answer.
+
+If none of those work then ask us!
 
 ## Getting started
 
-* You will need to install the packages and the data required in the practicals. There
-  are quite a lot of required packages - they could take a little while to set up. See
-  [practical requirements page](./practical_requirements.md) for details of the R
-  packages and data you will need.
+You will need to set up a project directory that will be used for the whole module. This
+will be used to hold the practical data and for saving your practical scripts as you
+work through the practicals.
 
-* Once you have the packages installed, have created the working directories for the
-  data and practicals and are running in R then **create a new script file to record and
-  run your code**.
+:::{important}
 
-* Work through the handouts at your own pace.
+Before you start work on any practical, please read the [instructions on the
+practical setup page](./setup.md) and set up your working environment for the module.
+
+:::
 
 ## Tasks
 
@@ -70,22 +97,3 @@ These dropdowns may contain notes on the solution
 ```
 
 :::
-
-## Getting help
-
-There will be a team of demonstrators to help you when you get stuck but please do
-remember that helping yourself is actually a far better way to learn. We do *not* want
-you to struggle but before you reach out to a demonstrator, please try and follow the
-**three before me** strategy
-
-1. Ask *yourself* what you are trying to do: often stepping back and trying to write out
-   an explanation for your problem helps you solve it.
-
-1. Ask the *internet*: Sites like [stackoverflow.com](https://stackoverflow.com) are an
-   invaluable resource and you can use *tags* on `stackoverflow` (e.g. `[R]` or `[sf]`)
-   to narrow down your search.
-
-1. Ask *each other*: it can be really helpful to get together in a small group, either
-   in person or online, and crowd source an answer.
-
-If none of those work then ask us!

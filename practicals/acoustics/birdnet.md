@@ -21,6 +21,13 @@ This practical uses the [BirdNET acoustic classification
 model](https://birdnet-web.tucmi.de/) to identify bird species present in the datasets
 from their calls.
 
+:::{admonition} Setup check
+
+Check the [setup instructions](../setup.md): have you installed the data and required
+libraries for this practical.
+
+:::
+
 ```{code-cell} R
 :tags: ['remove-output']
 

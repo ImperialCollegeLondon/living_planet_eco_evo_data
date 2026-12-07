@@ -136,14 +136,17 @@ they are doing and, crucially, that they are actually doing what you want!*
 
 ## Section 1: Set up
 
-### Task 1: Download data
+:::{admonition} Setup check
 
-```{danger}
-TBD - confirm the download link and actions
-```
+Check the [setup instructions](../setup.md): have you installed the data and required
+libraries for this practical
+
+:::
+
+### Task 1: Locate data
 
 ```{code-cell} r
-path <- "../data/Bioinformatics/data"
+path <- "../data/bioinformatics/data"
 
 # Check the data downloaded successfully - you should the .fq.gz files (two per sample)
 # and the full_data folder.
@@ -803,8 +806,8 @@ This is what lets us connect the community composition of each sample to a land 
 classification [^1].
 
 ```{code-cell} r
-site_habitats <- read.csv(file.path(path, "full_data", "efn_habitats.csv"))
-rownames(site_habitats) <- site_habitats$site
+site_habitats <- read.csv("../data/spatial_methods/Silwood_EFN_sites_habitat.csv")
+rownames(site_habitats) <- site_habitats$name
 
 head(site_habitats)
 ```
@@ -1028,4 +1031,4 @@ UniFrac accounts for evolutionary relatedness between ASVs, while Bray-Curtis tr
 every ASV as equally different from every other.
 
 [^1]:  How was this file created? We'll revisit this in the [GIS
-    practical](../gis_practical/gis_practical.md).
+    practical](../spatial_methods/spatial_methods.md).

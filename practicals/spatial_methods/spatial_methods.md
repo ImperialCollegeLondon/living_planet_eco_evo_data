@@ -244,7 +244,7 @@ within the 500 x 500 km `S` cell. You can add more digits to give more resolutio
 digit grid reference has a 10 metre precision: the Hamilton building is at
 `SU 94696871`.
 
-See [here for more details](<https://digimap.edina.ac.uk/help/our-maps-and-../data/spatial_methods/bng/>).
+See [here for more details](<https://digimap.edina.ac.uk/help/our-maps-and-data/bng/>).
 ```
 
 These files are `ASC` format files - a very simple text based format that contains the

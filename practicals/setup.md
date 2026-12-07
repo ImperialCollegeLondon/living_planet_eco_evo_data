@@ -182,7 +182,7 @@ following command to install the required tool chain: `sudo apt-get install buil
 ::::
 
 ```r
-# Reading data from XSLX files
+# Reading data from XLSX files
 pak::pak("readxl")
 # Install the ctrest package for camera trap models directly from github
 pak::pak("YoshihiroNakashima/ctrest@e199848d")

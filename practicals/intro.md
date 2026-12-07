@@ -37,7 +37,7 @@ The module has computer practicals covering six topics:
 * [Microclimate data handling](./microclimate/microclimate.md)
 * [Analysing acoustic data](./acoustics/introduction.md)
 * [Bioinformatics](./bioinformatics/bioinformatics_intro.md)
-* [Analysing microclimate sensor data](./microclimate/microclimate.md)
+* [Camera trap data](./camera_traps/ct_practical.md)
 * [Spatial methods in Ecological and Evolutionary Data Science](./spatial_methods/spatial_methods.md)
 
 ## Getting help
@@ -70,7 +70,7 @@ work through the practicals.
 
 :::{important}
 
-Before you starting work on any practical, please read the [instructions on the
+Before you start work on any practical, please read the [instructions on the
 practical setup page](./setup.md) and set up your working environment for the module.
 
 :::

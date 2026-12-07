@@ -79,3 +79,33 @@ Canvas page.
 | Assessment of acoustic indices for monitoring phylogenetic and temporal patterns of biodiversity in tropical forests | [10.5281/zenodo.7740619](https://doi.org/10.5281/zenodo.7740619) |
 | Benign effects of logging on aerial insectivorous bats in Southeast Asia revealed by remote sensing technologies | [10.5281/zenodo.7740420](https://doi.org/10.5281/zenodo.7740420) |
 | Downsized camera trap images for automated classification | [10.5281/zenodo.6627706](https://doi.org/10.5281/zenodo.6627706) |
+
+## Task 2: Adding deployment metadata to existing datasets (~1.5 hours)
+
+One of the most important things to achieve with a metadata format is a
+consistent standard, as this makes the life of anyone doing
+meta-analysis/reanalysis much easier as all data following the standard can be
+read in and analysed in the same way. We are looking to ensure that all data
+gathered as part of Silwood Park teaching is recorded following the same
+standard.
+
+The camera trap, microclimate and acoustic datasets that you have gathered so
+have been formatted for you following the [SAFE data
+format](https://safedata-validator.readthedocs.io/en/stable/data_providers/data_format/overview.html),
+which is an ecological metadata format designed to be consistent with the [FAIR
+data principles](https://pmc.ncbi.nlm.nih.gov/articles/PMC4792175/). What is
+missing from these datasets are details of the sensor deployments (which you
+recorded on epicollect). You should divide the datasets between your group, and
+add the details of each deployment in. It needs to be clear which deployment
+each recorded measurement is linked to.
+
+When adding the deployment details, keep in mind the criteria used in the
+previous task, particularly that you need to ensure that enough information is
+included that a complete stranger would understand what you did. You may need to
+add additional worksheets to the datasets. However, when doing so make sure to
+bear in mind readability and avoiding unnecessary repetition of information.
+
+Once you group is happy with your datasets please upload them to the course
+OneDrive and let one of the GTAs know. We will validate the dataset using the
+`safedata_validator` and send you a report of things that need to be fixed with
+the dataset.

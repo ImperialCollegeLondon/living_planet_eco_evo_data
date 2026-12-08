@@ -19,7 +19,14 @@ short_title: Visualisation
 
 This practical introduces some simple techniques for visualising acoustic data in R by
 generating spectrograms from field recorder inputs. We can start by cleaning up your R
-environment and loading the [required packages](../practical_requirements.md),
+environment and loading the required packages.
+
+:::{admonition} Setup check
+
+Check the [setup instructions](../setup.md): have you installed the data and required
+libraries for this practical?
+
+:::
 
 ```{code-cell} r
 # Clear your global environment
@@ -36,7 +43,7 @@ data directory contains a set of files recorded across dawn on a single day.
 ```{code-cell} r
 #Check which sound files are in your directory
 monkswood_files <- list.files(
-    path='../data/Acoustics/Monkswood_dawn', pattern = "wav", full.names=TRUE
+    path='../data/acoustics/Monkswood_dawn', pattern = "wav", full.names=TRUE
 )
 length(monkswood_files)
 ```

@@ -27,7 +27,7 @@ repos:
   #     - id: markdownlint
   #       exclude: '(^|/)rendered/|\.ipynb_checkpoints'
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.3.10
+    rev: v0.3.11
     hooks:
       - id: rumdl      # Lint only; add args [--fix] to auto-fix
       - id: rumdl-fmt  # Pure format, exits 0 on violations

@@ -28,10 +28,7 @@ aci_data <- lapply(aci_files, FUN = read.csv)
 bi_data <- lapply(bi_files, FUN = read.csv)
 ndsi_data <- lapply(ndsi_files, FUN = read.csv)
 
-# Handle missing outputs
-names(aci_data) <- aci_files
-aci_data <- aci_data[-which(sapply(aci_data, FUN = nrow) == 0)]
-
+# Get a list of sites and get counts of values by site
 sites <- str_extract(
   string = names(aci_data),
   pattern = "([A-Z0-9]+)_ACI.csv",
@@ -46,7 +43,8 @@ data.frame(
   ndsi = sapply(ndsi_data, FUN = nrow)
 )
 
-# Add the site name into each ACI data frame
+# Add the site name into each ACI data frame - after we merge the indices into a single
+# file this site labels all indices.
 aci_data <- mapply(
   FUN = function(X, Y) {
     X$site <- Y

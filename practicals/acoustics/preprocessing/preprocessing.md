@@ -97,6 +97,7 @@ qsub -J 0-12 box_downloader_zipped.pbs.sh
 :class: dropdown
 
 :::{literalinclude} box_downloader_zipped.pbs.sh
+:language: bash
 :::
 
 ::::
@@ -105,6 +106,7 @@ qsub -J 0-12 box_downloader_zipped.pbs.sh
 :class: dropdown
 
 :::{literalinclude} box_downloader_zipped.py
+:language: python
 :::
 
 ::::
@@ -148,6 +150,42 @@ qsub -J 1-13 process_acoustic_indices.pbs.sh
 :class: dropdown
 
 :::{literalinclude} process_acoustic_indices.R
+:language: R
+:::
+
+::::
+
+Unfortunately, the `soundecology::multiple_sounds` function does not handle file errors
+well. Of a directory contains any corrupted WAV files or where the audio is unsuitable
+for calculating indices then the subjob using the script above will fail. The output
+files will be filled in to the point of failure, but the failing file itself is not
+reported.
+
+The alternative scripts below can be used to generate the same output files but using
+individual calls to the different index functions and using the `try()` mechanism in R
+to catch and handle errors without crashing. This does not use parallel processing so
+runs much more slowly. The `-J` directive can be used to target particular subjob
+numbers, but unfortunately only works with regular sequences and a given step size - the
+code below targets 5 and 11.
+
+```bash
+qsub -J 5-12:6 process_acoustic_indices_no_parallel.pbs.sh
+```
+
+::::{admonition} Failure resistant acoustic index job submission script
+:class: dropdown
+
+:::{literalinclude} process_acoustic_indices_no_parallel.pbs.sh
+:language: bash
+:::
+
+::::
+
+::::{admonition} Acoustic index job script
+:class: dropdown
+
+:::{literalinclude} process_acoustic_indices_no_parallel.R
+:language: R
 :::
 
 ::::
@@ -183,6 +221,24 @@ qsub -J 0-12 process_birdnet.pbs.sh
 :class: dropdown
 
 :::{literalinclude} process_birdnet.py
+:language: python
+:::
+
+::::
+
+## Compiling data
+
+The acoustic index processing generates a CSV output for each site and acoustic index
+(ACI, BI, NDSI). The `compile_acoustic_indices.R` is expecting to find a zip file
+containing these outputs in `data/Acoustics/acoustic_indices_from_hpc.zip` and extracts
+a single CSV across sites with a column for each index. It also save a YAML file
+containing values that are constant across all files for each index.
+
+::::{admonition} Acoustic index compilation
+:class: dropdown
+
+:::{literalinclude} compile_acoustic_indices.R
+:language: R
 :::
 
 ::::

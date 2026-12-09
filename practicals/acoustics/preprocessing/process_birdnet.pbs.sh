@@ -5,7 +5,7 @@
 # directories in the root data directory used in the called python script. Note that
 # this uses Pythonic 0-based indexing to iterate over sites.
 
-#PBS -lselect=1:ncpus=16:mem=128gb
+#PBS -lselect=1:ncpus=16:ompthreads=16:mem=128gb
 #PBS -lwalltime=24:00:00
 #PBS -J 0-12
 #PBS -j oe

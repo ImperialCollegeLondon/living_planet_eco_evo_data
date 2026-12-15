@@ -1550,6 +1550,9 @@ requires-dist = [
     { name = "radian", specifier = ">=0.6.16" },
 ]
 
+[package.metadata.requires-dev]
+dev = []
+
 [[package]]
 name = "llvmlite"
 version = "0.50.0"

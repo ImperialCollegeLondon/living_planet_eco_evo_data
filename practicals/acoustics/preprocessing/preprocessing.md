@@ -156,7 +156,7 @@ qsub -J 1-13 process_acoustic_indices.pbs.sh
 ::::
 
 Unfortunately, the `soundecology::multiple_sounds` function does not handle file errors
-well. Of a directory contains any corrupted WAV files or where the audio is unsuitable
+well. If a directory contains any corrupted WAV files or where the audio is unsuitable
 for calculating indices then the subjob using the script above will fail. The output
 files will be filled in to the point of failure, but the failing file itself is not
 reported.
@@ -194,24 +194,18 @@ qsub -J 5-12:6 process_acoustic_indices_no_parallel.pbs.sh
 
 We swap tools for this task. The `birdnetR` package is very good, but it is mostly a
 wrapper around the Python `birdnet` package and does not currently attempt to support
-all of the Python analytical tools available. The job script here uses Python and the
-`birdnet_analyzer` package to run the `analyze` function. This is functionally very
-similar to the `multiple_sounds` function we used above - it runs the process on all the
-files within a directory.
-
-The job files for these two tasks are actually structurally very similar, just in
-different languages. The only extra complexity is that the `birdnet` task writes an
-output for each `.WAV` file, which the job script compiles into a single site file. The
-job is submitted using:
+all of the Python analytical tools available. The job script here uses the
+`model.predict_session` mechanism to speed up processing by sharing a single loaded
+model across a set of worker processing multiple files.
 
 ```bash
-qsub -J 0-12 process_birdnet.pbs.sh
+qsub -J 0-12 process_birdnet_session.pbs.sh
 ```
 
 ::::{admonition} Birdnet job submission script
 :class: dropdown
 
-:::{literalinclude} process_birdnet.pbs.sh
+:::{literalinclude} process_birdnet_session.pbs.sh
 :language: bash
 :::
 
@@ -220,7 +214,7 @@ qsub -J 0-12 process_birdnet.pbs.sh
 ::::{admonition} Birdnet job script
 :class: dropdown
 
-:::{literalinclude} process_birdnet.py
+:::{literalinclude} process_birdnet_session.py
 :language: python
 :::
 

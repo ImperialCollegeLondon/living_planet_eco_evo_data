@@ -100,6 +100,7 @@ class SiteProcessing:
         self.n_sequential_failures = 0
 
     def get_next(self) -> list[str]:
+        """Get the next batch of files or singleton file from a failed batch."""
         if self.failed_batch:
             return [self.failed_batch.pop(0)]
 
@@ -107,22 +108,39 @@ class SiteProcessing:
         return batch
 
     def to_json(self, outfile) -> None:
+        """Export the processing data to a JSON file."""
         with open(outfile, "w") as file_io:
-            json.dump(asdict(self), file_io)
+            data = asdict(self)
+            data.pop("n_sequential_failures")
+            json.dump(data, file_io)
 
     @classmethod
     def from_json(cls, infile) -> SiteProcessing:
+        """Create an instance from an existing processing JSON file."""
         with open(infile, "r") as file_io:
-            return SiteProcessing(json.load(file_io))
+            return SiteProcessing(**json.load(file_io))
 
     def set_failed_batch(self, files: list[str]) -> None:
+        """Populate the failed batch attribute.
+
+        This well set a list of files that caused model.predict_session() to crash and
+        which should be rerun individually to isolate problem files.
+        """
         self.failed_batch = files
 
     def add_processed(self, files: list[str]) -> None:
+        """Add processed files to the processing history."""
         self.processed.extend(files)
         self.n_sequential_failures = 0
 
     def add_unprocessable(self, files: list[str], count_failures: bool = True) -> None:
+        """Add unprocessable files to the processing history.
+
+        This method tracks sequential failures and raises a RuntimeError when too many
+        files fail processing in a row. This can be suppressed to add files from the
+        BirdNet results `unprocessable_inputs` attribute, which have already been
+        handled elegantly.
+        """
         self.unprocessable.extend(files)
 
         if count_failures:
@@ -263,8 +281,9 @@ if __name__ == "__main__":
     )
 
     # Select the site directory for this subjob
-    site_directory = sites[int(os.environ["PBS_ARRAY_INDEX"])] / "Data"
+    site_directory = sites[int(os.environ["PBS_ARRAY_INDEX"])]
     site_name = site_directory.name
+    site_directory = site_directory / "Data"
 
     # Create the output directory
     output_directory = ROOT_DIRECTORY / "outputs" / "birdnet" / site_name

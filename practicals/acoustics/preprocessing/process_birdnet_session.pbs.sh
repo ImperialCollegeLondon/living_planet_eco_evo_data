@@ -11,6 +11,11 @@
 #   eval "$(~/miniforge3/bin/conda shell.bash hook)"; conda activate acoustics
 #   python -c "import birdnet; birdnet.load('acoustic', '3.0', 'tf')"
 
+# The -v argument to qsub can be used to set:
+#
+#     PERCH: set to '1' to use Perch v2 or leave unset or '0' to run Birdnet 3.0
+#     OUTDIR: folder to group outputs from different runs, defaults to 'birdnet'
+
 #PBS -lselect=1:ncpus=8:mem=16gb
 #PBS -lwalltime=08:00:00
 #PBS -J 0-12

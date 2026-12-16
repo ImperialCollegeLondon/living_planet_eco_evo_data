@@ -216,9 +216,9 @@ def analyse_directory(
 
     match model:
         case "2.4":
-            model_object = birdnet.load("acoustic", "3.0", "tf")
-        case "3.0":
             model_object = birdnet.load("acoustic", "2.4", "tf")
+        case "3.0":
+            model_object = birdnet.load("acoustic", "3.0", "tf")
         case "perch":
             model_object = birdnet.load_perch_v2()
 
@@ -227,7 +227,8 @@ def analyse_directory(
         f"using Birdnet {version('birdnet')} with model {model}"
     )
 
-    # Loop over the files in batches until all files processed
+    # Loop over the files in batches until all files processed. A session is reused
+    # for successive batches and only recreated after a batch raises an exception.
     while not processing.complete:
         with model_object.predict_session(
             n_workers=n_workers,
@@ -235,36 +236,44 @@ def analyse_directory(
             default_confidence_threshold=min_confidence,
             apply_sigmoid=True,  # default for 3.0 but not for perch
         ) as session:
-            batch = processing.get_next()
+            while not processing.complete:
+                batch = processing.get_next()
 
-            try:
-                print(f"Batch started: {len(batch)} files.")
-                result = session.run(batch)
-            except (RuntimeError, ValueError):
-                if len(batch) == 1:
-                    print("Individual file failed.")
-                    processing.add_unprocessable(batch)
+                try:
+                    print(f"Batch started: {len(batch)} files.")
+                    result = session.run(batch)
+                except (RuntimeError, ValueError):
+                    if len(batch) == 1:
+                        print("Individual file failed.")
+                        processing.add_unprocessable(batch)
+                    else:
+                        print("Batch failed - will process individually.")
+                        processing.set_failed_batch(batch)
+
+                    # Update processing state
+                    processing.to_json(processing_file)
+
+                    # Exit the inner loop to close this session and start a new one
+                    break
+
+                # Export results of successful run to CSV, appending after first run
+                pred_df: pd.DataFrame = result.to_dataframe()
+                pred_df["input"] = pred_df["input"].apply(lambda p: Path(p).name)
+                pred_df.insert(0, "site", site)
+
+                if not site_output_csv.exists():
+                    pred_df.to_csv(site_output_csv, index=False, mode="w")
                 else:
-                    print("Batch failed - will process individually.")
-                    processing.set_failed_batch(batch)
-                break  # leave this session and start a fresh one
+                    pred_df.to_csv(
+                        site_output_csv, index=False, mode="a", header=False
+                    )
 
-            # Export results of successful run to CSV file, appending after first run
-            pred_df: pd.DataFrame = result.to_dataframe()
-            pred_df["input"] = pred_df["input"].apply(lambda p: Path(p).name)
-            pred_df.insert(0, "site", site)
-
-            if not site_output_csv.exists():
-                pred_df.to_csv(site_output_csv, index=False, mode="w")
-            else:
-                pred_df.to_csv(site_output_csv, index=False, mode="a", header=False)
-
-            # Update processing record and save progress state
-            processing.add_processed(batch)
-            # Convert unprocessable numeric indices to file names
-            unprocessable = [batch[idx] for idx in result.unprocessable_inputs]
-            processing.add_unprocessable(unprocessable, count_failures=False)
-            processing.to_json(processing_file)
+                # Update processing record and save progress state
+                processing.add_processed(batch)
+                # Convert unprocessable numeric indices to file names
+                unprocessable = [batch[idx] for idx in result.unprocessable_inputs]
+                processing.add_unprocessable(unprocessable, count_failures=False)
+                processing.to_json(processing_file)
 
 
 if __name__ == "__main__":

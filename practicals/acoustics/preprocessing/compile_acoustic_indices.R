@@ -30,8 +30,8 @@ ndsi_data <- lapply(ndsi_files, FUN = read.csv)
 
 # Get a list of sites and get counts of values by site
 sites <- str_extract(
-  string = names(aci_data),
-  pattern = "([A-Z0-9]+)_ACI.csv",
+  string = aci_files,
+  pattern = "([A-Z0-9]+)_ACI.csv$",
   group = 1
 )
 

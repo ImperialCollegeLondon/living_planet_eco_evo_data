@@ -29,12 +29,12 @@ if (!dir.exists(output_directory)) {
 # Get the target site for this subjob
 array_job <- as.integer(Sys.getenv("PBS_ARRAY_INDEX"))
 sites <- dir(file.path(root_directory, "sites"))
-sites <- sort(sites[!grepl(pattern = "*.zip$", sites)])
+sites <- sort(sites[!grepl(pattern = "\\.zip$", sites)])
 subjob_site <- sites[array_job]
 
 # Get the path to the WAV file directory for this site
 sites_directory <- file.path(root_directory, "sites", subjob_site, "Data")
-files <- dir(path = sites_directory, pattern = "*.wav", full.names = TRUE)[1:10]
+files <- dir(path = sites_directory, pattern = "*.wav", full.names = TRUE)
 
 aci_results <- NULL
 bi_results <- NULL

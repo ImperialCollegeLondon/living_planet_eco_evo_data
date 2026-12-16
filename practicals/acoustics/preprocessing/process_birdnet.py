@@ -41,9 +41,13 @@ def analyse_directory():
     output_directory = ROOT_DIRECTORY / "outputs"
     output_directory.mkdir(exist_ok=True)
 
-    # Get the site directories - the sites directory may also have zipped archives so
-    # exclude those
-    sites = sorted((ROOT_DIRECTORY / "sites").glob("[!.]*[!.zip]"))
+    # Get the site directories - the sites directory may also have zipped archives
+    # filter to just directories.
+    sites = sorted(
+        d
+        for d in (ROOT_DIRECTORY / "sites").iterdir()
+        if d.is_dir() and not d.name.startswith(".")
+    )
 
     # Get the path to the WAV file directory for this site, expecting
     array_index = int(os.getenv("PBS_ARRAY_INDEX"))
@@ -80,7 +84,9 @@ def analyse_directory():
     # - get file name from path
     site_data["file"] = [Path(x).name for x in site_data["Begin Path"]]
     # - use capture groups to pull timestamp from file name
-    site_data["timestamp"] = site_data["file"].str.extract("([0-9]+_[0-9]+).wav$")
+    site_data["timestamp"] = site_data["file"].str.extract(
+        "([0-9]+_[0-9]+).wav$", expand=False
+    )
     # - convert timestamp of file start to actual time of call start
     site_data["start_time"] = pd.to_datetime(
         site_data["timestamp"], format="%Y%m%d_%H%M%S"

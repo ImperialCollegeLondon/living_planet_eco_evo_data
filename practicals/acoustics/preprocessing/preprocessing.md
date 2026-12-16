@@ -198,12 +198,20 @@ all of the Python analytical tools available. The job script here uses the
 `model.predict_session` mechanism to speed up processing by sharing a single loaded
 model across a set of worker processing multiple files.
 
+:::{admonition} Hat tips 🎩🎓
+:class: important
+
+The Python code used here was reviewed and improved by Jared De Silva and Rhys
+Preston-Allen. Many thanks to both of them for their support.
+
+:::
+
+The job script is set up to use the Birdnet 3.0 model by default but can be run with
+different models (`3.0`, `2.4` and `perch` supported):
+
 ```bash
 qsub -J 0-12 process_birdnet_session.pbs.sh
 ```
-
-The job script is set up to use the Birdnet 3.0 but can be run with different models
-("3.0", "2.4", "perch" supported):
 
 ```bash
 qsub -J 0-12 -v MODEL=perch process_birdnet_session.pbs.sh

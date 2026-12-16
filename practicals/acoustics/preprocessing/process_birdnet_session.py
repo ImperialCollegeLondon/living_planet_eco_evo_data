@@ -253,7 +253,8 @@ def analyse_directory(
                     # Update processing state
                     processing.to_json(processing_file)
 
-                    # Exit the inner loop to close this session and start a new one
+                    # Exit the inner loop to close this session and start a new one that
+                    # recreates a fresh session context
                     break
 
                 # Export results of successful run to CSV, appending after first run
@@ -264,9 +265,7 @@ def analyse_directory(
                 if not site_output_csv.exists():
                     pred_df.to_csv(site_output_csv, index=False, mode="w")
                 else:
-                    pred_df.to_csv(
-                        site_output_csv, index=False, mode="a", header=False
-                    )
+                    pred_df.to_csv(site_output_csv, index=False, mode="a", header=False)
 
                 # Update processing record and save progress state
                 processing.add_processed(batch)

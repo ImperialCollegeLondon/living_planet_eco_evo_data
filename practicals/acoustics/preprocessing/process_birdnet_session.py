@@ -46,6 +46,7 @@ from dataclasses import asdict, dataclass, field
 from importlib.metadata import version
 from pathlib import Path
 
+from typing import Literal
 import birdnet
 import pandas as pd
 
@@ -161,7 +162,7 @@ def analyse_directory(
     directory: Path,
     outdir: Path,
     site: str,
-    perch: bool = False,
+    model: Literal["2.4", "3.0", "perch"] = "3.0",
     batch_size: int = 100,
     top_k: int | None = None,
     min_confidence: float = 0.1,
@@ -189,7 +190,7 @@ def analyse_directory(
         outdir: The output directory for predictions and processing files
         site: A string used to label output files and to identify the directory in
             the output CSV.
-        perch: Boolean selecting either perch v2 or Birdnet 3.0
+        model: String selecting the model to run.
         batch_size: The number of files to pass to each prediction session
         top_k: The Birdnet predict `top_k` parameter setting the number of predictions
             kept per audio chunk
@@ -213,19 +214,22 @@ def analyse_directory(
     # Get the model and cores
     n_workers = get_n_cores()
 
-    if perch:
-        model = birdnet.load_perch_v2()
-    else:
-        model = birdnet.load("acoustic", "3.0", "tf")
+    match model:
+        case "2.4":
+            model_object = birdnet.load("acoustic", "3.0", "tf")
+        case "3.0":
+            model_object = birdnet.load("acoustic", "2.4", "tf")
+        case "perch":
+            model_object = birdnet.load_perch_v2()
 
     print(
         f"Processing {processing.count} files on {n_workers} cores "
-        f"using Birdnet {version('birdnet')}"
+        f"using Birdnet {version('birdnet')} with model {model}"
     )
 
     # Loop over the files in batches until all files processed
     while not processing.complete:
-        with model.predict_session(
+        with model_object.predict_session(
             n_workers=n_workers,
             top_k=top_k,
             default_confidence_threshold=min_confidence,
@@ -257,9 +261,9 @@ def analyse_directory(
 
             # Update processing record and save progress state
             processing.add_processed(batch)
-            processing.add_unprocessable(
-                result.unprocessable_inputs.tolist(), count_failures=False
-            )
+            # Convert unprocessable numeric indices to file names
+            unprocessable = [batch[idx] for idx in result.unprocessable_inputs]
+            processing.add_unprocessable(unprocessable, count_failures=False)
             processing.to_json(processing_file)
 
 
@@ -292,12 +296,11 @@ if __name__ == "__main__":
     site_name = site_directory.name
     site_directory = site_directory / "Data"
 
-    # Get the job variables if passed in as e.g -v PERCH=1 -v OUTDIR=perch
-    perch = bool(os.environ.get("PERCH", "0"))
-    outdir = os.environ.get("OUTDIR", "birdnet")
+    # Get the model job variable if passed in as e.g -v model=perch, defaulting to 3.0
+    model = os.environ.get("MODEL", "3.0")
 
     # Create the output directory
-    output_directory = ROOT_DIRECTORY / "outputs" / outdir / site_name
+    output_directory = ROOT_DIRECTORY / "outputs" / f"model_{model}" / site_name
     output_directory.mkdir(exist_ok=True, parents=True)
 
     # Set the TMPDIR environment variable to capture the birdnet session logs
@@ -308,5 +311,5 @@ if __name__ == "__main__":
     os.environ["TMPDIR"] = str(session_log_dir)
 
     analyse_directory(
-        directory=site_directory, outdir=output_directory, site=site_name, perch=perch
+        directory=site_directory, outdir=output_directory, site=site_name, model=model
     )

@@ -202,6 +202,13 @@ model across a set of worker processing multiple files.
 qsub -J 0-12 process_birdnet_session.pbs.sh
 ```
 
+The job script is set up to use the Birdnet 3.0 but can be run with different models
+("3.0", "2.4", "perch" supported):
+
+```bash
+qsub -J 0-12 -v MODEL=perch process_birdnet_session.pbs.sh
+```
+
 ::::{admonition} Birdnet job submission script
 :class: dropdown
 
@@ -222,9 +229,14 @@ qsub -J 0-12 process_birdnet_session.pbs.sh
 
 ## Compiling data
 
+The data generated on the HPC is saved as a bunch of site specific files and output
+directories and need compiling into single datasets.
+
+### Compiling acoustic data
+
 The acoustic index processing generates a CSV output for each site and acoustic index
 (ACI, BI, NDSI). The `compile_acoustic_indices.R` is expecting to find a zip file
-containing these outputs in `data/Acoustics/acoustic_indices_from_hpc.zip` and extracts
+containing these outputs in `data/acoustics/acoustic_indices_from_hpc.zip` and extracts
 a single CSV across sites with a column for each index. It also save a YAML file
 containing values that are constant across all files for each index.
 
@@ -232,6 +244,23 @@ containing values that are constant across all files for each index.
 :class: dropdown
 
 :::{literalinclude} compile_acoustic_indices.R
+:language: R
+:::
+
+::::
+
+### Compiling Birdnet data
+
+The Birdnet processing generates a directory with site-specific folders containing the
+per-site predictions and a JSON file of processing details. The `compile_birdnet.R` file
+is expecting to find zip files of these outputs for different models as (e.g.)
+`data/acoustics/birdnet_v30_from_hpc.zip` and compiles a single results CSV across sites
+along with a summary of processing details.
+
+::::{admonition} Birdnet predictions compilation
+:class: dropdown
+
+:::{literalinclude} compile_birdnet.R
 :language: R
 :::
 

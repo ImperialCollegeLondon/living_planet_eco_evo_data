@@ -97,6 +97,7 @@ qsub -J 0-12 box_downloader_zipped.pbs.sh
 :class: dropdown
 
 :::{literalinclude} box_downloader_zipped.pbs.sh
+:language: bash
 :::
 
 ::::
@@ -105,6 +106,7 @@ qsub -J 0-12 box_downloader_zipped.pbs.sh
 :class: dropdown
 
 :::{literalinclude} box_downloader_zipped.py
+:language: python
 :::
 
 ::::
@@ -148,6 +150,42 @@ qsub -J 1-13 process_acoustic_indices.pbs.sh
 :class: dropdown
 
 :::{literalinclude} process_acoustic_indices.R
+:language: R
+:::
+
+::::
+
+Unfortunately, the `soundecology::multiple_sounds` function does not handle file errors
+well. If a directory contains any corrupted WAV files or where the audio is unsuitable
+for calculating indices then the subjob using the script above will fail. The output
+files will be filled in to the point of failure, but the failing file itself is not
+reported.
+
+The alternative scripts below can be used to generate the same output files but using
+individual calls to the different index functions and using the `try()` mechanism in R
+to catch and handle errors without crashing. This does not use parallel processing so
+runs much more slowly. The `-J` directive can be used to target particular subjob
+numbers, but unfortunately only works with regular sequences and a given step size - the
+code below targets 5 and 11.
+
+```bash
+qsub -J 5-12:6 process_acoustic_indices_no_parallel.pbs.sh
+```
+
+::::{admonition} Failure resistant acoustic index job submission script
+:class: dropdown
+
+:::{literalinclude} process_acoustic_indices_no_parallel.pbs.sh
+:language: bash
+:::
+
+::::
+
+::::{admonition} Acoustic index job script
+:class: dropdown
+
+:::{literalinclude} process_acoustic_indices_no_parallel.R
+:language: R
 :::
 
 ::::
@@ -156,24 +194,33 @@ qsub -J 1-13 process_acoustic_indices.pbs.sh
 
 We swap tools for this task. The `birdnetR` package is very good, but it is mostly a
 wrapper around the Python `birdnet` package and does not currently attempt to support
-all of the Python analytical tools available. The job script here uses Python and the
-`birdnet_analyzer` package to run the `analyze` function. This is functionally very
-similar to the `multiple_sounds` function we used above - it runs the process on all the
-files within a directory.
+all of the Python analytical tools available. The job script here uses the
+`model.predict_session` mechanism to speed up processing by sharing a single loaded
+model across a set of worker processing multiple files.
 
-The job files for these two tasks are actually structurally very similar, just in
-different languages. The only extra complexity is that the `birdnet` task writes an
-output for each `.WAV` file, which the job script compiles into a single site file. The
-job is submitted using:
+:::{admonition} Hat tips 🎩🎓
+:class: important
+
+The Python code used here was reviewed and improved by Jared De Silva and Rhys
+Preston-Allen. Many thanks to both of them for their support.
+
+:::
+
+The job script is set up to use the Birdnet 3.0 model by default but can be run with
+different models (`3.0`, `2.4` and `perch` supported):
 
 ```bash
-qsub -J 0-12 process_birdnet.pbs.sh
+qsub -J 0-12 process_birdnet_session.pbs.sh
+```
+
+```bash
+qsub -J 0-12 -v MODEL=perch process_birdnet_session.pbs.sh
 ```
 
 ::::{admonition} Birdnet job submission script
 :class: dropdown
 
-:::{literalinclude} process_birdnet.pbs.sh
+:::{literalinclude} process_birdnet_session.pbs.sh
 :language: bash
 :::
 
@@ -182,7 +229,47 @@ qsub -J 0-12 process_birdnet.pbs.sh
 ::::{admonition} Birdnet job script
 :class: dropdown
 
-:::{literalinclude} process_birdnet.py
+:::{literalinclude} process_birdnet_session.py
+:language: python
+:::
+
+::::
+
+## Compiling data
+
+The data generated on the HPC is saved as a bunch of site specific files and output
+directories and need compiling into single datasets.
+
+### Compiling acoustic data
+
+The acoustic index processing generates a CSV output for each site and acoustic index
+(ACI, BI, NDSI). The `compile_acoustic_indices.R` is expecting to find a zip file
+containing these outputs in `data/acoustics/acoustic_indices_from_hpc.zip` and extracts
+a single CSV across sites with a column for each index. It also save a YAML file
+containing values that are constant across all files for each index.
+
+::::{admonition} Acoustic index compilation
+:class: dropdown
+
+:::{literalinclude} compile_acoustic_indices.R
+:language: R
+:::
+
+::::
+
+### Compiling Birdnet data
+
+The Birdnet processing generates a directory with site-specific folders containing the
+per-site predictions and a JSON file of processing details. The `compile_birdnet.R` file
+is expecting to find zip files of these outputs for different models as (e.g.)
+`data/acoustics/birdnet_v30_from_hpc.zip` and compiles a single results CSV across sites
+along with a summary of processing details.
+
+::::{admonition} Birdnet predictions compilation
+:class: dropdown
+
+:::{literalinclude} compile_birdnet.R
+:language: R
 :::
 
 ::::

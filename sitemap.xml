@@ -26,6 +26,9 @@
     <loc>http://localhost:3000/microclimate</loc>
   </url>
   <url>
+    <loc>http://localhost:3000/metadata</loc>
+  </url>
+  <url>
     <loc>http://localhost:3000/overview</loc>
   </url>
   <url>

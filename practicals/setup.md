@@ -125,7 +125,10 @@ You will need to install the following packages:
 ```r
 # Core packages for handling WAV files in R, calculating acoustic indices
 # and identifying bird calls
-pak::pak(c('tuneR', 'seewave', 'soundecology', 'birdnetR'))
+pak::pak(c('tuneR', 'seewave', 'soundecology'))
+
+# Install development version of birdnetR that provides Birdnet 3.0 and new API
+pak::pak(c('birdnet-team/birdnetR'))
 # Used for plotting daily cycles
 pak::pak(c('quantreg'))
 ```

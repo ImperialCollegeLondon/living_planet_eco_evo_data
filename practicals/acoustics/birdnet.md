@@ -1,6 +1,7 @@
 ---
 authors:
 - name: Jenna Lawson
+- name: David Orme
 jupytext:
   formats: md:myst
   text_representation:
@@ -15,11 +16,13 @@ kernelspec:
 short_title: BirdNET
 ---
 
-# Species identification using BirdNET
+# Species identification using BirdNET and Perch
 
-This practical uses the [BirdNET acoustic classification
-model](https://birdnet-web.tucmi.de/) to identify bird species present in the datasets
-from their calls.
+This practical uses acoustic classification models to identify bird species present in
+the datasets from their calls. We will look at two models:
+
+* The [Birdnet 3.0 model](https://birdnet-web.tucmi.de/)
+* The [Google Perch v2 model](https://research.google/pubs/perch-20-the-bittern-lesson-for-bioacoustics/)
 
 :::{admonition} Setup check
 
@@ -51,111 +54,464 @@ demonstration of how to use these techniques. We have
 can be explored and used in coursework.
 :::
 
-## Setting up the model
+## Check birdnetR version
 
-The package requires the `birdnetR` package but this is a simple wrapper around
-the main `birdnet` package, which is written in Python. When you first try and create a
-classificition model, the package should automatically setup the required Python
-environment. This can take some time and you will see output about downloading Python
-packages and the model data.
+The setup instructions install the `birdnetR` package using in development code from
+GitHub and not the existing CRAN release (`0.3.2`). The package developers are in the
+process of creating a new release that uses a changed API and provides access to
+the newer Birdnet 3.0 model. This is fully functional but has not yet been officially
+released on CRAN. This practical will not work if you install the older version - the
+code snippet below must show `0.3.3.9000`.
 
 ```{code-cell} R
-# Initialise a BirdNET model
-model <- birdnet_model_tflite("v2.4")
+# Check the installed version
+packageVersion("birdnetR")
 ```
 
-## Running the classifier
+## The Birdnet 3.0 model
 
-The main function is `birdnetR::predict_species_from_audio_file()`, which generates a
-dataframe of call data and species identifications from a single audio file.
-Unfortunately there is no built in function to handle a set of files, so it useful to
-create a small function that processes a file and then adds the filename to the data
-frame. This allows us to combine the dataframes later and keep a record of which call
-came from which file.
+The package requires the `birdnetR` package but this is a simple wrapper around the main
+`birdnet` package, which is written in Python. When you first load a classification
+model, the package should automatically setup the required Python environment. This can
+take some time and you will see output about downloading Python packages and the model
+data.
 
 ```{code-cell} R
-run_one_file <- function(file){
-  #' A wrapper function to process a file and add the filename into the call
-  #' prediction dataframe.
-  preds <- predict_species_from_audio_file(model, file)
-
-  # Add filename as a new column
-  preds$file <- basename(file)
-
-  return(preds)
-}
+# Load the default acoustic model (BirdNET V3.0). To get the older model, you can use:
+#    birdnet_load(version = "2.4")
+birdnet_model <- birdnet_load()
 ```
 
-We can now run the classifier on the Monkswood and Parsonage acoustic files. Here we are
-using `lapply` to run the same function (`run_one_file`) on each filename. This returns
-a list of prediction data frames and we can the use `do.call` to run `rbind` on all of
-the dataframes in the list.
+### Running the classifier
+
+The function `birdnetR::birdnet_predict()` generates predictions of call data and
+species identifications from set of audio files. Running the prediction will take a few
+minutes and prints out a processing report at the end.
 
 ```{code-cell} R
-# First run Monkswood
+# First compile file lists
 monkswood_files <- list.files(
     "../data/acoustics/Monkswood_dawn",
     pattern = "\\.wav$",
     full.names = TRUE
 )
 
-# Loop through each WAV file and run predictions
-monkswood_predicts <- lapply(monkswood_files, run_one_file)
-# Combine into one dataframe
-monkswood_predicts <- do.call(rbind, monkswood_predicts)
-monkswood_predicts$site <- "monkswood"
+# Run BirdNET predictions for Monkswood
+monkswood_birdnet <- birdnet_predict(
+  birdnet_model,
+  monkswood_files,
+  min_confidence = 0.1
+)
+```
 
+One thing to be careful of here - the returned object `monkswood_birdnet` is not R
+data. It links to a Python object run by `birdnetR` and if we want to use the data -
+rather than just saving it - we have to explicitly convert it to a data frame.
+
+```{code-cell} R
+# Convert predictions into a dataframe
+monkswood_birdnet <- as.data.frame(monkswood_birdnet)
+```
+
+We can then repeat classification using the files for the Parsonage Down site:
+
+```{code-cell} R
+# First compile file lists
 parsonage_files <- list.files(
     "../data/acoustics/Parsonage_dawn",
     pattern = "\\.wav$",
     full.names = TRUE
 )
 
-# Loop through each WAV file and run predictions
-parsonage_predicts <- lapply(parsonage_files, run_one_file)
-# Combine into one dataframe
-parsonage_predicts <- do.call(rbind, parsonage_predicts)
-parsonage_predicts$site <- "parsonage"
-```
-
-## Building the dataset
-
-We can now combine the two sets of predictions into a single dataframe and extract the
-time. The time data here is tricky:
-
-* We are not interested in the date and time, but just the time itself, to look at when
-  birds are singing during the diel cycle. So we use the `hms()` function to get a pure
-  time value rather than a date time.
-
-* We need to extract the time components from the file name. The code here uses regular
-  expressions to extract the data. You can look at a [detailed
-  breakdown](https://regex101.com/r/gYuXBU/2) of the regular expression, but the basic
-  explanation is that the code looks for three adjacent groups of characters, each of
-  which containd exactly two digits (`([0-9]{2})`). Those three groups must have an
-  underscore before them (a 'lookbehind' pattern: `(?<=_)`) and be followed by the
-  `.wav` file extension (a `lookahead` pattern: `(?=.wav)`). Each of the three groups
-  can be extracted to grab the three time components.
-
-  There are certainly easier ways of getting at this data, but once you start working in
-  data science, it is _really_ worth understanding the power of regular expressions and
-  their ability to parse structure text for you.
-
-```{code-cell} R
-# Output the predictions
-predictions <- rbind(monkswood_predicts, parsonage_predicts)
-
-# Extract the time components
-regex <- "(?<=_)([0-9]{2})([0-9]{2})([0-9]{2})(?=.wav)"
-hour <- str_extract(predictions$file, regex, group = 1)
-minute <- str_extract(predictions$file, regex, group = 2)
-second <- str_extract(predictions$file, regex, group = 3)
-
-# Generate a timestamp in a column
-predictions$time <- hms(
-    hour=as.numeric(hour), minute=as.numeric(minute), second=as.numeric(second)
+# Run BirdNET predictions
+parsonage_birdnet <- birdnet_predict(
+  birdnet_model,
+  parsonage_files,
+  min_confidence = 0.1
 )
 
-write.csv(predictions, "outputs/birdnet_predictions.csv")
+parsonage_birdnet <- as.data.frame(parsonage_birdnet)
+```
+
+#### Compiling the dataset
+
+We can now combine the two sets of predictions into a single dataframe and add some
+additional data to the data frames.
+
+The time data here is tricky as we need to extract the time components from the file
+name. The code here uses regular expressions to extract the data. You can look at a
+[detailed breakdown](https://regex101.com/r/gYuXBU/3) of the regular expression, but the
+basic explanation is that the code takes a filename like `20240802_054502.WAV` and looks
+for a pattern at the start of the string that consists of 8 digits, an underscore and
+then 6 digits.
+
+There are certainly easier ways of getting at this data, but once you start working in
+data science, it is _really_ worth understanding the power of regular expressions and
+their ability to parse structured text for you.
+
+Since we will be doing this several times, we will write this code as a short function
+that we can use so that we [don't repeat
+ourselves](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself).
+
+```{code-cell} R
+site_merger <- function(site1, site2){
+  #' Function to combine two sites and add file and datetime fields
+
+  predictions <- rbind(site1, site2)
+
+  # Add the filename and drop the long path name, since the sites are labelled
+  predictions$file <- basename(predictions$input)
+  predictions$input <- NULL
+
+  # Extract recording date using a regular expression and convert to a datetime format
+  predictions$datetime <- as.POSIXct(
+    str_extract(predictions$file, "^[0-9]{8}_[0-9]{6}"),
+    format="%Y%m%d_%H%M%S"
+  )
+
+  # Get the time of day of the call
+  predictions$time <- as_hms(predictions$datetime)
+
+  # Return the result
+  return(predictions)
+}
+```
+
+We can now use the function to combine the data:
+
+```{code-cell} R
+# Label the sites and then combine the predictions and add file and time stamps
+monkswood_birdnet$site <- "Monkswood"
+parsonage_birdnet$site <- "Parsonage Down"
+predictions_birdnet <- site_merger(monkswood_birdnet, parsonage_birdnet)
+
+head(predictions_birdnet)
+```
+
+We can now save the data within the practical folder:
+
+```{code-cell} R
+output_folder <- "outputs"
+dir.create(output_folder)
+write.csv(
+  predictions_birdnet,
+  file.path(output_folder, "predictions_birdnet.csv"),
+  row.names=FALSE,
+  quote=FALSE
+)
+```
+
+### Applying geographic restrictions
+
+If you look at the species predictions from that model, you will see that some of the
+species do not seem plausible for the UK. Run the command below and browse through the
+results: the [Taiwan Barbet (_Psilopogon
+nuchalis_)](https://en.wikipedia.org/wiki/Taiwan_barbet) seems like a bold claim for the
+UK.
+
+```{code-block} R
+table(predictions_birdnet$species_name)
+```
+
+The model prediction method matches sound samples against _all_ known species classes in
+the model and returns all classifications that sound similar, even if they are
+geographically extremely unlikely. The BirdNET framework includes a geographic model:
+
+```{code-cell} R
+# Load the BirdNET geographic model
+geo_model <- birdnet_load(type = "geo")
+# Look at the model description
+print(geo_model)
+```
+
+The model can be used to give _geographic_ confidence values for each of its classes
+(mostly bird species) given a location and a time. See the help for details at
+`?birdnet_predict.birdnet_model_geo()` but:
+
+* remember to be realistic about [GPS precision](https://xkcd.com/2170/), and
+* the model uses a 48 week year!
+
+```{code-cell} R
+monkswood_geo <- birdnet_predict(
+  geo_model,
+  latitude = 52.41,
+  longitude = -0.24,
+  week = 32,
+  min_confidence = 0
+)
+
+# Convert to a data frame and rename confidence to avoid
+# confusion with acoustic confidence
+monkswood_geo <- as.data.frame(monkswood_geo) |> rename(geo_confidence = confidence)
+```
+
+Note that we have deliberately set the minimum _geographic_ confidence to zero - this
+returns the predicted confidence for all species, so that we can add geographic
+confidence alongside the existing _acoustic_ confidences. We can merge on species name
+to add the geographic confidence for each species for this site to the data frame.
+
+```{code-cell} R
+monkswood_birdnet <- merge(monkswood_birdnet, monkswood_geo, by="species_name")
+```
+
+We can repeat the process for Parsonage Down, recorded in the same week:
+
+```{code-cell} R
+parsonage_geo <- birdnet_predict(
+  geo_model,
+  latitude = 51.17,
+  longitude = -1.93,
+  week = 32,
+  min_confidence = 0
+)
+parsonage_geo <- as.data.frame(parsonage_geo) |> rename(geo_confidence = confidence)
+parsonage_birdnet <- merge(parsonage_birdnet, parsonage_geo, by="species_name")
+```
+
+We can now re-combine the datasets and add extra information as before:
+
+```{code-cell} R
+predictions_birdnet <- site_merger(monkswood_birdnet, parsonage_birdnet)
+
+# Save the dataset
+write.csv(
+  predictions_birdnet_geo,
+  file.path(output_folder, "predictions_birdnet_geo.csv"),
+  row.names=FALSE,
+  quote=FALSE
+)
+```
+
+We can look at the resulting acoustic and geographic confidences:
+
+```{code-cell} R
+par(mar=c(3,3,1,1), mgp=c(2,1,0))
+plot(
+  geo_confidence ~ confidence,
+  data = predictions_birdnet,
+  xlab="Acoustic confidence",
+  ylab="Geographic confidence"
+)
+```
+
+We can then filter using the geographic confidence to compare species communities
+between the two sites:
+
+```{code-cell} R
+xtabs(~ species_name + site, data=predictions_birdnet, subset=geo_confidence > 0.6)
+```
+
+### Using a species list with the acoustic classifier
+
+There is an alternative approach to this approach. You can specify a particular
+geographic confidence in the geographic model and then pass the resulting list of
+species names to the acoustic model and only species in the named list will be returned.
+
+This can be very useful in reducing the size of prediction result sets but it is
+_functionally identical_ to applying a geographic filter after acoustic classification.
+The code below gives an example of using this approach:
+
+```{code-block} R
+alternative_geo <- birdnet_predict(
+  geo_model,
+  latitude = 51.17,
+  longitude = -1.93,
+  week = 32,
+  min_confidence = 0.3
+)
+
+alternative_geo <- alternative_geo[
+  alternative_geo$species_name %in% birdnet_acoustic_species,
+]
+
+alternative_birdnet <- birdnet_predict(
+  model=birdnet_model,
+  files= parsonage_files,
+  species_list = alternative_geo$species_name,
+  min_confidence = acoustic_threshold
+)
+```
+
+## The Perch V2 model
+
+The `birdnetR` package also provides the alternative Perch v2 classifier developed by
+Google. The classifier does not work in exactly the same way, so it is hard to make
+direct comparisons.
+
+```{code-cell} R
+# Load Google's Perch v2 model
+perch_model <- birdnet_load_perch()
+```
+
+### Confidence values in the Perch model
+
+The confidence values returned by the Perch model are calculated in the same way as
+BirdNET. The model can return various options, shown below, but none of these are
+directly comparable to BirdNET confidences. The options are:
+
+* By default, Perch returns [logit](https://en.wikipedia.org/wiki/Logit) confidence
+  values.
+* The `use_sigmoid=TRUE` returns values in $(0,1)$, converted using the inverse logit
+  function. Although these use the same scale as BirdNET confidences, the different
+  modelling approach means that it is extremely common to have a large number of
+  confidence values close to 1 on this scale.
+* The `use_softmax=TRUE` option returns values that express confidence as relative
+  values across _all_ model classes by using the
+  [softmax function](https://en.wikipedia.org/wiki/Softmax_function). These tend to give
+  lower confidences than BirdNET but make it easier to see the differences in confidence
+  for different species.
+
+The table below shows the different scores for the top 10 species for one single
+sample. This also shows an important point - the model _will give you a confidence score
+for every class in the model_. Normally you only see those with a confidence above
+`min_confidence`, and if that gives many options, you only see the first `top_k`, but
+the example below is set up to calculate across all classes.
+
+You do not need to work through the code for this, but it is here if you want to
+look!
+
+```{code-cell} R
+:tags: [hide-input]
+
+# Run the standard perch model with logit scores on a single file, setting the
+# minimum_confidence and top_k parameters so that a value is predicted for every
+# single class in the model. Use reticulate::py_capture_output() to hide the reporting
+# output from the model
+stdout <- reticulate::py_capture_output(raw <- birdnet_predict(
+  model = perch_model,
+  files = parsonage_files[1],
+  apply_sigmoid = FALSE,
+  min_confidence = -Inf,
+  top_k=NULL,
+  progress="minimal"
+))
+
+# Drop down to the first sample (0 - 5 seconds) and rename confidence
+scores <- as.data.frame(raw) |>
+    rename(logit=confidence)|>
+    filter(start_time==0) |>
+    arrange(desc(logit))
+
+# Calculate the alternative confidence scores - without rerunning the model
+scores$sigmoid <-  exp(scores$logit) / (1 + exp(scores$logit))
+scores$softmax <- exp(scores$logit)/sum(exp(scores$logit))
+
+head(subset(scores, select=c(species_name, logit, sigmoid, softmax)), n=10)
+```
+
+We will use the `softmax` scores in the models below.
+
+### Fitting the acoustic classifier
+
+The code to fit the models is very similar to the BirdNet model: it just needs the
+different classifier model and the changed settings to return softmax confidence values.
+
+```{code-cell} R
+# Run Perch predictions
+monkswood_perch <- birdnet_predict(
+  model = perch_model,
+  files = monkswood_files,
+  apply_softmax = TRUE,
+  min_confidence = 0.1
+)
+monkswood_perch <- as.data.frame(monkswood_perch)
+
+parsonage_perch <- birdnet_predict(
+  model = perch_model,
+  files = parsonage_files,
+  apply_softmax = TRUE,
+  min_confidence = 0.1
+)
+parsonage_perch <- as.data.frame(parsonage_perch)
+```
+
+We can label and combine the predictions as before:
+
+```{code-cell} R
+monkswood_perch$site <- "Monkswood"
+parsonage_perch$site <- "Parsonage Down"
+predictions_perch <- site_merger(monkswood_perch, parsonage_perch)
+
+write.csv(
+  predictions_perch,
+  file.path(output_folder, "predictions_perch.csv"),
+  row.names=FALSE,
+  quote=FALSE
+)
+```
+
+### Applying geographic filtering
+
+The Perch v2 model does not come with its own geographic model, but we can use the
+Birdnet v3.0 geographic model to apply a geographic filter to the Perch predictions.
+There are two problems:
+
+* The Perch model use pure scientific names as labels, where Birdnet uses a combination
+  of scientific name and common name. This is easy to fix.
+* The two models do not use the exact same taxonomy - so not all names will match as
+  expected. This is _absolutely not_ easy to fix, so we are not going to try.
+
+We are again using a regular expression to get the species names: find a group of at
+least one characters that are _not_ an underscore (`[^_]+`), anchored at the start of
+the string and followed by an underscore (see also [a detailed
+explanation](https://regex101.com/r/LZtDhx/1)).
+
+```{code-cell} R
+# Add pure species name columns to geographic lists
+monkswood_geo$sci_name <- str_extract(
+  monkswood_geo$species_name, "^([^_]+)_", group=1
+)
+parsonage_geo$sci_name <- str_extract(
+  parsonage_geo$species_name, "^([^_]+)_", group=1
+)
+```
+
+We can now add the geographic confidence from the BirdNET geo model onto the species
+predictions from the Perch model. We need to tell `merge()` which two columns should be
+paired and specifying `all.x=TRUE` makes sure that all predictions are kept even when
+the geographic model does not have a matching confidence.
+
+```{code-cell} R
+monkswood_perch <- merge(
+  monkswood_perch, monkswood_geo,
+  by.x="species_name",
+  by.y="sci_name",
+  all.x=TRUE
+)
+parsonage_perch <- merge(
+  parsonage_perch,
+  parsonage_geo,
+  by.x="species_name",
+  by.y="sci_name",
+  all.x=TRUE
+)
+```
+
+Are any species missing a geographic confidence?
+
+```{code-cell} R
+unique(monkswood_perch$species_name[which(is.na(monkswood_perch$geo_confidence))])
+```
+
+```{code-cell} R
+unique(parsonage_perch$species_name[which(is.na(parsonage_perch$geo_confidence))])
+```
+
+Of course there are - the models do not share the same taxonomy. Some of the mismatches
+are quite unexpected! Again we now merge and save the updated predictions:
+
+```{code-cell} R
+predictions_perch_geo <- site_merger(monkswood_perch, parsonage_perch)
+head(predictions_perch_geo)
+```
+
+```{code-cell} R
+write.csv(
+  predictions_perch_geo,
+  file.path(output_folder, "predictions_perch_geo.csv"),
+  row.names=FALSE,
+  quote=FALSE
+)
 ```
 
 ## Exploring the predictions

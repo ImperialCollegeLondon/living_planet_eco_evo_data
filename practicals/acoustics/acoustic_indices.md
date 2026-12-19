@@ -38,6 +38,8 @@ library(seewave)
 library(stringr)
 library(ggplot2)
 library(patchwork)
+library(lubridate)
+library(quantreg)
 library(soundecology)
 ```
 
@@ -250,14 +252,14 @@ package for combining plots. We start by defining a theme - feel free to modify 
 your own version!
 
 ```{code-cell} r
-theme_new <- function(base_size = 17, base_family = "Helvetica"){
+theme_new <- function(base_size = 12, base_family = "Helvetica"){
   theme_classic(base_size = base_size, base_family = base_family) %+replace%
     theme(
       #line = element_line(colour="black"),
       #text = element_text(colour="black"),
-      axis.text.x=element_text(colour = "black", size=17),
-      axis.text.y=element_text(colour = "black", size=17),
-      axis.title=element_text(size=21,face="bold"),
+      axis.text.x=element_text(colour = "black", size=12),
+      axis.text.y=element_text(colour = "black", size=12),
+      axis.title=element_text(size=12,face="bold"),
       legend.position = 'top', legend.direction = "horizontal",
       #strip.text = element_text(size=21),
       axis.line = element_line(colour = "black", linewidth = 1, linetype = "solid"),
@@ -482,4 +484,66 @@ wilcox.test(bi ~ site, data = combined_indices)
 
 ```{code-cell} r
 wilcox.test(ndsi ~ site, data = combined_indices)
+```
+
+## Silwood data
+
+The code below introduces the acoustic index data calculated from the Song Meter
+deployments at Silwood. These values have all been
+[preprocessed](./preprocessing/preprocessing.md) from the WAV files and compiled into a
+single data frame containing the three indices for all sites.
+
+```{code-cell} r
+# Load the acoustic index data, convert timestamps to datetime objects and
+# add hour of day
+silwood_acoustics <- read.csv('../data/acoustics/acoustic_indices.csv')
+silwood_acoustics$timestamp <- as.POSIXct(silwood_acoustics$timestamp)
+silwood_acoustics$hour <- hour(silwood_acoustics$timestamp)
+
+# Trim off early recordings - probably recorders activated in the lab?
+silwood_acoustics <- subset(silwood_acoustics, subset=timestamp >= as.POSIXct("2026-10-08"))
+```
+
+You can see the file structure below. We have the file name, site id, the three acoustic
+indices and then the time of each recording:
+
+```{code-cell} r
+head(silwood_acoustics)
+```
+
+We won't duplicate all of the analysis and exploration above, but will just plot one of
+the indices in a couple of ways to show what is available to work with in your
+coursework. The first plot just shows the complete time series for each site through the
+recording period.
+
+* Does the pattern in the data look sensible?
+* Are all of the sitesshowing consistent behaviour?
+
+```{code-cell} r
+:tags: [remove-cell]
+
+# Setting graphics size
+options(repr.plot.height=10, repr.plot.width=8)
+```
+
+```{code-cell} r
+ggplot(data=silwood_acoustics, mapping=aes(timestamp, BI)) +
+    geom_line() +
+    facet_wrap(facets=~site, ncol=2) +
+    theme_new()
+```
+
+The second plot shows a very rough representation of the daily cycles of the index
+through the study period: it shows the 10%, 50% (median) and 90% quantile regression
+lines for each hour through the day. You will get some warnings from the `quantreg`
+package about the smoothing formula - these can be ignored. Again, does the pattern make
+sense and seem to be consistent across sites?
+
+```{code-cell} r
+:tags: [remove-stderr]
+
+ggplot(data=silwood_acoustics, mapping=aes(x=hour, y=BI)) +
+    geom_quantile(method='rqss', quantiles = c(0.1, 0.5, 0.9)) +
+    facet_wrap(facets=~site, ncol=2)+
+    theme_new()
 ```

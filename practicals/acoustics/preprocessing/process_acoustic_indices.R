@@ -17,6 +17,12 @@
 #' folder.
 
 library(soundecology)
+library(parallelly)
+
+# Pick up the number of available cores for parallel processing. This needs to be done
+# explicitly because the built in detection will try and use all cores not the number of
+# requested cores.
+num_cores <- parallelly::availableCores()
 
 # Path handling
 root_directory <- "/rds/general/user/dorme/home/acoustics_2026"
@@ -28,7 +34,7 @@ if (!dir.exists(output_directory)) {
 # Get the target site for this subjob
 array_job <- as.integer(Sys.getenv("PBS_ARRAY_INDEX"))
 sites <- dir(file.path(root_directory, "sites"))
-sites <- sort(sites[!grepl(pattern = "*.zip$", sites)])
+sites <- sort(sites[!grepl(pattern = "\\.zip$", sites)])
 subjob_site <- sites[array_job]
 
 # Get the path to the WAV file directory for this site
@@ -45,7 +51,7 @@ multiple_sounds(
   soundindex = "acoustic_complexity",
   min_freq = 1000,
   max_freq = 11000,
-  no_cores = "max"
+  no_cores = num_cores
 )
 
 multiple_sounds(
@@ -56,7 +62,7 @@ multiple_sounds(
     paste0(subjob_site, "_NDSI.csv")
   ),
   soundindex = "ndsi",
-  no_cores = "max"
+  no_cores = num_cores
 )
 
 multiple_sounds(
@@ -67,7 +73,7 @@ multiple_sounds(
     paste0(subjob_site, "_BI.csv")
   ),
   soundindex = "bioacoustic_index",
-  no_cores = "max",
+  no_cores = num_cores,
   min_freq = 1000,
   max_freq = 11000
 )

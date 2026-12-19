@@ -12,5 +12,6 @@
 # IDE
 .vscode
 
-# Jupyter checkpoints in any location
+# Jupyter checkpoints in any location and pycaches
+__pycache__
 .ipynb_checkpoints

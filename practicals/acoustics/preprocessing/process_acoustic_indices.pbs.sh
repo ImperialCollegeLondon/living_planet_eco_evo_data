@@ -4,10 +4,11 @@
 # number of subjobs set in the -J directive needs to match the number of site
 # directories in the root data directory used in the called R script. Because
 # `soundecology::multiple_sounds` supports parallelisation, this requests the maximum 16
-# CPUs for the small24 queue.  Note that this uses R 1-based indexing to iterate over
-# sites.
+# CPUs for the small24 queue and explicitly sets that the job will require OMP threads
+# for use in parallel processing.  Note that this uses R 1-based indexing to iterate
+# over sites.
 
-#PBS -lselect=1:ncpus=16:mem=128gb
+#PBS -lselect=1:ncpus=16:ompthreads=16:mem=128gb
 #PBS -lwalltime=24:00:00
 #PBS -J 1-13
 #PBS -j oe

@@ -223,7 +223,8 @@ def analyse_directory(
             predict_args = {}
         case "perch":
             model_object = birdnet.load_perch_v2()
-            predict_args = {"use_softmax": True}
+            predict_args = {"apply_softmax": True}
+            min_confidence = 0.01
 
     print(
         f"Processing {processing.count} files on {n_workers} cores "

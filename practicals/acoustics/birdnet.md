@@ -13,10 +13,10 @@ kernelspec:
   name: uvr-ecoevodata
   display_name: R (ecoevodata)
   language: R
-short_title: BirdNET
+short_title: Acoustic classifiers
 ---
 
-# Species identification using BirdNET and Perch
+# Species identification using acoustic classification
 
 This practical uses acoustic classification models to identify bird species present in
 the datasets from their calls. We will look at two models:
@@ -52,6 +52,17 @@ The two small Monkswood and Parsonage Down datasets are used here to provide a q
 demonstration of how to use these techniques. We have
 [pre-processed](preprocessing/preprocessing.md) the much bulkier course data so that it
 can be explored and used in coursework.
+
+There are three datasets of acoustic classifier predictions in the `data/acoustics`
+directory that have been created from the field recordings:
+
+* `silwood_birdnet_v30_results.csv`
+* `silwood_birdnet_v24_results.csv`
+* `silwood_perch_v2_results.csv`
+
+You can use these datasets in your coursework and we will look at them very briefly at
+the end of the practical.
+
 :::
 
 ## Check birdnetR version
@@ -74,7 +85,9 @@ The package requires the `birdnetR` package but this is a simple wrapper around 
 `birdnet` package, which is written in Python. When you first load a classification
 model, the package should automatically setup the required Python environment. This can
 take some time and you will see output about downloading Python packages and the model
-data.
+data. Loading the model prints out some data about the model setup and the number of
+acoustic classification classes (mostly bird calls, but some other sounds) included in
+the model.
 
 ```{code-cell} R
 # Load the default acoustic model (BirdNET V3.0). To get the older model, you can use:
@@ -100,13 +113,14 @@ monkswood_files <- list.files(
 monkswood_birdnet <- birdnet_predict(
   birdnet_model,
   monkswood_files,
-  min_confidence = 0.1
+  min_confidence = 0.1,
+  top_k = 5
 )
 ```
 
 One thing to be careful of here - the returned object `monkswood_birdnet` is not R
-data. It links to a Python object run by `birdnetR` and if we want to use the data -
-rather than just saving it - we have to explicitly convert it to a data frame.
+data. It links to a Python object run by `birdnetR` and if we want to use the data in R,
+then we have to explicitly convert it to a data frame.
 
 ```{code-cell} R
 # Convert predictions into a dataframe
@@ -127,16 +141,35 @@ parsonage_files <- list.files(
 parsonage_birdnet <- birdnet_predict(
   birdnet_model,
   parsonage_files,
-  min_confidence = 0.1
+  min_confidence = 0.1,
+  top_k = 5
 )
 
 parsonage_birdnet <- as.data.frame(parsonage_birdnet)
 ```
 
-#### Compiling the dataset
+### Prediction details
+
+When you run any acoustic classifier on a recording, it splits the sound up into shorter
+samples (usually ~3-5 seconds, depending on the model) and then matches that sample
+against _all_ of the acoustic classes in the model. The model generates a confidence
+value for each class against each sample. You can ask the model to give you the
+confidence for all classes, but that is a _lot_ of data: 11725 classes x 20 samples =
+234500 rows for a 1 minute file and 3s samples with the Birdnet 3.0 model, most of which
+are noise.
+
+The prediction methods have two ways to reduce the data output to more useful
+information - we've just explicitly set these values to the defaults above (see
+`?birdnet_predict.birdnet_model_acoustic()` for details).
+
+* `min_confidence` filters the returned results by the minimum confidence value.
+* `top_k` acts as a further filter by only returning the `k` records with the highest
+  confidence for each sample.
+
+### Compiling the dataset
 
 We can now combine the two sets of predictions into a single dataframe and add some
-additional data to the data frames.
+additional data.
 
 The time data here is tricky as we need to extract the time components from the file
 name. The code here uses regular expressions to extract the data. You can look at a
@@ -181,8 +214,8 @@ We can now use the function to combine the data:
 
 ```{code-cell} R
 # Label the sites and then combine the predictions and add file and time stamps
-monkswood_birdnet$site <- "Monkswood"
-parsonage_birdnet$site <- "Parsonage Down"
+monkswood_birdnet$site <- "MW"
+parsonage_birdnet$site <- "PD"
 predictions_birdnet <- site_merger(monkswood_birdnet, parsonage_birdnet)
 
 head(predictions_birdnet)
@@ -191,6 +224,8 @@ head(predictions_birdnet)
 We can now save the data within the practical folder:
 
 ```{code-cell} R
+:tags: ['remove-output']  # mask “'outputs' already exists”
+
 output_folder <- "outputs"
 dir.create(output_folder)
 write.csv(
@@ -201,7 +236,7 @@ write.csv(
 )
 ```
 
-### Applying geographic restrictions
+### Adding geographic confidence
 
 If you look at the species predictions from that model, you will see that some of the
 species do not seem plausible for the UK. Run the command below and browse through the
@@ -220,13 +255,11 @@ geographically extremely unlikely. The BirdNET framework includes a geographic m
 ```{code-cell} R
 # Load the BirdNET geographic model
 geo_model <- birdnet_load(type = "geo")
-# Look at the model description
-print(geo_model)
 ```
 
 The model can be used to give _geographic_ confidence values for each of its classes
-(mostly bird species) given a location and a time. See the help for details at
-`?birdnet_predict.birdnet_model_geo()` but:
+(again, mostly bird species but with some other sound classes) given a location and a
+time. See the help for details at `?birdnet_predict.birdnet_model_geo()` but:
 
 * remember to be realistic about [GPS precision](https://xkcd.com/2170/), and
 * the model uses a 48 week year!
@@ -268,50 +301,33 @@ parsonage_geo <- as.data.frame(parsonage_geo) |> rename(geo_confidence = confide
 parsonage_birdnet <- merge(parsonage_birdnet, parsonage_geo, by="species_name")
 ```
 
-We can now re-combine the datasets and add extra information as before:
+We can now re-combine the datasets and add extra information as before, and then
+overwrite the existing CSV with a new one that adds the geographic confidence:
 
 ```{code-cell} R
 predictions_birdnet <- site_merger(monkswood_birdnet, parsonage_birdnet)
 
 # Save the dataset
 write.csv(
-  predictions_birdnet_geo,
-  file.path(output_folder, "predictions_birdnet_geo.csv"),
+  predictions_birdnet,
+  file.path(output_folder, "predictions_birdnet.csv"),
   row.names=FALSE,
   quote=FALSE
 )
 ```
 
-We can look at the resulting acoustic and geographic confidences:
+### Direct geographic filtering
 
-```{code-cell} R
-par(mar=c(3,3,1,1), mgp=c(2,1,0))
-plot(
-  geo_confidence ~ confidence,
-  data = predictions_birdnet,
-  xlab="Acoustic confidence",
-  ylab="Geographic confidence"
-)
-```
-
-We can then filter using the geographic confidence to compare species communities
-between the two sites:
-
-```{code-cell} R
-xtabs(~ species_name + site, data=predictions_birdnet, subset=geo_confidence > 0.6)
-```
-
-### Using a species list with the acoustic classifier
-
-There is an alternative approach to this approach. You can specify a particular
-geographic confidence in the geographic model and then pass the resulting list of
-species names to the acoustic model and only species in the named list will be returned.
-
-This can be very useful in reducing the size of prediction result sets but it is
-_functionally identical_ to applying a geographic filter after acoustic classification.
-The code below gives an example of using this approach:
+The approach above allows use to explore the two confidence values and apply different
+thresholds. However, you can pass a list of species names directly to the acoustic
+classifier to restrict predictions to a particular set. This is commonly used to apply a
+geographic filter to the results from the classifier. This can be very useful in
+reducing the size of prediction result sets but it is _functionally identical_ to
+applying a geographic filter after acoustic classification. The code below gives an
+example of using this approach:
 
 ```{code-block} R
+# Apply a geographic model with a geographic threshold
 alternative_geo <- birdnet_predict(
   geo_model,
   latitude = 51.17,
@@ -320,10 +336,14 @@ alternative_geo <- birdnet_predict(
   min_confidence = 0.3
 )
 
+# The geo model includes a few things that aren't in the acoustic model and which need
+# to be removed from the list first
+birdnet_acoustic_species <- birdnet_list_species(birdnet_model)
 alternative_geo <- alternative_geo[
   alternative_geo$species_name %in% birdnet_acoustic_species,
 ]
 
+# Pass the list of species to the classifier
 alternative_birdnet <- birdnet_predict(
   model=birdnet_model,
   files= parsonage_files,
@@ -335,8 +355,7 @@ alternative_birdnet <- birdnet_predict(
 ## The Perch V2 model
 
 The `birdnetR` package also provides the alternative Perch v2 classifier developed by
-Google. The classifier does not work in exactly the same way, so it is hard to make
-direct comparisons.
+Google.
 
 ```{code-cell} R
 # Load Google's Perch v2 model
@@ -345,27 +364,28 @@ perch_model <- birdnet_load_perch()
 
 ### Confidence values in the Perch model
 
-The confidence values returned by the Perch model are calculated in the same way as
+The confidence values returned by the Perch model are not calculated in the same way as
 BirdNET. The model can return various options, shown below, but none of these are
-directly comparable to BirdNET confidences. The options are:
+directly comparable to BirdNET confidences, so comparing predictions can require
+calibration, which we do not cover here. The options are:
 
 * By default, Perch returns [logit](https://en.wikipedia.org/wiki/Logit) confidence
   values.
-* The `use_sigmoid=TRUE` returns values in $(0,1)$, converted using the inverse logit
-  function. Although these use the same scale as BirdNET confidences, the different
+* The `use_sigmoid=TRUE` converts these values using the inverse logit function.
+  Although this then uses the same $(0,1)$ scale as BirdNET confidences, the different
   modelling approach means that it is extremely common to have a large number of
   confidence values close to 1 on this scale.
-* The `use_softmax=TRUE` option returns values that express confidence as relative
-  values across _all_ model classes by using the
-  [softmax function](https://en.wikipedia.org/wiki/Softmax_function). These tend to give
-  lower confidences than BirdNET but make it easier to see the differences in confidence
-  for different species.
+* The `use_softmax=TRUE` option returns values that express relative confidence across
+  _all_ model classes in the classifier by using the [softmax
+  function](https://en.wikipedia.org/wiki/Softmax_function). These tend to give lower
+  confidences on average than BirdNET but make it easier to see the differences in
+  confidence for different species.
 
-The table below shows the different scores for the top 10 species for one single
-sample. This also shows an important point - the model _will give you a confidence score
-for every class in the model_. Normally you only see those with a confidence above
-`min_confidence`, and if that gives many options, you only see the first `top_k`, but
-the example below is set up to calculate across all classes.
+The table below shows the different scores for the top 10 species for one single sample.
+The calculations here show an important point - the model _calculates an acoustic
+confidence score for every single class in the model_. Normally you only see those with
+a confidence above `min_confidence`, and if that gives many options, you only see the
+first `top_k`, but the example below is set up to calculate across all classes.
 
 You do not need to work through the code for this, but it is here if you want to
 look!
@@ -380,13 +400,13 @@ look!
 stdout <- reticulate::py_capture_output(raw <- birdnet_predict(
   model = perch_model,
   files = parsonage_files[1],
-  apply_sigmoid = FALSE,
-  min_confidence = -Inf,
-  top_k=NULL,
-  progress="minimal"
+  apply_sigmoid = FALSE,  # Raw logit confidences
+  min_confidence = -Inf,  # No confidence filtering at all
+  top_k=NULL,  # Return all values not just the top K
 ))
 
-# Drop down to the first sample (0 - 5 seconds) and rename confidence
+# Rename confidence, drop down to the first sample (0 - 5 seconds) from the file
+# and sort by logit confidence
 scores <- as.data.frame(raw) |>
     rename(logit=confidence)|>
     filter(start_time==0) |>
@@ -396,12 +416,15 @@ scores <- as.data.frame(raw) |>
 scores$sigmoid <-  exp(scores$logit) / (1 + exp(scores$logit))
 scores$softmax <- exp(scores$logit)/sum(exp(scores$logit))
 
+# Show the top 10
 head(subset(scores, select=c(species_name, logit, sigmoid, softmax)), n=10)
 ```
 
-We will use the `softmax` scores in the models below.
+We will use the `softmax` scores in the models below and a minimum confidence of 0.01.
+This is likely to return more species than Birdnet, but using the same value of 0.1
+would return fewer - this is where calibration is needed!
 
-### Fitting the acoustic classifier
+### Running the classifier
 
 The code to fit the models is very similar to the BirdNet model: it just needs the
 different classifier model and the changed settings to return softmax confidence values.
@@ -412,7 +435,7 @@ monkswood_perch <- birdnet_predict(
   model = perch_model,
   files = monkswood_files,
   apply_softmax = TRUE,
-  min_confidence = 0.1
+  min_confidence = 0.01
 )
 monkswood_perch <- as.data.frame(monkswood_perch)
 
@@ -420,7 +443,7 @@ parsonage_perch <- birdnet_predict(
   model = perch_model,
   files = parsonage_files,
   apply_softmax = TRUE,
-  min_confidence = 0.1
+  min_confidence = 0.01
 )
 parsonage_perch <- as.data.frame(parsonage_perch)
 ```
@@ -428,8 +451,8 @@ parsonage_perch <- as.data.frame(parsonage_perch)
 We can label and combine the predictions as before:
 
 ```{code-cell} R
-monkswood_perch$site <- "Monkswood"
-parsonage_perch$site <- "Parsonage Down"
+monkswood_perch$site <- "MW"
+parsonage_perch$site <- "PD"
 predictions_perch <- site_merger(monkswood_perch, parsonage_perch)
 
 write.csv(
@@ -440,7 +463,7 @@ write.csv(
 )
 ```
 
-### Applying geographic filtering
+### Adding geographic confidence
 
 The Perch v2 model does not come with its own geographic model, but we can use the
 Birdnet v3.0 geographic model to apply a geographic filter to the Perch predictions.
@@ -452,12 +475,12 @@ There are two problems:
   expected. This is _absolutely not_ easy to fix, so we are not going to try.
 
 We are again using a regular expression to get the species names: find a group of at
-least one characters that are _not_ an underscore (`[^_]+`), anchored at the start of
+least one character that are _not_ an underscore (`[^_]+`), anchored at the start of
 the string and followed by an underscore (see also [a detailed
 explanation](https://regex101.com/r/LZtDhx/1)).
 
 ```{code-cell} R
-# Add pure species name columns to geographic lists
+# Extract scientific names from Birdnet labels
 monkswood_geo$sci_name <- str_extract(
   monkswood_geo$species_name, "^([^_]+)_", group=1
 )
@@ -467,27 +490,31 @@ parsonage_geo$sci_name <- str_extract(
 ```
 
 We can now add the geographic confidence from the BirdNET geo model onto the species
-predictions from the Perch model. We need to tell `merge()` which two columns should be
-paired and specifying `all.x=TRUE` makes sure that all predictions are kept even when
-the geographic model does not have a matching confidence.
+predictions from the Perch model. We need to tell `merge()` which two columns match
+because they have different names and setting `all.x=TRUE` makes sure that all
+predictions are kept even when the geographic model does not have a matching confidence.
 
 ```{code-cell} R
+# Add the geo_confidence to species predictions
 monkswood_perch <- merge(
-  monkswood_perch, monkswood_geo,
+  monkswood_perch,
+  subset(monkswood_geo, select=c(sci_name, geo_confidence)),
   by.x="species_name",
   by.y="sci_name",
   all.x=TRUE
 )
+
 parsonage_perch <- merge(
   parsonage_perch,
-  parsonage_geo,
+  subset(parsonage_geo, select=c(sci_name, geo_confidence)),
   by.x="species_name",
   by.y="sci_name",
   all.x=TRUE
 )
 ```
 
-Are any species missing a geographic confidence?
+We can pull out predictions with NA geographic confidence values to see any mismatches
+between the classes from two models.
 
 ```{code-cell} R
 unique(monkswood_perch$species_name[which(is.na(monkswood_perch$geo_confidence))])
@@ -497,18 +524,27 @@ unique(monkswood_perch$species_name[which(is.na(monkswood_perch$geo_confidence))
 unique(parsonage_perch$species_name[which(is.na(parsonage_perch$geo_confidence))])
 ```
 
-Of course there are - the models do not share the same taxonomy. Some of the mismatches
-are quite unexpected! Again we now merge and save the updated predictions:
+There are some pretty odd sound classes in Perch! The model also includes non-avian
+species (frogs and crickets), but there are some bird species missing geographic
+confidence that are likely due to taxonomic changes. For example:
+
+* The Hairy Woodpecker (_Dryobates villosus_) is labelled as _Leuconotopicus villosus_
+  in the [Birdnet
+  model](https://birdnet.cornell.edu/taxonomy/species/Leuconotopicus%20villosus).
+* The Mangrove warbler (_Setophaga petechia_) is likely split from the American yellow
+  warbler (_Setophaga aestiva_).
 
 ```{code-cell} R
-predictions_perch_geo <- site_merger(monkswood_perch, parsonage_perch)
-head(predictions_perch_geo)
+predictions_perch <- site_merger(monkswood_perch, parsonage_perch)
+head(predictions_perch)
 ```
+
+And again, update the predictions file to add the geographic confidence values.
 
 ```{code-cell} R
 write.csv(
-  predictions_perch_geo,
-  file.path(output_folder, "predictions_perch_geo.csv"),
+  predictions_perch,
+  file.path(output_folder, "predictions_perch.csv"),
   row.names=FALSE,
   quote=FALSE
 )
@@ -516,113 +552,305 @@ write.csv(
 
 ## Exploring the predictions
 
-The first thing to note is that the full set of predictions includes chunks of audio
-where no call was detected and also call detections with low call identification
+We will first combine the predicions from the two models, labelling the rows by model
+and also adding a shared field containing the scientific names.
+
+```{code-cell} R
+# Label model
+predictions_birdnet$model <- "BN_3"
+predictions_perch$model <- "P_2"
+
+# Add scientific name field
+predictions_perch$sci_name <- predictions_perch$species_name
+predictions_birdnet$sci_name <- str_extract(
+  predictions_birdnet$species_name, "^([^_]+)_", group=1
+)
+
+# Combine predictions
+predictions <- rbind(predictions_birdnet, predictions_perch)
+```
+
+### Patterns of acoustic and geographic confidence
+
+We can look at the relationshop between acoustic and geographic confidence:
+
+```{code-cell} R
+ggplot(predictions, aes(confidence, geo_confidence)) +
+  geom_point() +
+  facet_wrap(~model) +
+  theme_bw()
+```
+
+Remember that the geographic confidence will be the same for every prediction of a given
+species, but the acoustic confidence will vary between each acoustic sample. We can look
+at how the number of species included in the predictions decreases as we apply a
+geographic confidence threshold.
+
+First, we drop down to unique combinations of model, site, species and geographic
 confidence:
 
 ```{code-cell} R
-head(predictions)
+species_data <- unique(
+  subset(
+    predictions,
+    select=c("model", "site", "sci_name", "geo_confidence")
+  )
+)
+
+species_counts <- xtabs(~ model + site,   data=species_data)
+species_counts
 ```
 
-We can drop the audio with no calls or low confidence:
+Those counts include _all_ species - we have filtered the predictions by acoustic
+confidence but not yet by geographic confidence. We can loop over a range of geographic
+confidence threshold values and plot how species richness changes with that threshold.
 
 ```{code-cell} R
-predictions <- drop_na(predictions)
-predictions <- subset(predictions, confidence > 0.7)
+# Define a set of threshold values
+geo_thresholds <- seq(0, 0.99, by = 0.01)
+
+# Create a 2 x 2 x N array to hold tables like species_counts for each threshold
+# and label the dimensions
+counts <- array(dim=c(2,2,length(geo_thresholds)))
+dimnames(counts) <- c(dimnames(species_counts), list(geo_confidence=geo_thresholds))
+
+# Loop over the values, filling in the array
+for (idx in seq_along(geo_thresholds)){
+  counts[,,idx] <- xtabs(
+      ~ model + site,
+      subset(species_data, geo_confidence >= geo_thresholds[idx])
+      )
+}
 ```
 
-### Overall species calling counts
-
-First, we can look at which species are reliably detected and how commonly they call
-across the two sites.
+We can now plot how the species counts for each site and model change with the
+threshold.
 
 ```{code-cell} R
-# Calculate number of calls per species per site
-call_counts <- predictions %>%
-  group_by(site) %>%
-  count(common_name, sort=TRUE)
-
-# Plot call counts by species, stacking by site.
-ggplot(call_counts, aes(fill=site, y=n, x=reorder(common_name, n))) +
-  geom_bar(position="stack", stat="identity")+
-  coord_flip() +# Changes the axes
-  labs(y = "Frequency")+
-  labs(x = "Species")
+# Plot the count of species with geo threshold for the two sites and models
+plot(counts["BN_3", "PD",] ~ geo_thresholds, type='l', col="blue", ylim=range(counts))
+lines(counts["BN_3", "MW",] ~ geo_thresholds, col="red")
+lines(counts["P_2", "PD",] ~ geo_thresholds, col="blue", lty=2)
+lines(counts["P_2", "MW",] ~ geo_thresholds, col="red", lty=2)
+legend(
+  'topright',
+  lty=c(1,1,2,2),
+  col=c('blue','red','blue','red'),
+  legend = c("PD - Birdnet", "MW - Birdnet", "PD - Perch", "MW - Perch"),
+  bty="n"
+)
 ```
 
-### Species community matrix
-
-We can use the call counts to build a community matrix for the two sites. This basically
-rearranges the data into a site by species matrix, filling in zeros for species that are
-absent from a site. It is easier to see the results by using `t()` to transpose the
-community matrix:
+The curves show that about half the species are geographically pretty unlikely, but
+after that drop off the curves are failrly flat so some low intermediate confidence
+threshold seems reasonable.
 
 ```{code-cell} R
-call_counts_matrix <- xtabs(n ~ site + common_name, call_counts)
-
-# Show a transposed species by site matrix
-t(call_counts_matrix)
+predictions <- subset(predictions, geo_confidence > 0.3)
 ```
 
-We can visualise presence absence by converting that matrix back into a data frame:
+### Community matrices
+
+We can now create community matrices for the data. These are two dimensional matrices
+with species as columns and sites as rows, so we first combine the site
+and model labels so we can tabulate counts in 2 dimensions. We can then use `xtabs` to
+generate a contingency table of prediction counts by site and species:
 
 ```{code-cell} R
-presence_absence <- as.data.frame(call_counts_matrix)
-presence_absence$present <- ifelse(presence_absence$Freq > 0, "present", "absent")
+predictions$model_site <- paste(predictions$model, predictions$site, sep='_')
+detections <- xtabs( ~ model_site + sci_name, data=predictions)
+```
 
-# Create the plot, where green is present and red is absent
-ggplot(presence_absence, aes(x = site, y = common_name, fill = present)) +
-  geom_tile(color = "white") +
-  scale_fill_manual(values = c("red3", "limegreen")) +
-  theme_classic() +
-  theme(axis.text.y = element_text(size = 6),
-        axis.text.x = element_text(angle = 0, hjust = 0.5, size = 12),
-        legend.position = "none", panel.grid = element_blank()) +
-  labs(x = "Site", y = "Species") +
-  theme(axis.title = element_text(size = 14),
-        strip.text = element_text(size = 12))
+That does not print out conveniently, so we can convert it to a dataframe with rows as
+species and sort it by decreasing total number of detections:
+
+```{code-cell} R
+species_data_frame <- as.data.frame.matrix(t(detections)) %>%
+   arrange(desc(rowSums(.)))
+head(species_data_frame, n=10)
+```
+
+There are clear differences between the sites just from the top 10 species - and the
+number of detections is highly variable. In fact, most species are only detected a
+handful of times:
+
+```{code-cell} R
+hist(
+  detections[detections > 0],
+  main="Species detections at a site when present",
+  xlab="Number of detections"
+)
+```
+
+### Species overlap between sites
+
+We can convert the detection counts to a presence absence matrix for the sites and
+species. We can then use [matrix
+multiplication](https://en.wikipedia.org/wiki/Matrix_multiplication) to get counts of
+shared and unique species for pairs of plots. This counts up the species
+that co-occur is pairwise combinations of site rows. Note that this is symmetrical and
+the diagonal is the site species richness (the number of species shared with itself).
+
+```{code-cell} R
+# Create a presence absence matrix
+presence_absence <- detections > 0
+# Get shared species between pairs of sites/models
+presence_absence %*% t(presence_absence)
+```
+
+If we repeat that but replace one side of the multiplication with the negation of the
+matrix (swapping `TRUE` and `FALSE` values) then instead we count species that are
+present in one site but not in the other. This is _not_ symmetrical and the diagonal is
+always zero - there are no species differences between a site and itself.
+
+```{code-cell} R
+presence_absence %*% t(! presence_absence)
 ```
 
 ### Species diversity indices
 
-We can calculate species diversity indices using the `vegan` package to look at
-differences between sites. Note that here we are assuming that call count is a
-reasonable proxy for the number of individuals of species at the sites.
+We can use the community matrix to calculate classic species diversity indices like the
+Shannon index using the `vegan` package between sites. Note that here we are making
+quite a few assumptions:
+
+1. that call count is a reasonable proxy for the relative abundance of species at the
+   sites, and
+2. that sampling effort (both length of sampling and effective sampled area) is equal
+   between the two sites, and
+3. that the two models are equally good!
 
 ```{code-cell} R
 # Calculate diversity and species number in each site from the community matrix
 site_diversity <- data.frame(
-    site = rownames(call_counts_matrix),
-    shannon_diversity = diversity(call_counts_matrix),
-    n_species = specnumber(call_counts_matrix)
+    site = rownames(detections),
+    n_species = specnumber(detections),
+    shannon_diversity = diversity(detections)
 )
 
 site_diversity
 ```
 
-### Temporal patterns
-
-We can group calls by the time of the recording (not the actual time of the call itself)
-in order to look at temporal trends of call activity through the dawn chorus:
+A better approach to estimating diversity is to use Hill numbers to calculate effective
+number of species.
 
 ```{code-cell} R
-# The summarise command creates a new activity field containing the count of calls
-# within site and time groupings
-activity_data <- predictions %>%
-  group_by(site, time) %>%
-  summarise(activity = n(), .groups = 'drop')
+hill_scores <- renyi(detections, hill=TRUE)
+
+hill_scores
 ```
 
-We can then visualise the call activity through time:
+Hill numbers ($^{a}H$) are calculated with a range of scaling parameters ($a$): when
+$a=0$ the value is the total number of species and increasing $a$ decreases the
+influence of rarer species on effective number of species. Comparing sites using curves
+calculated with a range of $a$ values shows which sites are consistently more or less
+diverse, regardless of species relative abundance.
 
 ```{code-cell} R
-activity_plot <- ggplot(
-    activity_data, aes(x = time, y = activity, colour=site, group=site)
-  ) +
-  geom_point() +
-  geom_smooth() +
-  labs(y = "Activity") +
-  labs(x = "Time")
+plot(hill_scores)
+```
 
-activity_plot
+## Silwood data
+
+This section introduces the prediction data that has been pre-processed from the
+recorders that you deployed. We have provided files containing predictions from each of
+the two models across all of recordings.
+
+```{code-cell} R
+# Load the predictions
+silwood_birdnet_30 <- read.csv('../data/acoustics/silwood_birdnet_v30_results.csv')
+
+# This is a _lot_ of data!
+str(silwood_birdnet_30)
+```
+
+We can look at the total species count across sites and the most common species:
+
+```{code-cell} R
+# Get a table of species counts
+species_counts <- data.frame(xtabs(~ species_name, silwood_birdnet_30)) |> arrange(desc(Freq))
+# How many species?
+nrow(species_counts)
+```
+
+```{code-cell} R
+head(species_counts, n = 20)
+```
+
+Many of those commonly detected species are _definitely_ not in Silwood, so we should
+apply geographic filtering to remove unlikely species, using a threshold:
+
+```{code-cell} R
+silwood_species_list <- birdnet_predict(
+    geo_model,
+    latitude = 50.41,
+    longitude = -0.65,
+    week = 37, # Start of October
+    min_confidence = 0.3
+)
+silwood_species_list <- as.data.frame(silwood_species_list)
+
+silwood_birdnet_30 <- subset(
+  silwood_birdnet_30,
+  species_name %in% silwood_species_list$species_name
+)
+```
+
+If we recalculate the species detection counts, we get a much more plausible number of
+species and detection table.
+
+```{code-cell} R
+# Get a table of species counts
+species_counts <- data.frame(xtabs(~ species_name, silwood_birdnet_30)) |> arrange(desc(Freq))
+# How many species?
+nrow(species_counts)
+```
+
+```{code-cell} R
+head(species_counts, n = 20)
+```
+
+We can also calculate a community matrix for sites, as above:
+
+```{code-cell}R
+silwood_birdnet_community <- xtabs(~ site + species_name, data=silwood_birdnet_30)
+
+head(t(silwood_birdnet_community))
+```
+
+To show something new with this data, because these recordings run through the whole
+daily cycle, we can look at daily activity patterns. First we need to extract timestamps
+from the filenames and get the hour of each prediction:
+
+```{code-cell} R
+# Extract the time from the file name and convert to datetime
+silwood_birdnet_30$file_timestamp <- as.POSIXct(
+    str_extract(
+        string = silwood_birdnet_30$input,
+        pattern = "([0-9]{8}_[0-9]{6}).wav$",
+        group = 1
+    ),
+    format = "%Y%m%d_%H%M%S"
+)
+# Get the time when the prediction sample starts
+silwood_birdnet_30$call_timestamp <- silwood_birdnet_30$file_timestamp +
+    silwood_birdnet_30$start_time
+# Extract the hour of the day from the timestamp
+silwood_birdnet_30$hour <- hour(silwood_birdnet_30$call_timestamp)
+# Convert the species name to a factor
+silwood_birdnet_30$species_name <- as.factor(silwood_birdnet_30$species_name)
+```
+
+We can now use `geom_bar()` to aggregate detections by hour across the predictions to
+generate per site plots of calling time for a species:
+
+```{code-cell} R
+ggplot(
+    data = subset(silwood_birdnet_30, species_name == "Strix aluco_Tawny Owl"),
+    mapping = aes(x = hour)
+) +
+    geom_bar() +
+    facet_wrap(~site) +
+    labs(title = "Strix aluco") +
+    theme_bw()
+
 ```

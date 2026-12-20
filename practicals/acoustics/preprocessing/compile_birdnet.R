@@ -34,7 +34,13 @@ compile_results <- function(hpc_outputs_zip, file_label) {
   for (processing_file in json_processing_files) {
     processing_data <- c(
       processing_data,
-      list(lengths(fromJSON(processing_file)))
+      list(c(
+        site = str_extract(
+          string = basename(processing_file),
+          pattern = "^[^_]+"
+        ),
+        lengths(fromJSON(processing_file))
+      ))
     )
   }
 
@@ -42,7 +48,8 @@ compile_results <- function(hpc_outputs_zip, file_label) {
   write.csv(
     processing_data,
     file.path(outdir, sprintf(fmt = "%s_processing_summary.csv", file_label)),
-    row.names = FALSE
+    row.names = FALSE,
+    quote = FALSE
   )
 
   # Compile the CSV files into a single table
@@ -67,6 +74,17 @@ compile_results <- function(hpc_outputs_zip, file_label) {
 }
 
 compile_results(
-  hpc_outputs_zip = "../../data/Acoustics/birdnet_v30_from_hpc.zip",
+  hpc_outputs_zip = "../../data/Acoustics/model_3.0.zip",
   file_label = "birdnet_v30"
+)
+
+
+compile_results(
+  hpc_outputs_zip = "../../data/Acoustics/model_2.4.zip",
+  file_label = "birdnet_v24"
+)
+
+compile_results(
+  hpc_outputs_zip = "../../data/Acoustics/model_perch.zip",
+  file_label = "birdnet_perch"
 )

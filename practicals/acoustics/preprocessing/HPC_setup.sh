@@ -14,7 +14,7 @@ conda create -n acoustics python=3.13 -c conda-forge
 
 # Install python tools:
 conda config --append channels conda-pypi
-conda install -n acoustics birdnet-analyzer birdnet "boxsdk>=10"
+conda install -n acoustics birdnet-analyzer birdnet "boxsdk>=10" box_sdk_gen
 
 # Can't install soundecology through conda, so use one of the provided module builds of
 # R and add additional packages into a local library to make sure all the libraries link

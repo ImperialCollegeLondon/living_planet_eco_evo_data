@@ -164,7 +164,7 @@ def analyse_directory(
     site: str,
     model: Literal["2.4", "3.0", "perch"] = "3.0",
     batch_size: int = 100,
-    top_k: int | None = None,
+    top_k: int | None = 10,
     min_confidence: float = 0.1,
 ):
     """Run BirdNET predictions on a directory of WAV files.
@@ -194,8 +194,8 @@ def analyse_directory(
         batch_size: The number of files to pass to each prediction session
         top_k: The Birdnet predict `top_k` parameter setting the number of predictions
             kept per audio chunk
-        min_confidence: The Birdnet predict `min_confidence` parameter setting the
-            lowest accepted confidence for a prediction.
+        min_confidence: The `min_confidence` parameter setting for the lowest accepted
+            confidence for a prediction.
     """
 
     # Setup output files
@@ -211,16 +211,20 @@ def analyse_directory(
         processing = SiteProcessing(todo=files, batch_size=batch_size)
         processing.to_json(processing_file)
 
-    # Get the model and cores
+    # Get the model and cores and set any model specific prediction arguments
     n_workers = get_n_cores()
 
     match model:
         case "2.4":
             model_object = birdnet.load("acoustic", "2.4", "tf")
+            predict_args = {}
         case "3.0":
             model_object = birdnet.load("acoustic", "3.0", "tf")
+            predict_args = {}
         case "perch":
             model_object = birdnet.load_perch_v2()
+            predict_args = {"apply_softmax": True}
+            min_confidence = 0.01
 
     print(
         f"Processing {processing.count} files on {n_workers} cores "
@@ -234,7 +238,7 @@ def analyse_directory(
             n_workers=n_workers,
             top_k=top_k,
             default_confidence_threshold=min_confidence,
-            apply_sigmoid=True,  # default for 3.0 but not for perch
+            **predict_args,
         ) as session:
             while not processing.complete:
                 batch = processing.get_next()

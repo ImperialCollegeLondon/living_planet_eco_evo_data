@@ -83,3 +83,8 @@ compile_results(
   hpc_outputs_zip = "../../data/Acoustics/model_2.4.zip",
   file_label = "birdnet_v24"
 )
+
+compile_results(
+  hpc_outputs_zip = "../../data/Acoustics/model_perch.zip",
+  file_label = "birdnet_perch"
+)

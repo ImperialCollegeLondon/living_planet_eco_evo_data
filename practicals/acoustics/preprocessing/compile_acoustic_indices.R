@@ -3,7 +3,7 @@ library(dplyr)
 library(yaml)
 
 # Extract the per-site and per-index outputs from the zip file
-hpc_outputs <- "../../data/Acoustics/acoustic_indices_from_hpc.zip"
+hpc_outputs <- "../../data/acoustics/acoustic_indices_from_hpc.zip"
 files <- unzip(zipfile = hpc_outputs, exdir = ".")
 
 # Split by index
@@ -95,7 +95,7 @@ timestring <- str_extract(
 data$timestamp <- as.POSIXct(timestring, format = "%Y%m%d_%H%M%S")
 
 # Export the data
-write.csv(data, "../../data/Acoustics/acoustic_indices.csv", row.names = FALSE)
+write.csv(data, "../../data/acoustics/acoustic_indices.csv", row.names = FALSE)
 
 # Tidy up extracted files
 file.remove(files)

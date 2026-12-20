@@ -261,9 +261,10 @@ containing values that are constant across all files for each index.
 
 The Birdnet processing generates a directory with site-specific folders containing the
 per-site predictions and a JSON file of processing details. The `compile_birdnet.R` file
-is expecting to find zip files of these outputs for different models as (e.g.)
-`data/acoustics/birdnet_v30_from_hpc.zip` and compiles a single results CSV across sites
-along with a summary of processing details.
+is expecting to find zip files of these outputs for different models as
+`data/acoustics/model_2.4.zip`, `data/acoustics/model_3.0.zip` and
+`data/acoustics/model_perch.zip` and compiles a single results CSV across sites along
+with a summary of processing details.
 
 ::::{admonition} Birdnet predictions compilation
 :class: dropdown

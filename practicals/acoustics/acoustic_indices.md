@@ -517,7 +517,7 @@ coursework. The first plot just shows the complete time series for each site thr
 recording period.
 
 * Does the pattern in the data look sensible?
-* Are all of the sitesshowing consistent behaviour?
+* Are all of the sites showing consistent behaviour?
 
 ```{code-cell} r
 :tags: [remove-cell]

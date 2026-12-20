@@ -335,6 +335,7 @@ alternative_geo <- birdnet_predict(
   week = 32,
   min_confidence = 0.3
 )
+alternative_geo <- as.data.frame(alternative_geo)
 
 # The geo model includes a few things that aren't in the acoustic model and which need
 # to be removed from the list first
@@ -343,12 +344,14 @@ alternative_geo <- alternative_geo[
   alternative_geo$species_name %in% birdnet_acoustic_species,
 ]
 
-# Pass the list of species to the classifier
+# Pass the list of species to the classifier as well as applying any filtering
+# on the acoustic confidences
 alternative_birdnet <- birdnet_predict(
   model=birdnet_model,
   files= parsonage_files,
   species_list = alternative_geo$species_name,
-  min_confidence = acoustic_threshold
+  min_confidence = 0.1,
+  top_k = 5
 )
 ```
 
@@ -371,11 +374,11 @@ calibration, which we do not cover here. The options are:
 
 * By default, Perch returns [logit](https://en.wikipedia.org/wiki/Logit) confidence
   values.
-* The `use_sigmoid=TRUE` converts these values using the inverse logit function.
+* The `apply_sigmoid=TRUE` converts these values using the inverse logit function.
   Although this then uses the same $(0,1)$ scale as BirdNET confidences, the different
   modelling approach means that it is extremely common to have a large number of
   confidence values close to 1 on this scale.
-* The `use_softmax=TRUE` option returns values that express relative confidence across
+* The `apply_softmax=TRUE` option returns values that express relative confidence across
   _all_ model classes in the classifier by using the [softmax
   function](https://en.wikipedia.org/wiki/Softmax_function). These tend to give lower
   confidences on average than BirdNET but make it easier to see the differences in
@@ -469,7 +472,7 @@ The Perch v2 model does not come with its own geographic model, but we can use t
 Birdnet v3.0 geographic model to apply a geographic filter to the Perch predictions.
 There are two problems:
 
-* The Perch model use pure scientific names as labels, where Birdnet uses a combination
+* The Perch model uses pure scientific names as labels, where Birdnet uses a combination
   of scientific name and common name. This is easy to fix.
 * The two models do not use the exact same taxonomy - so not all names will match as
   expected. This is _absolutely not_ easy to fix, so we are not going to try.
@@ -552,7 +555,7 @@ write.csv(
 
 ## Exploring the predictions
 
-We will first combine the predicions from the two models, labelling the rows by model
+We will first combine the predictions from the two models, labelling the rows by model
 and also adding a shared field containing the scientific names.
 
 ```{code-cell} R
@@ -572,7 +575,7 @@ predictions <- rbind(predictions_birdnet, predictions_perch)
 
 ### Patterns of acoustic and geographic confidence
 
-We can look at the relationshop between acoustic and geographic confidence:
+We can look at the relationship between acoustic and geographic confidence:
 
 ```{code-cell} R
 ggplot(predictions, aes(confidence, geo_confidence)) +
@@ -642,7 +645,7 @@ legend(
 ```
 
 The curves show that about half the species are geographically pretty unlikely, but
-after that drop off the curves are failrly flat so some low intermediate confidence
+after that drop off the curves are fairly flat so some low intermediate confidence
 threshold seems reasonable.
 
 ```{code-cell} R

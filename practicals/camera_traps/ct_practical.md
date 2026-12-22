@@ -87,7 +87,7 @@ it can be rather slow!
 The pre-processing of the camera trap was more difficult than expected because the
 clocks on the camera traps were not set correctly. Images from three stations started on
 the 10th June rather than the 6th October - unfortunately the camera traps use
-month/day/year date formats. One of those also stations also claimed to be capturing
+month/day/year date formats. One of those stations also claimed to be capturing
 images from June 2027, which is a bit of breakthrough. Another site had not set the
 clock at all, so had imagery timestamped from the default time of 2023-01-01 00:00:00.
 
@@ -102,7 +102,7 @@ data science is hard enough already without extra hoops to jump through!
 :::
 
 The folders are ordered by plot. As you can see, the preprocessing has updated the image
-filenames to contain the plot number and the datetime of the detection in [ISO 9601
+filenames to contain the plot number and the datetime of the detection in [ISO 8601
 format](https://en.wikipedia.org/wiki/ISO_8601) , such as:
 
 `113_2026-07-20T11:29:46.AVI`
@@ -111,7 +111,7 @@ These filenames are unique, which makes downstream data analysis much easier, in
 having sites sharing many files with default image names like `IMG_001.AVI`.
 
 The preprocessing also read in all the filenames and put them in a dataframe that will
-allow analysis using the Random Encounter and Staying Time (REST) model. You can can
+allow analysis using the Random Encounter and Staying Time (REST) model. You can
 find this partially completed file in the camera trap data folder:
 `data/camera_traps/REST_data_WINTER_2026.xlsx`.
 

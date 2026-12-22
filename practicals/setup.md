@@ -56,8 +56,18 @@ eco_evo_data_science
 ## Practical data
 
 The practical `data` directory contains subfolders with the data needed for each
-practical and can be downloaded from
-[https://imperialcollegelondon.app.box.com/v/eco-evo-data-science](https://imperialcollegelondon.app.box.com/v/eco-evo-data-science)
+practical and can be downloaded as a 1.7 GB zip file from Canvas:
+
+[https://canvas.imperial.ac.uk/courses/10059/files?preview=2960672](https://canvas.imperial.ac.uk/courses/10059/files?preview=2960672)
+
+:::{admonition} Windows users and Zip files
+
+The File Explorer in Windows can list the contents of zip archive files without actually
+unpacking the archive. This can make it seem like a normal directory until you try and
+load paths from R. You need to actively right click and *extract the files* from the
+archive to use them.
+
+:::
 
 These practicals are designed to teach you how to use the data from the sensors
 and recorders that you put out in the field in October. Some of the sensors will still
@@ -216,7 +226,7 @@ pak::pak("rpart")
 
 One of the biggest problems with managing a large R project is keeping track of the
 versions of R and packages used for the analysis. This is particularly true if you are
-working in a big collaborative project - your code can fall apart _very_ fast if people
+working in a big collaborative project - your code can fall apart *very* fast if people
 are using different versions - but it is also vital for scientific reproduceability.
 There are a number of tools for different aspects of managing R versions and packages,
 but a recent one that covers basically all the ground with one tool is

@@ -112,7 +112,7 @@ for site in sites:
 
         for i in images.entries:
             # Skip hidden and non-video files
-            if i.name.startswith(".") or Path(i.name).suffix not in [
+if i.name.startswith(".") or Path(i.name).suffix.upper() not in [
                 ".AVI",
                 ".MOV",
                 ".MP4",

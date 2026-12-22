@@ -67,28 +67,53 @@ library(readxl)
 
 ## Datasets
 
-We will use the camera trap data from the camera traps you set up in Silwood. We need to
-identify the species for each detection.
+The examples and outputs in the practical below use a dataset collected during Summer
+2026 to show the code and outputs from fitting camera trap models. In the practical, you
+will be putting together a new dataset from your camera images.
 
 We have already collected the camera traps and done some preprocessing[^1]. You can
-find it in
-[Box](https://imperialcollegelondon.box.com/s/wbhvsjolrfrtdm2v8xwq75ljy3u85ttv), in the
-folder:
+find the camera trap videos, organised by sampling site at:
+
+[https://imperialcollegelondon.box.com/v/Silwood-CT-Winter-2026](https://imperialcollegelondon.box.com/v/Silwood-CT-Winter-2026)
+
+You should be able to view the videos on the website. You can also download images, but
+it can be rather slow!
 
 `Silwood_Park_Sensor_Data/camera_traps/2026`
 
-The folders are ordered by plot. As you can see, the preprocessing has updated the image
-filenames to contain the plot, date and time of the detection, such as:
+:::{admonition} Mistakes were made!
+:class: warning
 
-`PLOT113__2026-07-20__11-29-46(1).AVI`
+The pre-processing of the camera trap was more difficult than expected because the
+clocks on the camera traps were not set correctly. Images from three stations started on
+the 10th June rather than the 6th October - unfortunately the camera traps use
+month/day/year date formats. One of those also stations also claimed to be capturing
+images from June 2027, which is a bit of breakthrough. Another site had not set the
+clock at all, so had imagery timestamped from the default time of 2023-01-01 00:00:00.
+
+We used the deployment data to estimate the correct timestamp for the first field in
+each station and then used time offsets to correct all the filenames. One of the
+stations was also missing deployment data, so we have had to guess at the likely
+start time.
+
+You do need to be really careful when deploying sensors and recording their deployment:
+data science is hard enough already without extra hoops to jump through!
+
+:::
+
+The folders are ordered by plot. As you can see, the preprocessing has updated the image
+filenames to contain the plot number and the datetime of the detection in [ISO 9601
+format](https://en.wikipedia.org/wiki/ISO_8601) , such as:
+
+`113_2026-07-20T11:29:46.AVI`
 
 These filenames are unique, which makes downstream data analysis much easier, instead of
-just having multiple files named, for example, "IMG_001.AVI", which camera traps default
-to.
+having sites sharing many files with default image names like `IMG_001.AVI`.
 
 The preprocessing also read in all the filenames and put them in a dataframe that will
-allow analysis using the Random Encounter and Staying Time (REST) model, which you can
-find in the 2026 camera trap folder (`REST_data_WINTER_2026.xlsx`).
+allow analysis using the Random Encounter and Staying Time (REST) model. You can can
+find this partially completed file in the camera trap data folder:
+`data/camera_traps/REST_data_WINTER_2026.xlsx`.
 
 ## The REST model
 

@@ -5,7 +5,7 @@ jupytext:
     extension: .md
     format_name: myst
     format_version: 0.13
-    jupytext_version: 1.11.5
+    jupytext_version: 1.18.1
 kernelspec:
   display_name: R
   language: R
@@ -22,18 +22,9 @@ Natural History Museum:
 * the Taxonomy, Biodiversity and Evolution MSc at the NHM, and
 * the Biosystematics MRes at the NHM.
 
-```{admonition} Work in progress
-:class: attention
-
-This site is a work in progress - not all of the practicals in the module have been
-added to this website
-```
-
 The module has computer practicals covering six topics:
 
-<!-- rumdl-disable MD057 -->
 * [Metadata in data science](./metadata/metadata.md)
-<!-- rumdl-enable MD057 -->
 * [Microclimate data handling](./microclimate/microclimate.md)
 * [Analysing acoustic data](./acoustics/introduction.md)
 * [Bioinformatics](./bioinformatics/bioinformatics_intro.md)

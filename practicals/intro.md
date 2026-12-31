@@ -24,11 +24,11 @@ Natural History Museum:
 
 The module has computer practicals covering six topics:
 
-* [Metadata in data science](./metadata/metadata.md)
-* [Microclimate data handling](./microclimate/microclimate.md)
-* [Analysing acoustic data](./acoustics/introduction.md)
-* [Bioinformatics](./bioinformatics/bioinformatics_intro.md)
 * [Camera trap data](./camera_traps/ct_practical.md)
+* [Microclimate data handling](./microclimate/microclimate.md)
+* [Bioinformatics](./bioinformatics/bioinformatics_intro.md)
+* [Analysing acoustic data](./acoustics/introduction.md)
+* [Metadata in data science](./metadata/metadata.md)
 * [Spatial methods in Ecological and Evolutionary Data Science](./spatial_methods/spatial_methods.md)
 
 ## Getting help

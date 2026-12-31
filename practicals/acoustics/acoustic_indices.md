@@ -30,7 +30,7 @@ interesting axes. Again can start by cleaning up your R environment and loading 
 required packages:
 
 ```{code-cell} r
-:tags: ['remove-output']
+:tags: [remove-output]
 
 #load packages
 library(tuneR)

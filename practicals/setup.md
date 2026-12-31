@@ -130,7 +130,13 @@ pak::pak("vegan")
 
 ### Acoustics methods practicals
 
-You will need to install the following packages:
+The acoustic classifiers practical uses the `birdnetR` package, which requires that you
+have installed Python on your computer. If you do not have Python installed then [follow
+the installation instructions on the Python website](https://www.python.org/downloads/)
+to install it before installing the required R packages. Note that you need to have
+Python 3.11 or higher to run BirdNET.
+
+Once you have Python installed, you will need to install the following R packages:
 
 ```r
 # Core packages for handling WAV files in R, calculating acoustic indices

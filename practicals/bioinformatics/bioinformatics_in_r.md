@@ -981,6 +981,8 @@ treat it as a bonus if you have time and interest.
 ### Task 24 (Optional): Build a phylogenetic tree of your ASVs
 
 ```{code-cell} r
+:tags: [remove-output]
+
 library(DECIPHER)
 library(phangorn)
 
@@ -1011,7 +1013,7 @@ dev.off()
 ps_tree <- phyloseq(otu_tab, sample_tab, tax_tab,  phy_tree(treeNJ))
 
 ord_unifrac <- ordinate(ps_tree, method = "PCoA", distance = "unifrac")
-p <- plot_ordination(ps_tree, ord_unifrac, color = "Habitat_type") +
+p <- plot_ordination(ps_tree, ord_unifrac, color = "habitat") +
   geom_point(size = 3) +
   theme_bw()
 p

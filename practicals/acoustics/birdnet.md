@@ -32,7 +32,7 @@ libraries for this practical.
 :::
 
 ```{code-cell} R
-:tags: ['remove-output']
+:tags: [remove-output]
 
 # Load packages
 library(birdnetR)
@@ -224,7 +224,7 @@ head(predictions_birdnet)
 We can now save the data within the practical folder:
 
 ```{code-cell} R
-:tags: ['remove-output']  # mask “'outputs' already exists”
+:tags: [remove-output]
 
 output_folder <- "outputs"
 dir.create(output_folder)
@@ -783,18 +783,48 @@ Many of those commonly detected species are _definitely_ not in Silwood, so we s
 apply geographic filtering to remove unlikely species, using a threshold:
 
 ```{code-cell} R
-silwood_species_list <- birdnet_predict(
+silwood_geo <- birdnet_predict(
     geo_model,
-    latitude = 50.41,
+    latitude = 51.41,
     longitude = -0.65,
     week = 37, # Start of October
     min_confidence = 0.3
 )
-silwood_species_list <- as.data.frame(silwood_species_list)
+silwood_geo <- as.data.frame(silwood_geo) |>
+  arrange(desc(confidence))
 
+head(silwood_geo)
+```
+
+Now, there is a problem here that we ignored earlier. You would _hope_ that the matching
+version 3.0 of the acoustic and geographic models use the same labels: they do _mostly_
+but there are some differences and one of the major ones trips us up here:
+
+```{code-cell} R
+# Label for the Eurasian Wren in the geo model
+silwood_geo[grepl("Eurasian Wren", silwood_geo$species_name),]
+```
+
+```{code-cell} R
+# Label for the Eurasian Wren in the acoustic model
+birdnet_acoustic_species[grepl("Eurasian Wren", birdnet_acoustic_species)]
+```
+
+There are a lot of wrens in Silwood, so we need to fix this. There may be other genuine
+detections in the Silwood dataset with label mismatches but we only tackle this one
+here.
+
+```{code-cell} R
+# Just get a list of species names and add the wren label
+silwood_geo <- c(silwood_geo$species_name, "Nannus troglodytes_Eurasian Wren")
+```
+
+We can now filter and not lose the wren detections.
+
+```{code-cell} R
 silwood_birdnet_30 <- subset(
   silwood_birdnet_30,
-  species_name %in% silwood_species_list$species_name
+  species_name %in% silwood_geo
 )
 ```
 
@@ -809,12 +839,13 @@ nrow(species_counts)
 ```
 
 ```{code-cell} R
+# Top 20 most frequent detections, _including_ the Wren!
 head(species_counts, n = 20)
 ```
 
 We can also calculate a community matrix for sites, as above:
 
-```{code-cell}R
+```{code-cell} R
 silwood_birdnet_community <- xtabs(~ site + species_name, data=silwood_birdnet_30)
 
 head(t(silwood_birdnet_community))
@@ -855,5 +886,4 @@ ggplot(
     facet_wrap(~site) +
     labs(title = "Strix aluco") +
     theme_bw()
-
 ```

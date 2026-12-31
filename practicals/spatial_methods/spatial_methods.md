@@ -1291,25 +1291,46 @@ plot(cell_touches_true, add=TRUE, legend=FALSE, col="firebrick")
 plot(st_geometry(site_111), col=NA, add=TRUE)
 ```
 
-### Zonal statistics
+### Merging rasters and zonal statistics
 
 You can also sample from a raster dataset using another raster dataset. In practice,
 this is what is happening when you extract data from a vector feature - the different
 features get converted into raster layers in order to identify which cells to extract.
-But if you already have a categorical raster, you can simply use the `terra::zonal`
-function to extract the values under each raster cateogory.
+
+There are two useful approaches here. First, if you want to look at the distribution of
+values from one raster with values in another then - as long as the two rasters have the
+same projection and resolution - you can combine them into a single raster with multiple
+layers:
 
 ```{code-cell} r
-# Extract the EVI values for each LCM raster cell
-evi_by_LCM <- zonal(evi_silwood, silwood_LCM, wide=FALSE)
-head(evi_by_LCM)
+# Combine the Land Cover and EVI data
+LCM_with_EVI <- c(silwood_LCM["LandCover"], evi_silwood)
+LCM_with_EVI
+```
+
+We can then convert that raster into a data frame containing the cell-by-cell data for
+the two layers:
+
+```{code-cell} r
+# Get a dataframe of LCM and EVI values, dropping the unused
+# land cover classifications
+LCM_EVI_df <- droplevels(values(LCM_with_EVI, dataframe=TRUE))
 ```
 
 We can then visualise the range of EVI values by land cover class:
 
 ```{code-cell} r
 par(mar = c(4,12,1,1))
-plot(value ~ as.factor(LandCover), data=evi_by_LCM, horizontal=TRUE, las=1, xlab="", lab="EVI")
+plot(EVI ~ LandCover, data=LCM_EVI_df, horizontal=TRUE, las=1, xlab="", lab="EVI")
+```
+
+If you only want a summary statistic for the values of one raster within the classes of
+another categorical raster, the `terra::zonal` function to extract so-called 'zonal
+statistics' for each raster cateogory.
+
+```{code-cell} r
+# Extract the median EVI values for each LCM class
+zonal(evi_silwood, silwood_LCM[["LandCover"]], fun="median")
 ```
 
 ## Image classification

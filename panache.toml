@@ -1,0 +1,15 @@
+flavor = "myst"
+
+[format]
+line-width = 88
+
+[extensions]
+myst-colon-fence = true
+
+[formatters]
+R = "air"
+r = "air"
+
+[linters]
+R = "jarl"
+r = "jarl"

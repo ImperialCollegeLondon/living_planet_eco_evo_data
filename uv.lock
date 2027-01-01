@@ -269,12 +269,12 @@ wheels = [
 
 [[package]]
 name = "birdnet"
-version = "1.1.1"
+version = "1.8.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ai-edge-litert", marker = "(python_full_version < '3.14' and platform_machine == 'arm64' and sys_platform == 'darwin') or (python_full_version < '3.14' and platform_machine == 'AMD64' and sys_platform == 'win32') or (python_full_version < '3.14' and sys_platform == 'linux')" },
     { name = "numpy" },
-    { name = "onnxruntime", marker = "python_full_version < '3.14' or platform_machine != 'x86_64' or sys_platform != 'darwin'" },
+    { name = "onnxruntime", marker = "(python_full_version < '3.15' and platform_machine != 'x86_64') or (python_full_version < '3.14' and platform_machine == 'x86_64' and sys_platform == 'darwin') or (python_full_version < '3.15' and sys_platform != 'darwin')" },
     { name = "ordered-set" },
     { name = "pandas" },
     { name = "psutil" },
@@ -284,9 +284,9 @@ dependencies = [
     { name = "soundfile" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d4/9d/db27514b78480bd96b23a7ff3dac3eed24dfe97d00d8ebf3307313fa293c/birdnet-1.1.1.tar.gz", hash = "sha256:38be237a239f0ab8a90a6a418776f9083880a795b057680919d1fe8e4cc17e19", size = 179513, upload-time = "2026-09-02T14:37:10.137Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2b/ba/8b7b88309f8019fb2e55ecb1a3daea6640e7c3edadc8f9f4d2cdfe2af069/birdnet-1.8.0.tar.gz", hash = "sha256:a009d17b93a0d18eb595cd3e35988ca79f0db0fd89519cf6ca20e46f00f6036b", size = 299073, upload-time = "2026-12-20T17:48:49.772Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ba/01/e0083474f480e49ea94655237969165a40eed0b74d68d52637af60016f4c/birdnet-1.1.1-py3-none-any.whl", hash = "sha256:9aea56a83d1f4f7c5edd2f3d9787a43fe108f592b9a1c4da36bec135e93afc51", size = 199365, upload-time = "2026-09-02T14:37:08.311Z" },
+    { url = "https://files.pythonhosted.org/packages/3d/e6/e5483a9ea9d16e0b7ac59c3d065673f6455efe6e0a007dee456485ec3599/birdnet-1.8.0-py3-none-any.whl", hash = "sha256:8372ca618de555a72ce307b8ddbcd85c4e00a1dc42f404a8b79db5e934b04fdd", size = 309926, upload-time = "2026-12-20T17:48:48.517Z" },
 ]
 
 [[package]]
@@ -1555,7 +1555,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "bio", specifier = ">=1.8.4" },
-    { name = "birdnet", specifier = ">=1.1.1" },
+    { name = "birdnet", specifier = "==1.8.0" },
     { name = "birdnet-analyzer", specifier = ">=2.4.0" },
     { name = "box-sdk-gen", specifier = ">=1.17.0" },
     { name = "boxsdk", specifier = ">=10" },

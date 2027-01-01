@@ -15,8 +15,7 @@ The main part of the repository are practical notes for the course. Practicals a
 * written as executable notebooks using the [Myst Markdown](https://mystmd.org/) format,
 * executed using [Jupyter Book](https://jupyterbook.org/) to build the HTML site,
 * deployed using the [`ghp-import`](https://pypi.org/project/ghp-import/) tool to GitHub
-  Pages at
-  [https://imperialcollegelondon.github.io/living_planet_eco_evo_data/](https://imperialcollegelondon.github.io/living_planet_eco_evo_data/)
+  Pages at <https://imperialcollegelondon.github.io/living_planet_eco_evo_data/>.
 
 ## Tools
 
@@ -25,7 +24,7 @@ The repository uses the following tools for reproducible running and quality ass
 * The [`uv`](https://docs.astral.sh/uv) package is used to maintain the Python
   environment used to build the site in Jupyter Book.
 
-* The ['uvr`](https://nbafrank.github.io/uvr) package is used to install and maintain
+* The [`uvr`](https://nbafrank.github.io/uvr) package is used to install and maintain
   the R environment needed to run the code provided in the practicals.
 
 * The [`pre-commit`](https://pre-commit.com/) package is used for running and
@@ -78,9 +77,9 @@ source .uvr/activate
 R -e "IRkernel::installspec(name = 'uvr-ecoevodata', displayname = 'R (ecoevodata)')"
 ```
 
-   The metadata for all of the practical notebooks in the repository should specify that
-   they use the `uvr-ecoevodata` kernel. This ensures that all of the practical code is
-   run using the same R environment.
+The metadata for all of the practical notebooks in the repository should specify that
+they use the `uvr-ecoevodata` kernel. This ensures that all of the practical code is run
+using the same R environment.
 
 ## Adding content and deployment
 
@@ -107,26 +106,26 @@ explained below:
    cells. You will need to activate the `uvr` environment first so that Jupyter can
    connect to the `uvr-ecoevodata` kernel.
 
-    ```sh
-    source .uvr/activate
-    uv run jupyter-lab
-    ```
+   ```sh
+   source .uvr/activate
+   uv run jupyter-lab
+   ```
 
    When Jupyter Lab starts, you can then open and run notebooks. This option can be
    particularly useful when developing the bulk of a notebook content because you can
    edit and add content and check code execution and outputs immediately in the same
    window. There are two main drawbacks:
 
-    * Jupyter Lab is not integrated with the tools used by `pre-commit` and so is quite
-      happy to save notebooks with minor formatting problems like over-long lines. This
-      is not a big deal - you will just need to leave Jupyter Lab and then tidy up any
-      issues in a code editor before you can commit the changes.
+   * Jupyter Lab is not integrated with the tools used by `pre-commit` and so is quite
+     happy to save notebooks with minor formatting problems like over-long lines. This
+     is not a big deal - you will just need to leave Jupyter Lab and then tidy up any
+     issues in a code editor before you can commit the changes.
 
-    * Jupyter Lab runs Myst notebooks without any issue, but is not aware of some of the
-      formatting extensions available in Myst. It also only shows the immediate content
-      of the notebook and not the content of that notebook page in the eventual HTML
-      page. You can only see the final result of the notebook content once it has been
-      run using Jupyter Book.
+   * Jupyter Lab runs Myst notebooks without any issue, but is not aware of some of the
+     formatting extensions available in Myst. It also only shows the immediate content
+     of the notebook and not the content of that notebook page in the eventual HTML
+     page. You can only see the final result of the notebook content once it has been
+     run using Jupyter Book.
 
 2. Jupyter Book provides a "live" mode that updates the built HTML when the input
    notebooks are edited and saved. This option allows you to work in VSCode directly and
@@ -135,11 +134,11 @@ explained below:
    rendered output as it will appear online. To start the live rendering, run the code
    below:
 
-    ```sh
-    source .uvr/activate
-    cd practicals
-    uv run jupyter book start --execute
-    ```
+   ```sh
+   source .uvr/activate
+   cd practicals
+   uv run jupyter book start --execute
+   ```
 
    The command should start a process and give you a URL to the locally hosted HTML
    (usually `http://localhost:3000`). If you open that URL then you should see the
@@ -186,8 +185,8 @@ This can take a while to run - all of the R code in the notebooks needs to execu
 
 We use the `ghp-import` tool to deploy the built HTML to the `gh-pages` branch of the
 repository, which is then automatically deployed to
-[https://imperialcollegelondon.github.io/living_planet_eco_evo_data/](https://imperialcollegelondon.github.io/living_planet_eco_evo_data/).
-The command to deploy the code is shown below:
+<https://imperialcollegelondon.github.io/living_planet_eco_evo_data/>. The command to
+deploy the code is shown below:
 
 ```sh
 uv run ghp-import -n -p -f _build/html -m "Informative message on updated practicals."

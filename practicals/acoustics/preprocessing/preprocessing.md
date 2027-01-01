@@ -1,6 +1,6 @@
 ---
 authors:
-- name: David Orme
+  - name: David Orme
 jupytext:
   formats: md:myst
   text_representation:
@@ -12,7 +12,7 @@ jupytext:
 
 # Bulk processing acoustic data
 
-Acoustic recorders generate a _huge_ amount of data and processing it all can be a
+Acoustic recorders generate a *huge* amount of data and processing it all can be a
 significant computing task. As an example, the recorders deployed in the field for this
 module in 2026 generated:
 
@@ -48,7 +48,6 @@ containing all of the code needed. The file below shows the commands used to do 
 :::{literalinclude} HPC_setup.sh
 :language: bash
 :::
-
 ::::
 
 ## Running tasks on the HPC
@@ -66,7 +65,7 @@ Running each of these tasks on the HPC requires two files:
 * The actual job script, which contains all of the code needed to complete the tasks.
 
 Because there are a very large number of files and the processing is identical for each
-site file, we can run these tasks as _array jobs_. By doing this, we can run the folders
+site file, we can run these tasks as *array jobs*. By doing this, we can run the folders
 in parallel: the HPC will submit the same task multiple times and we can use a subjob
 index number to select a different site folders for each run. The scripts use the `-J`
 argument to set which indices to pass to array jobs using the `PBS_ARRAY_INDEX`
@@ -99,7 +98,6 @@ qsub -J 0-12 box_downloader_zipped.pbs.sh
 :::{literalinclude} box_downloader_zipped.pbs.sh
 :language: bash
 :::
-
 ::::
 
 ::::{admonition} Box download script
@@ -108,7 +106,6 @@ qsub -J 0-12 box_downloader_zipped.pbs.sh
 :::{literalinclude} box_downloader_zipped.py
 :language: python
 :::
-
 ::::
 
 After this download script has completed, you will need to unzip the directories so that
@@ -143,7 +140,6 @@ qsub -J 1-13 process_acoustic_indices.pbs.sh
 :::{literalinclude} process_acoustic_indices.pbs.sh
 :language: bash
 :::
-
 ::::
 
 ::::{admonition} Acoustic index job script
@@ -152,7 +148,6 @@ qsub -J 1-13 process_acoustic_indices.pbs.sh
 :::{literalinclude} process_acoustic_indices.R
 :language: R
 :::
-
 ::::
 
 Unfortunately, the `soundecology::multiple_sounds` function does not handle file errors
@@ -178,7 +173,6 @@ qsub -J 5-12:6 process_acoustic_indices_no_parallel.pbs.sh
 :::{literalinclude} process_acoustic_indices_no_parallel.pbs.sh
 :language: bash
 :::
-
 ::::
 
 ::::{admonition} Acoustic index job script
@@ -187,7 +181,6 @@ qsub -J 5-12:6 process_acoustic_indices_no_parallel.pbs.sh
 :::{literalinclude} process_acoustic_indices_no_parallel.R
 :language: R
 :::
-
 ::::
 
 ### Running Birdnet identification
@@ -203,7 +196,6 @@ model across a set of worker processing multiple files.
 
 The Python code used here was reviewed and improved by Jared De Silva and Rhys
 Preston-Allen. Many thanks to both of them for their support.
-
 :::
 
 The job script is set up to use the Birdnet 3.0 model by default but can be run with
@@ -223,7 +215,6 @@ qsub -J 0-12 -v MODEL=perch process_birdnet_session.pbs.sh
 :::{literalinclude} process_birdnet_session.pbs.sh
 :language: bash
 :::
-
 ::::
 
 ::::{admonition} Birdnet job script
@@ -232,7 +223,6 @@ qsub -J 0-12 -v MODEL=perch process_birdnet_session.pbs.sh
 :::{literalinclude} process_birdnet_session.py
 :language: python
 :::
-
 ::::
 
 ## Compiling data
@@ -254,7 +244,6 @@ containing values that are constant across all files for each index.
 :::{literalinclude} compile_acoustic_indices.R
 :language: R
 :::
-
 ::::
 
 ### Compiling Birdnet data
@@ -272,5 +261,4 @@ with a summary of processing details.
 :::{literalinclude} compile_birdnet.R
 :language: R
 :::
-
 ::::

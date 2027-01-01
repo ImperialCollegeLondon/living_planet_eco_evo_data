@@ -269,18 +269,13 @@ maximum line length, spacing of elements, quote styles and many other aspects of
 layout. Note that a formatter *does not change the code* just how it is laid out.
 
 Formatters can feel very intrusive - they will change something to a pattern you do not
-like as much. Modern formatters are often described as "opinionated" - meaning that they
-have few configuration options and you just have to accept their format.
+like as much. Modern formatters are often described as "opinionated": they have few
+configuration options and you just have to accept their preferred format. While this can
+be annoying, having a tool apply consistent formatting saves you a lot of bother. This
+is *really* important when collaborating on code, particularly when using GitHub.
 
-The `pre-commit` tool is configured to use the [`panache`](https://panache.bz/)
-formatting and linting tool for Markdown notebooks. The main reason for using `panache`
-is that it integrates linting and formatting of the contents of code cells using the
-[`jarl` R linter](https://jarl.etiennebacher.com/) and the [`air` R
-formatter](https://posit-dev.github.io/air/formatter.html). It also lints and formats
-the surrounding Markdown - which is currently also linted and formatted by the `rumdl`
-tool.
-
-This is *really* important when collaborating on code, particularly when using GitHub.
+* The practical notebooks are formatted with the [`air` R
+  formatter](https://posit-dev.github.io/air/formatter.html).
 
 ## Managing R project libraries
 

@@ -43,6 +43,13 @@ library(ggplot2)
 library(vegan)
 ```
 
+```{code-cell} r
+:tags: [remove-cell]
+# Added to force BirdnetR to use correct Python environment in Jupyter-Lab
+Sys.setenv(RETICULATE_PYTHON = "managed")
+reticulate::py_require("numpy<2.6")
+```
+
 :::{admonition} Field datasets
 :class: important
 
@@ -367,12 +374,24 @@ The `birdnetR` package also provides the alternative Perch v2 classifier develop
 Google.
 
 ```{code-cell} r
+reticulate::py_config()
+reticulate::py_require()
+reticulate::import("numpy")$`__version__`
+```
+
+```{code-cell} r
 reticulate::py_last_error()
 ```
 
 ```{code-cell} r
 # Load Google's Perch v2 model
 perch_model <- birdnet_load_perch()
+```
+
+```{code-cell} r
+reticulate::py_config()
+reticulate::py_require()
+reticulate::import("numpy")$`__version__`
 ```
 
 ### Confidence values in the Perch model
@@ -829,21 +848,37 @@ head(silwood_geo)
 
 Now, there is a problem here that we ignored earlier. You would *hope* that the matching
 version 3.0 of the acoustic and geographic models use the same labels: they do *mostly*
-but there are some differences and one of the major ones trips us up here:
+but there are some differences. Rather than just trusting the labels and dropping rows,
+we will double check what is being discarded:
+
+```{code-cell} r
+# Mark species in the detections that are included in the geo model
+silwood_birdnet_30$local <- silwood_birdnet_30$species_name %in%
+  silwood_geo$species_name
+
+# Count detections that will be dropped by the geographic filter
+dropped_counts <- data.frame(xtabs(
+  ~species_name,
+  silwood_birdnet_30,
+  subset = !local
+)) |>
+  arrange(desc(Freq))
+
+# Look at the most common drops
+head(dropped_counts, n = 20)
+```
+
+Those all look sensible *except* for the Eurasian Wren, which very definitely occurs in
+Silwood. We can look for the common name in the geographic model labels:
 
 ```{code-cell} r
 # Label for the Eurasian Wren in the geo model
 silwood_geo[grepl("Eurasian Wren", silwood_geo$species_name), ]
 ```
 
-```{code-cell} r
-# Label for the Eurasian Wren in the acoustic model
-birdnet_acoustic_species[grepl("Eurasian Wren", birdnet_acoustic_species)]
-```
-
-There are a lot of wrens in Silwood, so we need to fix this. There may be other genuine
-detections in the Silwood dataset with label mismatches but we only tackle this one
-here.
+This is one of the rare mismatch cases: the acoustic model uses the binomial *Nannus
+troglodytes* while the geographic model uses *Troglodytes troglodytes*. We need to add
+this label to the list of valid local labels to make sure we keep those records.
 
 ```{code-cell} r
 # Just get a list of species names and add the wren label

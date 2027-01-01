@@ -25,8 +25,8 @@ data consistently and to keep everything organised. Please do stick with this st
 for this module, even if you have a different preferred R project structure!
 
 You will need to create a new folder for the whole module (e.g. `eco_evo_data_science`).
-At the end of the module, the full setup will look like this, although you can choose
-to have more than one script file per practical.
+At the end of the module, the full setup will look like this, although you can choose to
+have more than one script file per practical.
 
 ```text
 eco_evo_data_science
@@ -58,47 +58,40 @@ eco_evo_data_science
 The practical `data` directory contains subfolders with the data needed for each
 practical and can be downloaded as a 1.7 GB zip file from Canvas:
 
-[https://canvas.imperial.ac.uk/courses/10059/files?preview=2960672](https://canvas.imperial.ac.uk/courses/10059/files?preview=2960672)
+<https://canvas.imperial.ac.uk/courses/10059/files?preview=2960672>
 
 :::{admonition} Windows users and Zip files
-
 The File Explorer in Windows can list the contents of zip archive files without actually
 unpacking the archive. This can make it seem like a normal directory until you try and
 load paths from R. You need to actively right click and *extract the files* from the
 archive to use them.
-
 :::
 
-These practicals are designed to teach you how to use the data from the sensors
-and recorders that you put out in the field in October. Some of the sensors will still
-need to be collected and some of the data sets need you to do some processing, so some
-of the practicals will use older example data but you will then be able to apply to the
-field data.
+These practicals are designed to teach you how to use the data from the sensors and
+recorders that you put out in the field in October. Some of the sensors will still need
+to be collected and some of the data sets need you to do some processing, so some of the
+practicals will use older example data but you will then be able to apply to the field
+data.
 
-Acoustics
-: The Song Meters were collected from the field in November and the acoustics recordings
-  have been downloaded for processing. This is a huge dataset and so the practical uses
-  some smaller example datasets to teach the techniques and we provide processed outputs
-  from your field data.
+Acoustics : The Song Meters were collected from the field in November and the acoustics
+recordings have been downloaded for processing. This is a huge dataset and so the
+practical uses some smaller example datasets to teach the techniques and we provide
+processed outputs from your field data.
 
-Bioinformatics
-: We are using a dataset of eukaryotic 18S RNA sequences recovered from soil samples at
-  the fractal network sites.
+Bioinformatics : We are using a dataset of eukaryotic 18S RNA sequences recovered from
+soil samples at the fractal network sites.
 
-Camera Traps
-: The camera traps were collected from the field in December and the imagery has been
-  uploaded. In the practical, you will be creating a new camera trap dataset from these
-  images and the practical uses an older dataset to demonstrate the modelling
-  techniques.
+Camera Traps : The camera traps were collected from the field in December and the
+imagery has been uploaded. In the practical, you will be creating a new camera trap
+dataset from these images and the practical uses an older dataset to demonstrate the
+modelling techniques.
 
-Microclimate
-: You will be collecting the microclimate recorders from the field at the start of the
-  module and then converting and uploading the datasets. The practical uses similar data
-  from last year to demonstrate the techniques.
+Microclimate : You will be collecting the microclimate recorders from the field at the
+start of the module and then converting and uploading the datasets. The practical uses
+similar data from last year to demonstrate the techniques.
 
-Spatial Methods
-: The spatial methods practical uses a large number of GIS datasets covering the field
-  sites you have used at Silwood Park.
+Spatial Methods : The spatial methods practical uses a large number of GIS datasets
+covering the field sites you have used at Silwood Park.
 
 ## Required R packages
 
@@ -123,7 +116,15 @@ The following packages are used by several of the practicals:
 
 ```r
 # General plotting, data manipulation tools and datetime handling
-pak::pak(c("ggplot2", "patchwork", "dplyr", "tidyr", "lubridate", "hms", "stringr"))
+pak::pak(c(
+  "ggplot2",
+  "patchwork",
+  "dplyr",
+  "tidyr",
+  "lubridate",
+  "hms",
+  "stringr"
+))
 # Community ecology functions
 pak::pak("vegan")
 ```

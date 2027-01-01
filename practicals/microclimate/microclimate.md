@@ -1,6 +1,6 @@
 ---
 authors:
-- name: Vivienne Groner
+  - name: Vivienne Groner
 jupytext:
   formats: md:myst
   text_representation:
@@ -34,28 +34,24 @@ By the end of this tutorial, you will be able to:
 At the end, an optional extension shows how to compare data from multiple sensors and
 add habitat classification data.
 
-The skills and methods you learn here apply broadly to other environmental
-datasets.
+The skills and methods you learn here apply broadly to other environmental datasets.
 
 ## Load required libraries
 
 :::{admonition} Setup check
-
 Check the [setup instructions](../setup.md): have you installed the data and required
 libraries for this practical
-
 :::
 
-You will use several R packages that simplify data manipulation, date handling,
-and plotting:
+You will use several R packages that simplify data manipulation, date handling, and
+plotting:
 
 ```{code-cell} r
 :tags: [remove-stderr]
-
 library(ggplot2)
 library(dplyr)
-library(janitor)     # for cleaning column names and general tidying
-library(patchwork)   # for combining plots
+library(janitor) # for cleaning column names and general tidying
+library(patchwork) # for combining plots
 ```
 
 ## Set up file paths
@@ -75,7 +71,11 @@ sensor_metadata_file <- "../data/spatial_methods/sensor_sites_2025.csv"
 # Get the paths to all of the TXT files containing climate data from this year.
 # We will use just one file in the main practical, and use all of the files only in
 # the optional extension at the end.
-microclimate_files <- dir(path=sensor_data_folder, pattern="*.txt",full.names = TRUE)
+microclimate_files <- dir(
+  path = sensor_data_folder,
+  pattern = "*.txt",
+  full.names = TRUE
+)
 
 # Check what files we found
 print(microclimate_files)
@@ -109,7 +109,11 @@ sensor_id <- sub(".", "-", names(logger_data)[1], fixed = TRUE)
 # Keep the five measurement columns and give them consistent names
 logger_data <- logger_data[, 1:5]
 names(logger_data) <- c(
-  "observation_id", "datetime", "temperature", "humidity", "dewpoint"
+  "observation_id",
+  "datetime",
+  "temperature",
+  "humidity",
+  "dewpoint"
 )
 
 logger_data$sensor_id <- sensor_id
@@ -169,14 +173,16 @@ real. Always think carefully before you remove any points from your data set.
 
 The peaks at the start and end of your recording period are likely the room temperature
 of the lab and can be dropped. You can either use information on when the sensor was
-placed/retrieved or the methods below to decide which data to remove from further analysis.
+placed/retrieved or the methods below to decide which data to remove from further
+analysis.
 
 ### Quick detour: Comparison to station data
 
 Go online to explore historic weather data:
 
 * [UK Met office WOW](https://wow.metoffice.gov.uk/)
-* [Time and Date historic weather](https://www.timeanddate.com/weather/@2656992/historic)
+* [Time and Date historic
+  weather](https://www.timeanddate.com/weather/@2656992/historic)
 
 Look for temperature time series covering your measurement period. Compare:
 
@@ -184,16 +190,16 @@ Look for temperature time series covering your measurement period. Compare:
 * Is the temperature range realistic for the time of year?
 * Were any extreme values recorded?
 
-If you find differences between your data and the station observations data,
-what could be possible reasons?
+If you find differences between your data and the station observations data, what could
+be possible reasons?
 
 ## Identifying outliers
 
-There are several ways to identify outliers. The table below summarizes three
-common methods with their pros and cons.
+There are several ways to identify outliers. The table below summarizes three common
+methods with their pros and cons.
 
-You already did the visual inspection;
-Z-score and Interquartile Range (IQR) method are described in more detail below.
+You already did the visual inspection; Z-score and Interquartile Range (IQR) method are
+described in more detail below.
 
 Do you expect to get the same outliers with different methods?
 
@@ -218,7 +224,6 @@ Do you expect to get the same outliers with different methods?
   * Flags points outside 1.5×IQR below Q1 or above Q3 percentiles.
   * Robust to skewed data; less influenced by extreme values.
   * May label valid extreme values as outliers, especially with small sample sizes.
-
 :::
 
 <!-- rumdl-enable MD069 -->
@@ -228,24 +233,20 @@ Do you expect to get the same outliers with different methods?
 The Z-score measures how far each value is from the mean, in units of standard
 deviations:
 
-$$
-Z = \frac{\text{value} - \text{mean}}{\text{standard deviation}}
-$$
+$$ Z = \frac{\text{value} - \text{mean}}{\text{standard deviation}} $$
 
 * A Z-score of 0 = exactly the mean.
 * A Z-score of +2 = two standard deviations above the mean.
 * A Z-score of –3 = three standard deviations below the mean.
 
-For normally distributed data, 99.7% of values lie within ±3 standard deviations.
-Values beyond this range are flagged as potential outliers.
+For normally distributed data, 99.7% of values lie within ±3 standard deviations. Values
+beyond this range are flagged as potential outliers.
 
 ```{code-cell} r
 logger_data_Z <- logger_data %>%
   mutate(
-    temperature_Z = (
-      (temperature - mean(temperature, na.rm = TRUE))
-      / sd(temperature, na.rm = TRUE)
-    ),
+    temperature_Z = ((temperature - mean(temperature, na.rm = TRUE)) /
+      sd(temperature, na.rm = TRUE)),
     temp_outlier_Z = abs(temperature_Z) > 3
   )
 
@@ -257,8 +258,8 @@ print(head(logger_data_Z))
 
 The IQR method focuses on the spread of the middle 50% of the data. It calculates the
 difference between the 25th percentile ($Q_1$) and the 75th percentile ($Q_3$), called
-the interquartile range (IQR). Values falling below $Q_1 - 1.5 \times IQR$ or above
-$Q_3 + 1.5 \times IQR$ are considered potential outliers.
+the interquartile range (IQR). Values falling below $Q_1 - 1.5 \times \textrm{IQR}$ or
+above $Q_3 + 1.5 \times \textrm{IQR}$ are considered potential outliers.
 
 ```{code-cell} r
 # Use the IQR method to flag temperature outliers
@@ -268,8 +269,11 @@ logger_data_IQR <- logger_data %>%
     temp_Q3 = quantile(temperature, 0.75, na.rm = TRUE),
     temp_IQR = temp_Q3 - temp_Q1,
     temp_outlier_IQR = if_else(
-      temperature < (temp_Q1 - 1.5 * temp_IQR) | temperature > (temp_Q3 + 1.5 * temp_IQR),
-      TRUE, FALSE, missing = FALSE
+      temperature < (temp_Q1 - 1.5 * temp_IQR) |
+        temperature > (temp_Q3 + 1.5 * temp_IQR),
+      TRUE,
+      FALSE,
+      missing = FALSE
     ),
   )
 
@@ -281,8 +285,7 @@ print(head(logger_data_IQR))
 
 ```{code-cell} r
 :tags: [remove-cell]
-
-options(repr.plot.width=12, repr.plot.height=10)
+options(repr.plot.width = 12, repr.plot.height = 10)
 ```
 
 ```{code-cell} r
@@ -344,8 +347,8 @@ clean_summary <- clean_data %>%
 print(clean_summary)
 ```
 
-This gives you a robust starting point for further analysis. For example, calculate
-the mean temperature for each hour of the day:
+This gives you a robust starting point for further analysis. For example, calculate the
+mean temperature for each hour of the day:
 
 ```{code-cell} r
 diurnal_data <- clean_data %>%
@@ -383,9 +386,9 @@ print(clean_file)
 
 ## Optional extension 1: compare multiple loggers
 
-Once you have completed the single-logger workflow, extend the analysis to every
-logger. This is deliberately kept after the core analysis so that you can debug each
-step with a single dataset first.
+Once you have completed the single-logger workflow, extend the analysis to every logger.
+This is deliberately kept after the core analysis so that you can debug each step with a
+single dataset first.
 
 ### Read and combine logger files
 
@@ -398,7 +401,11 @@ for (each_file in microclimate_files) {
   sensor_id_each <- sub(".", "-", names(data)[1], fixed = TRUE)
   data <- data[, 1:5]
   names(data) <- c(
-    "observation_id", "datetime", "temperature", "humidity", "dewpoint"
+    "observation_id",
+    "datetime",
+    "temperature",
+    "humidity",
+    "dewpoint"
   )
 
   data$sensor_id <- sensor_id_each
@@ -453,9 +460,11 @@ all_data_IQR <- all_data %>%
     temp_Q3 = quantile(temperature, 0.75, na.rm = TRUE),
     temp_IQR = temp_Q3 - temp_Q1,
     temp_outlier_IQR = if_else(
-      temperature < (temp_Q1 - 1.5 * temp_IQR)
-        | temperature > (temp_Q3 + 1.5 * temp_IQR),
-      TRUE, FALSE, missing = FALSE
+      temperature < (temp_Q1 - 1.5 * temp_IQR) |
+        temperature > (temp_Q3 + 1.5 * temp_IQR),
+      TRUE,
+      FALSE,
+      missing = FALSE
     )
   ) %>%
   ungroup()
@@ -486,7 +495,11 @@ metadata$site <- ifelse(
   "Silwood"
 )
 
-habitat_classification <- metadata[, c("Logger_SerialNumber", "Habitat", "site")]
+habitat_classification <- metadata[, c(
+  "Logger_SerialNumber",
+  "Habitat",
+  "site"
+)]
 names(habitat_classification) <- c("sensor_id", "habitat", "site")
 habitat_classification$site <- factor(habitat_classification$site)
 habitat_classification$habitat <- factor(habitat_classification$habitat)
@@ -506,8 +519,8 @@ print(summary_data)
 
 ### Compare habitats statistically
 
-ANOVA (Analysis of Variance) is a statistical method used to test whether the
-means of a continuous variable differ significantly across two or more groups.
+ANOVA (Analysis of Variance) is a statistical method used to test whether the means of a
+continuous variable differ significantly across two or more groups.
 
 Test whether the max temperature is predicted by location. What do you expect?
 
@@ -540,8 +553,8 @@ write.csv(
 
 ## Optional extension 2: Explore other variables and relationships
 
-Now that you are familiar with the dataset, go explore other variables,
-statistics, or relationships, for example:
+Now that you are familiar with the dataset, go explore other variables, statistics, or
+relationships, for example:
 
 * Plotting humidity vs. habitat type
 * Looking at the diurnal cycle (average daily patterns)
@@ -565,9 +578,7 @@ In ~300 words, explain:
 * Whether this result supports your hypothesis
 
 :::{important} Key takeaway
-
-Data cleaning and exploratory analysis are not just “pre-work”, they are
-essential steps in understanding your data set, spotting problems, and making
-sure your conclusions are valid.
-
+Data cleaning and exploratory analysis are not just “pre-work”, they are essential steps
+in understanding your data set, spotting problems, and making sure your conclusions are
+valid.
 :::

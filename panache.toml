@@ -1,3 +1,4 @@
+extend-exclude = ["practicals/sidebar-footer.md"]
 flavor = "myst"
 
 [format]

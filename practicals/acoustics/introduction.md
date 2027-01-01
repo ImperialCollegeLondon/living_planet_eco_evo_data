@@ -1,6 +1,6 @@
 ---
 authors:
-- name: Jenna Lawson
+  - name: Jenna Lawson
 jupytext:
   formats: md:myst
   text_representation:

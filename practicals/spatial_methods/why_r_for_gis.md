@@ -1,6 +1,6 @@
 ---
 authors:
-- name: David Orme
+  - name: David Orme
 jupytext:
   formats: md:myst
   text_representation:
@@ -41,5 +41,5 @@ look at other GIS programs for exploring and visualising data:
   have a [licensing agreement for
   ArcGIS](https://www.imperial.ac.uk/admin-services/ict/self-service/computers-printing/devices-and-software/get-software/get-software-for-students/arcgis/)
   but it is Windows only software and is expensive to use.
-* The [QGIS program](https://qgis.org/) is an open source and cross platform
-  alternative to ArcGIS and is very worth exploring.
+* The [QGIS program](https://qgis.org/) is an open source and cross platform alternative
+  to ArcGIS and is very worth exploring.

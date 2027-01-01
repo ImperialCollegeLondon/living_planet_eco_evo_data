@@ -1,6 +1,6 @@
 ---
 authors:
-- name: Tijmen de Lorm
+  - name: Tijmen de Lorm
 jupytext:
   formats: md:myst
   text_representation:
@@ -23,8 +23,8 @@ the camera trap data.
 ## Instructions for collecting and processing the camera trap data
 
 * The students did take note of the deployment info through Epicollect but as a backup,
-  you should take note of which camera comes from which plot as you collect them, instead
-  of relying on the deployment forms.
+  you should take note of which camera comes from which plot as you collect them,
+  instead of relying on the deployment forms.
 
 * Once you have collected all of the cameras, sort them locally into folders – either on
   your computer or an external hard drive. This will make it easier to rename files
@@ -33,7 +33,7 @@ the camera trap data.
 * The folders should be structured as follows, with each plot having its own folder, and
   the folder being named after the plot, for example:
 
-``` text
+```text
 INPUT_FOLDER/
   └── PLOT_221/
     └──  IMG_0001.AVI

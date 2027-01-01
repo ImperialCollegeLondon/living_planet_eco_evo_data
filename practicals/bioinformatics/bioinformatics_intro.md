@@ -1,6 +1,6 @@
 ---
 authors:
-- name: Mike Tristem
+  - name: Mike Tristem
 jupytext:
   formats: md:myst
   text_representation:
@@ -59,7 +59,7 @@ sequence database/library. I want you to run several blast searches during the t
 practicals, introducing new concepts/complexity each time. For the first one we will use
 the default parameters of BLASTn
 
-Go to: [https://blast.ncbi.nlm.nih.gov/Blast.cgi](https://blast.ncbi.nlm.nih.gov/Blast.cgi)
+Go to: <https://blast.ncbi.nlm.nih.gov/Blast.cgi>
 
 ‘Nucleotide BLAST’ uses a DNA sequence to search a DNA database. We will discuss others
 later on.
@@ -71,8 +71,8 @@ results in a new window button. A new screen will appear – after a little whil
 (and NCBI might think we are a ‘bot’ and ban us - this HAS happened in a previous year)
 
 :::{admonition} Question 1
-What is the sequence and what species is it most likely from? Why? Click on
-the sequence ID to reveal further information about the sequence.
+What is the sequence and what species is it most likely from? Why? Click on the sequence
+ID to reveal further information about the sequence.
 :::
 
 It is rarely that easy so we will further explore the sequence using a range of other
@@ -91,7 +91,7 @@ open reading frame, this requires translating the DNA in amino acids
 What is an open reading frame? How does a bioinformatics site identify them?
 :::
 
-Go to: [https://www.ncbi.nlm.nih.gov/orffinder/](https://www.ncbi.nlm.nih.gov/orffinder/)
+Go to: <https://www.ncbi.nlm.nih.gov/orffinder/>
 
 Copy and paste your DNA sequence into the box provided. Hit 'Submit'.
 
@@ -111,7 +111,7 @@ Is it likely to be derived from the nucleus or mitochondria? Why?
 ORF finder does provide a translation of the sequence, but it is better viewed using a
 dedicated DNA to protein translation programme.
 
-Go to: [https://web.expasy.org/translate/](https://web.expasy.org/translate/)
+Go to: <https://web.expasy.org/translate/>
 
 Paste in the DNA sequence again into the box and translate in all six frames using the
 standard genetic code and also the vertebrate mitochondrial code.
@@ -152,7 +152,7 @@ There are also various additional databases you can search such as the ‘nr’
 (non-redundant) database that contains finished protein sequences, swissprot that
 contains a subset of annotated protein sequences and the model organisms database
 
-Go to: [http://www.ncbi.nlm.nih.gov/blast/](http://www.ncbi.nlm.nih.gov/blast/)
+Go to: <http://www.ncbi.nlm.nih.gov/blast/>
 
 Click on ‘protein blast' (blastp) Paste in the ‘FASTA’ protein sequence you have just
 created into the search box and run a blastp search against the model organisms database
@@ -172,10 +172,14 @@ database does not contain all known taxa)
 :::
 
 :::{admonition} Question 7
-Scroll down the screen to see how similar the input sequence is to (i) the closest match
-(ii) to the 8th closest match (in Saccharomyces). Click on the 8th closest match and it
-will show you the alignment. Write down the percentage similarities of these matches
-across the aligned region. What do the + symbols between the sequences represent?
+Scroll down the screen to see how similar the input sequence is to
+
+1. the closest match and
+2. the 8th closest match (in Saccharomyces).
+
+Click on the 8th closest match and it will show you the alignment. Write down the
+percentage similarities of these matches across the aligned region. What do the +
+symbols between the sequences represent?
 :::
 
 :::{admonition} Question 8
@@ -207,7 +211,7 @@ one or more of the sequences in the alignment. The sequences we are aligning her
 relatively straightforward as they are well conserved. We will align less well conserved
 sequences in practical 2 - that can be more difficult.
 
-[https://www.ebi.ac.uk/jdispatcher/msa/clustalo?stype=dna](https://www.ebi.ac.uk/jdispatcher/msa/clustalo?stype=dna)
+<https://www.ebi.ac.uk/jdispatcher/msa/clustalo?stype=dna>
 
 We will use `clustal omega`. Copy and paste the sequences from the ‘sequences file’ into
 the box provided.
@@ -222,7 +226,7 @@ file starts with a >
 In order to generate and view the phylogenetic tree in a clear conceptual format first
 copy the image in the ‘phylogenetic tree’ output and then paste it into the site below
 
-[http://iubioarchive.bio.net/treeapp/treeprint-form.html](http://iubioarchive.bio.net/treeapp/treeprint-form.html)
+<http://iubioarchive.bio.net/treeapp/treeprint-form.html>
 
 Upload the tree file, click on ‘phylogenetic tree’ and copy and paste the treefile (it
 contains lots of brackets and numbers/taxa) from the clustal alignment. Click on ‘tree

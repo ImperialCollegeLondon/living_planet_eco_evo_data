@@ -1,6 +1,6 @@
 ---
 authors:
-- name: Theo Brook
+  - name: Theo Brook
 jupytext:
   formats: md:myst
   text_representation:
@@ -19,9 +19,10 @@ short_title: Bioinformatics in R
 
 In this practical, we will go from raw sequences to community-level analyses. The
 samples used in this study were collected from the [Ecological Fractal
-Network](https://ecofracnetwork.github.io) points at Silwood Park. We will load a
-file containing these sampling sites in the GIS practical, but there is also an
-[online map of the EFN sites](https://www.google.com/maps/d/viewer?mid=1gYaoOn5ypAK2B-bL8uXjdSTMu4CWCyI&ll=51.40958062885105%2C-0.6467416439178342&z=15).
+Network](https://ecofracnetwork.github.io) points at Silwood Park. We will load a file
+containing these sampling sites in the GIS practical, but there is also an [online map
+of the EFN
+sites](https://www.google.com/maps/d/viewer?mid=1gYaoOn5ypAK2B-bL8uXjdSTMu4CWCyI&ll=51.40958062885105%2C-0.6467416439178342&z=15).
 
 The specific aims are to:
 
@@ -38,6 +39,9 @@ in microbial bioinformatics. If you have any questions that the instructors cann
 with, please reach out to [Theo Brook](mailto:T.Brook@kew.org).
 
 ## Key terms
+
+<!-- panache does not understand definition lists -->
+<!-- panache-ignore-start -->
 
 Amplicon sequencing (metabarcoding)
 : a technique where a specific, short region of DNA (the "marker gene") shared by many
@@ -81,6 +85,8 @@ Sample metadata
   tells you *what* is in each sample and the metadata lets you ask *why* it differs
   between samples.
 
+<!-- panache-ignore-end -->
+
 ## The data
 
 This practical processes the 18S rRNA marker gene, targeting the eukaryotic community.
@@ -114,7 +120,6 @@ cutadapt -g CCAGCASCYGCGGTAATTCC -G ACTTTCGTTCTTGATYRA \
   Eukaryotes_<SEQUENCING_ID>_good_1.fq.gz Eukaryotes_<SEQUENCING_ID>_good_2.fq.gz
 
 ```
-
 :::
 
 To keep run times down, you will process only a few samples yourself, from raw reads to
@@ -137,10 +142,8 @@ they are doing and, crucially, that they are actually doing what you want!*
 ## Section 1: Set up
 
 :::{admonition} Setup check
-
 Check the [setup instructions](../setup.md): have you installed the data and required
 libraries for this practical
-
 :::
 
 ### Task 1: Locate data
@@ -197,10 +200,9 @@ library(Biostrings)
 ### Task 3: Load data
 
 Amplicon sequencing such as this usually reads in both directions, creating forward and
-reverse reads for every DNA fragment. These are stored as two separate files per
-sample - usually with different suffixes like `_1` (forward) and `_2` (reverse) - and
-need to be kept paired up, since each forward/reverse pair represents one sequenced
-fragment.
+reverse reads for every DNA fragment. These are stored as two separate files per sample,
+usually with different suffixes like `_1` (forward) and `_2` (reverse), and need to be
+kept paired up, since each forward/reverse pair represents one sequenced fragment.
 
 The data must be read into the R environment. First point R at the folder containing
 your downloaded FASTQ files, then list and pair up the forward and reverse reads:
@@ -210,7 +212,7 @@ your downloaded FASTQ files, then list and pair up the forward and reverse reads
 # (format: SAMPLENAME_1.fq.gz and SAMPLENAME_2.fq.gz)
 fnFs_all <- sort(list.files(path, pattern = "_1\\.fq\\.gz$", full.names = TRUE))
 fnRs_all <- sort(list.files(path, pattern = "_2\\.fq\\.gz$", full.names = TRUE))
-length(fnFs_all)   # how many samples there are in total
+length(fnFs_all) # how many samples there are in total
 ```
 
 ```{code-cell} r
@@ -330,10 +332,10 @@ names(filtRs) <- sample.names
 
 # Filter and trim
 out <- filterAndTrim(
-  fwd=fnFs,
-  filt=filtFs,
-  rev=fnRs,
-  filt.rev=filtRs,
+  fwd = fnFs,
+  filt = filtFs,
+  rev = fnRs,
+  filt.rev = filtRs,
   truncLen = c(200, 210),
   maxN = 0,
   maxEE = c(2, 2),
@@ -597,9 +599,22 @@ pipelines (e.g., analyses of 16S bacterial data).
 # (you do not need to run it):
 
 pr2 <- "pr2_version_5.1.1_SSU_dada2.fasta.gz"
-taxa <- assignTaxonomy(seqtab.nochim, pr2, multithread = TRUE,
-                        taxLevels = c("Domain", "Supergroup", "Division", "Subdivision",
-                                      "Class", "Order", "Family", "Genus", "Species"))
+taxa <- assignTaxonomy(
+  seqtab.nochim,
+  pr2,
+  multithread = TRUE,
+  taxLevels = c(
+    "Domain",
+    "Supergroup",
+    "Division",
+    "Subdivision",
+    "Class",
+    "Order",
+    "Family",
+    "Genus",
+    "Species"
+  )
+)
 saveRDS(taxa, "taxa.rds")
 ```
 
@@ -638,9 +653,9 @@ the code stays the same.
 
 ```{code-cell} r
 seqtab.nochim <- readRDS(file.path(path, "full_data", "seqtab.nochim.rds"))
-taxa          <- readRDS(file.path(path, "full_data", "taxa.rds"))
+taxa <- readRDS(file.path(path, "full_data", "taxa.rds"))
 
-dim(seqtab.nochim)   # number of samples x number of ASVs in the full dataset
+dim(seqtab.nochim) # number of samples x number of ASVs in the full dataset
 
 rownames(seqtab.nochim)
 ```
@@ -806,7 +821,9 @@ This is what lets us connect the community composition of each sample to a land 
 classification [^1].
 
 ```{code-cell} r
-site_habitats <- read.csv("../data/spatial_methods/Silwood_EFN_sites_habitat.csv")
+site_habitats <- read.csv(
+  "../data/spatial_methods/Silwood_EFN_sites_habitat.csv"
+)
 rownames(site_habitats) <- site_habitats$name
 
 head(site_habitats)
@@ -898,7 +915,7 @@ relative distances between samples as closely as possible.
 # Ordinate samples using Bray-Curtis dissimilarity and NMDS
 ord <- ordinate(ps, method = "NMDS", distance = "bray")
 
-p <- plot_ordination(ps, ord, type="samples", color = "habitat") +
+p <- plot_ordination(ps, ord, type = "samples", color = "habitat") +
   geom_point(size = 3) +
   theme_bw()
 p
@@ -953,7 +970,7 @@ ps_rel <- transform_sample_counts(ps, function(x) x / sum(x))
 
 ```{code-cell} r
 p <- plot_bar(ps_rel, fill = "Subdivision") +
-  facet_wrap(~ habitat, scales = "free_x") +
+  facet_wrap(~habitat, scales = "free_x") +
   theme_bw() +
   labs(y = "Relative abundance")
 p
@@ -982,12 +999,11 @@ treat it as a bonus if you have time and interest.
 
 ```{code-cell} r
 :tags: [remove-output]
-
 library(DECIPHER)
 library(phangorn)
 
 # Use the 300 most abundant ASVs to keep run time manageable
-seqs <-  names(sort(colSums(seqtab.nochim.rarefied), decreasing = TRUE))[1:300]
+seqs <- names(sort(colSums(seqtab.nochim.rarefied), decreasing = TRUE))[1:300]
 names(seqs) <- seqs
 
 # Alignment can take a while for many ASVs
@@ -1010,7 +1026,7 @@ dev.off()
 ### Task 25 (Optional): Phylogenetically-informed ordination
 
 ```{code-cell} r
-ps_tree <- phyloseq(otu_tab, sample_tab, tax_tab,  phy_tree(treeNJ))
+ps_tree <- phyloseq(otu_tab, sample_tab, tax_tab, phy_tree(treeNJ))
 
 ord_unifrac <- ordinate(ps_tree, method = "PCoA", distance = "unifrac")
 p <- plot_ordination(ps_tree, ord_unifrac, color = "habitat") +
@@ -1032,5 +1048,5 @@ based on the 300 most abundant ASVs from Task 24.*
 UniFrac accounts for evolutionary relatedness between ASVs, while Bray-Curtis treats
 every ASV as equally different from every other.
 
-[^1]:  How was this file created? We'll revisit this in the [GIS
+[^1]: How was this file created? We'll revisit this in the [GIS
     practical](../spatial_methods/spatial_methods.md).

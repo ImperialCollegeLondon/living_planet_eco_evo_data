@@ -96,6 +96,14 @@ This format allows the notebooks to be stored as simple plain text files but Mys
 provides an extended set of options for running code blocks and text formatting that
 works very well for providing high quality HTML outputs.
 
+The `pre-commit` tool is configured to use the [`panache`](https://panache.bz/)
+formatting and linting tool for Markdown notebooks. The main reason for using `panache`
+is that it integrates linting and formatting of the contents of code cells using the
+[`jarl` R linter](https://jarl.etiennebacher.com/) and the [`air` R
+formatter](https://posit-dev.github.io/air/formatter.html). It also lints and formats
+the surrounding Markdown - which is currently also linted and formatted by the `rumdl`
+tool.
+
 The downside of using Myst notebooks rather than the standard `ipynb` format notebooks
 is that they do not store the outputs of running cells. These are only generated when
 you run the notebook in Jupyter Lab or when the content is built using Jupyter Book to

@@ -73,25 +73,35 @@ to be collected and some of the data sets need you to do some processing, so som
 practicals will use older example data but you will then be able to apply to the field
 data.
 
-Acoustics : The Song Meters were collected from the field in November and the acoustics
-recordings have been downloaded for processing. This is a huge dataset and so the
-practical uses some smaller example datasets to teach the techniques and we provide
-processed outputs from your field data.
+<!-- panache does not understand definition lists -->
+<!-- panache-ignore-start -->
 
-Bioinformatics : We are using a dataset of eukaryotic 18S RNA sequences recovered from
-soil samples at the fractal network sites.
+Acoustics
+: The Song Meters were collected from the field in November and the acoustics
+  recordings have been downloaded for processing. This is a huge dataset and so the
+  practical uses some smaller example datasets to teach the techniques and we provide
+  processed outputs from your field data.
 
-Camera Traps : The camera traps were collected from the field in December and the
-imagery has been uploaded. In the practical, you will be creating a new camera trap
-dataset from these images and the practical uses an older dataset to demonstrate the
-modelling techniques.
+Bioinformatics
+: We are using a dataset of eukaryotic 18S RNA sequences recovered from
+  soil samples at the fractal network sites.
 
-Microclimate : You will be collecting the microclimate recorders from the field at the
-start of the module and then converting and uploading the datasets. The practical uses
-similar data from last year to demonstrate the techniques.
+Camera Traps
+: The camera traps were collected from the field in December and the
+  imagery has been uploaded. In the practical, you will be creating a new camera trap
+  dataset from these images and the practical uses an older dataset to demonstrate the
+  modelling techniques.
 
-Spatial Methods : The spatial methods practical uses a large number of GIS datasets
-covering the field sites you have used at Silwood Park.
+Microclimate
+: You will be collecting the microclimate recorders from the field at the
+  start of the module and then converting and uploading the datasets. The practical uses
+  similar data from last year to demonstrate the techniques.
+
+Spatial Methods
+: The spatial methods practical uses a large number of GIS datasets
+  covering the field sites you have used at Silwood Park.
+
+<!-- panache-ignore-end -->
 
 ## Required R packages
 
@@ -228,6 +238,49 @@ pak::pak(c("terra", "sf", "rcartocolor"))
 # Regression tree models for classification
 pak::pak("rpart")
 ```
+
+## Linting and formatting R code
+
+Making sure your code is well-written and readable is a really important part of any
+data science workflow and it is really common for data scientists to use automatic tools
+to help spot common problems and apply consistent formatting. All the code in the
+practical notebooks has been checked using both linting and formatting.
+
+### Linters
+
+Linters spot problems in code including both outright errors - things that make the code
+fail - and bad practice - using a pattern that makes the code harder to read or
+maintain. There are several R linters:
+
+* The [`lintr` package](https://lintr.r-lib.org/): this is an R package that runs
+  linting on R code. It has been around for a very long time and pretty much defines the
+  set of rules used to lint R code, but you don't have to use the R language to lint R
+  code and it is rather slow.
+
+* The [`jarl` R linter](https://jarl.etiennebacher.com/) is a linter for R code written
+  using the Rust programming language. It basically does the same thing as `lintr` but
+  does it much faster and is arguably easier to configure. The practical notebooks are
+  linted using `jarl`.
+
+### Formatters
+
+Code formatters apply a common and consistent code format. This includes things like the
+maximum line length, spacing of elements, quote styles and many other aspects of code
+layout. Note that a formatter *does not change the code* just how it is laid out.
+
+Formatters can feel very intrusive - they will change something to a pattern you do not
+like as much. Modern formatters are often described as "opinionated" - meaning that they
+have few configuration options and you just have to accept their format.
+
+The `pre-commit` tool is configured to use the [`panache`](https://panache.bz/)
+formatting and linting tool for Markdown notebooks. The main reason for using `panache`
+is that it integrates linting and formatting of the contents of code cells using the
+[`jarl` R linter](https://jarl.etiennebacher.com/) and the [`air` R
+formatter](https://posit-dev.github.io/air/formatter.html). It also lints and formats
+the surrounding Markdown - which is currently also linted and formatted by the `rumdl`
+tool.
+
+This is *really* important when collaborating on code, particularly when using GitHub.
 
 ## Managing R project libraries
 

@@ -5,6 +5,15 @@ project:
   toc:
     - file: intro.md
     - file: setup.md
+    - file: camera_traps/ct_practical.md
+      children:
+      - file: camera_traps/preprocessing.md
+        hidden: true
+    - file: microclimate/microclimate.md
+    - file: bioinformatics/overview.md
+      children:
+      - file: bioinformatics/bioinformatics_intro.md
+      - file: bioinformatics/bioinformatics_in_r.md
     - file: acoustics/introduction.md
       children:
       - file: acoustics/visualisation.md
@@ -12,19 +21,10 @@ project:
       - file: acoustics/birdnet.md
       - file: acoustics/preprocessing/preprocessing.md
         hidden: true
+    - file: metadata/metadata.md
     - file: spatial_methods/spatial_methods.md
       children:
       - file: spatial_methods/why_r_for_gis.md
-        hidden: true
-    - file: microclimate/microclimate.md
-    - file: metadata/metadata.md
-    - file: bioinformatics/overview.md
-      children:
-      - file: bioinformatics/bioinformatics_intro.md
-      - file: bioinformatics/bioinformatics_in_r.md
-    - file: camera_traps/ct_practical.md
-      children:
-      - file: camera_traps/preprocessing.md
         hidden: true
 
 

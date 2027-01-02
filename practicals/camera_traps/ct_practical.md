@@ -1,6 +1,6 @@
 ---
 authors:
-- name: Tijmen de Lorm
+  - name: Tijmen de Lorm
 jupytext:
   formats: md:myst
   text_representation:
@@ -35,13 +35,11 @@ The practical aims to:
 ## How to use the practical
 
 :::{admonition} Setup check
-
 Check the [setup instructions](../setup.md): have you installed the data and required
 libraries for this practical.
 
 In particular, this practical requires an in-development package from GitHub that needs
 C code compilers. Check the setup instructions.
-
 :::
 
 This practical is self-paced: work through it at your own speed and ask questions as
@@ -58,7 +56,6 @@ assessment.
 
 ```{code-cell} r
 :tags: [remove-stderr]
-
 library(ctrest)
 library(dplyr)
 library(ggplot2)
@@ -71,10 +68,10 @@ The examples and outputs in the practical below use a dataset collected during S
 2026 to show the code and outputs from fitting camera trap models. In the practical, you
 will be putting together a new dataset from your camera images.
 
-We have already collected the camera traps and done some preprocessing[^1]. You can
-find the camera trap videos, organised by sampling site at:
+We have already collected the camera traps and done some preprocessing[^1]. You can find
+the camera trap videos, organised by sampling site at:
 
-[https://imperialcollegelondon.box.com/v/Silwood-CT-Winter-2026](https://imperialcollegelondon.box.com/v/Silwood-CT-Winter-2026)
+<https://imperialcollegelondon.box.com/v/Silwood-CT-Winter-2026>
 
 You should be able to view the videos on the website. You can also download images, but
 it can be rather slow!
@@ -87,18 +84,17 @@ it can be rather slow!
 The pre-processing of the camera trap was more difficult than expected because the
 clocks on the camera traps were not set correctly. Images from three stations started on
 the 10th June rather than the 6th October - unfortunately the camera traps use
-month/day/year date formats. One of those stations also claimed to be capturing
-images from June 2027, which is a bit of breakthrough. Another site had not set the
-clock at all, so had imagery timestamped from the default time of 2023-01-01 00:00:00.
+month/day/year date formats. One of those stations also claimed to be capturing images
+from June 2027, which is a bit of breakthrough. Another site had not set the clock at
+all, so had imagery timestamped from the default time of 2023-01-01 00:00:00.
 
 We used the deployment data to estimate the correct timestamp for the first field in
 each station and then used time offsets to correct all the filenames. One of the
-stations was also missing deployment data, so we have had to guess at the likely
-start time.
+stations was also missing deployment data, so we have had to guess at the likely start
+time.
 
 You do need to be really careful when deploying sensors and recording their deployment:
 data science is hard enough already without extra hoops to jump through!
-
 :::
 
 The folders are ordered by plot. As you can see, the preprocessing has updated the image
@@ -111,8 +107,8 @@ These filenames are unique, which makes downstream data analysis much easier, in
 having sites sharing many files with default image names like `IMG_001.AVI`.
 
 The preprocessing also read in all the filenames and put them in a dataframe that will
-allow analysis using the Random Encounter and Staying Time (REST) model. You can
-find this partially completed file in the camera trap data folder:
+allow analysis using the Random Encounter and Staying Time (REST) model. You can find
+this partially completed file in the camera trap data folder:
 `data/camera_traps/REST_data_WINTER_2026.xlsx`.
 
 ## The REST model
@@ -137,7 +133,8 @@ produce it. For each species, the model needs four pieces of information:
 
 Conceptually, the estimate combines these like this:
 
-> density ≈ (passes × mean staying time) / (focal area × effort × proportion of time active)
+> density ≈ (passes × mean staying time) / (focal area × effort × proportion of time
+> active)
 
 The key advantage is that **individual animals do not need to be recognised**, on which
 capture-recapture models rely. While this is feasible for some species with clear
@@ -153,7 +150,6 @@ installed a specific version of the package, but a specific commit (`e199848d`).
 ideal world, `ctrest` would all be packaged up neatly and submitted to CRAN, but it is
 often the case that the packaging of code for new methods lags a bit behind the
 scientific development.
-
 :::
 
 ## Identifying species in the videos
@@ -167,9 +163,10 @@ videos, taking note of all parameters necessary for the REST models in the relev
 columns. A few house rules:
 
 - If a video contains more than one individual, insert a new row, copy paste the
-  context, and use one row per individual. For example, if a video contains two roe deer,
-  enter two rows: one with `Nfocal = 1` and `Stay = 10`, and one with `Nfocal = 1`
-  and `Stay = 5`; set `Cens = 0` for both when they leave the frame before the video ends.
+  context, and use one row per individual. For example, if a video contains two roe
+  deer, enter two rows: one with `Nfocal = 1` and `Stay = 10`, and one with `Nfocal = 1`
+  and `Stay = 5`; set `Cens = 0` for both when they leave the frame before the video
+  ends.
 - For the species naming conventions, refer to the *Taxa* sheet. Since we are all using
   the same sheet, it is especially important to be consistent with species names! If you
   find a species that isn't on the list yet, you can add it to the *Taxa* sheet.
@@ -200,13 +197,13 @@ models and graphics differ!
 rest_data <- "../data/camera_traps/REST_data_SUMMER_2026.xlsx"
 
 detection_data <- readxl::read_xlsx(
-    rest_data,
-    sheet = "detection_data",
-    skip = 5
+  rest_data,
+  sheet = "detection_data",
+  skip = 5
 )
 station_data <- readxl::read_xlsx(
-    rest_data,
-    sheet = "Locations"
+  rest_data,
+  sheet = "Locations"
 )
 
 head(detection_data)
@@ -229,7 +226,7 @@ If the names are consistent, you can proceed. If not, you can change names in R:
 
 ```{code-cell} r
 detection_data$Species[
-    detection_data$Species == "INCORRECT_SPECIES_NAME"
+  detection_data$Species == "INCORRECT_SPECIES_NAME"
 ] <- "CORRECT_SPECIES_NAME"
 ```
 
@@ -238,14 +235,13 @@ detections.
 
 ```{code-cell} r
 species_detections <- detection_data %>%
-    count(Species) %>%
-    arrange(desc(n))
+  count(Species) %>%
+  arrange(desc(n))
 
 print(species_detections)
 ```
 
 ```{tip} Tasks
-
 After the hashtags, annotate the code with what each line does.
 
 - What is the mammal species richness?
@@ -261,12 +257,12 @@ does this automatically.
 
 ```{code-cell} r
 station_data_rest <- format_station_data(
-    detection_data = detection_data,
-    station_data = station_data,
-    col_name_station = "Station",
-    col_name_species = "Species",
-    col_name_y = "Nfocal",
-    model = "REST"
+  detection_data = detection_data,
+  station_data = station_data,
+  col_name_station = "Station",
+  col_name_species = "Species",
+  col_name_y = "Nfocal",
+  model = "REST"
 )
 
 head(station_data_rest)
@@ -280,12 +276,12 @@ active for based on the first and last detection.
 
 ```{code-cell} r
 station_effort_rest <- add_effort(
-    detection_data = detection_data,
-    station_data_formatted = station_data_rest,
-    col_name_station = "Station",
-    col_name_datetime = "DateTime",
-    col_name_term = "Term", # The sampling campaign, called "Term" in the detection data
-    plot = TRUE # automatically plots sampling effort
+  detection_data = detection_data,
+  station_data_formatted = station_data_rest,
+  col_name_station = "Station",
+  col_name_datetime = "DateTime",
+  col_name_term = "Term", # The sampling campaign, called "Term" in the detection data
+  plot = TRUE # automatically plots sampling effort
 )
 ```
 
@@ -294,12 +290,12 @@ causing differences?
 
 ```{code-cell} r
 stay_data <- format_stay(
-    detection_data = detection_data,
-    station_data = station_data,
-    col_name_station = "Station",
-    col_name_species = "Species",
-    col_name_stay = "Stay",
-    col_name_cens = "Cens"
+  detection_data = detection_data,
+  station_data = station_data,
+  col_name_station = "Station",
+  col_name_species = "Species",
+  col_name_stay = "Stay",
+  col_name_cens = "Cens"
 )
 
 head(stay_data)
@@ -318,11 +314,11 @@ What are the risks of setting `indep_time` too short, and too long?
 
 ```{code-cell} r
 activity_data <- format_activity(
-    detection_data = detection_data,
-    col_name_station = "Station",
-    col_name_species = "Species",
-    col_name_datetime = "DateTime",
-    indep_time = 30 # minimum minutes between independent detections
+  detection_data = detection_data,
+  col_name_station = "Station",
+  col_name_species = "Species",
+  col_name_datetime = "DateTime",
+  indep_time = 30 # minimum minutes between independent detections
 )
 
 head(activity_data)
@@ -342,8 +338,9 @@ nrow(activity_data)
 The function above has also converted detection timestamps from datetimes to the angular
 unit of radians. This might seem a bit odd, but datetimes express a point in linear time
 and the REST model looks at patterns of species activity through the daily cycle, so
-angular units are used to express a cyclical time of day: midnight = $0$ = $2\pi$, 06:00
-= $\pi/2$, 12:00 = $\pi$ and 18:00 = $3\pi/2$.
+angular units are used to express a cyclical time of day:
+
+midnight = $0$ = $2\pi$, 06:00 = $\pi/2$, 12:00 = $\pi$ and 18:00 = $3\pi/2$
 
 ## Running the REST model
 
@@ -351,39 +348,36 @@ Now the data is in the format that the REST model functions expect, so we can ru
 
 A few variables of interest:
 
-- `formula_stay`: if you suspect the time an animal spends in front of
-  the camera is affected by variables in your dataset, you can include
-  them here. For example, maybe prey animals move faster through
-  exposed areas.
-- `formula_density`: if the stations have covariables that you think
-  have an impact on species density, you can include them here. For
-  example, if you expect a species to be affected by canopy cover, you
-  could include that in the model.
-- `focal_area`: how big is the triangle we set up in front of the
-  camera?
-- `target_species`: this function only runs it for one species. We can
-  start with `roe_deer`, but feel free to look at other species.
+- `formula_stay`: if you suspect the time an animal spends in front of the camera is
+  affected by variables in your dataset, you can include them here. For example, maybe
+  prey animals move faster through exposed areas.
+- `formula_density`: if the stations have covariables that you think have an impact on
+  species density, you can include them here. For example, if you expect a species to be
+  affected by canopy cover, you could include that in the model.
+- `focal_area`: how big is the triangle we set up in front of the camera?
+- `target_species`: this function only runs it for one species. We can start with
+  `roe_deer`, but feel free to look at other species.
 
 ```{code-cell} r
 result_rest <- bayes_rest(
-    formula_stay = Stay ~ 1,
-    formula_density = ~1, # density model (no LHS)
-    formula_enter = ~1, # required argument; ignored for REST
-    station_effort_data = station_effort_rest,
-    stay_data = stay_data,
-    activity_data = activity_data,
-    random_effect_stay = NULL,
-    activity_estimation = "mixture", # "kernel" or "mixture"
-    bw_adj = 1.0, # bandwidth adjustment for kernel estimation
-    stay_family = "lognormal", # from bayes_stay_selection output
-    focal_area = 3.125, # focal area in m²
-    iter = 5000,
-    warmup = 1000,
-    chains = 3,
-    thin = 2,
-    model = "REST",
-    all_comb = FALSE, # TRUE = compare all density covariate subsets
-    target_species = "roe_deer"
+  formula_stay = Stay ~ 1,
+  formula_density = ~1, # density model (no LHS)
+  formula_enter = ~1, # required argument; ignored for REST
+  station_effort_data = station_effort_rest,
+  stay_data = stay_data,
+  activity_data = activity_data,
+  random_effect_stay = NULL,
+  activity_estimation = "mixture", # "kernel" or "mixture"
+  bw_adj = 1.0, # bandwidth adjustment for kernel estimation
+  stay_family = "lognormal", # from bayes_stay_selection output
+  focal_area = 3.125, # focal area in m²
+  iter = 5000,
+  warmup = 1000,
+  chains = 3,
+  thin = 2,
+  model = "REST",
+  all_comb = FALSE, # TRUE = compare all density covariate subsets
+  target_species = "roe_deer"
 )
 
 print(result_rest)
@@ -407,19 +401,19 @@ colnames(result_rest$activity_curve)[4] <- "lower"
 colnames(result_rest$activity_curve)[6] <- "upper"
 
 ggplot(result_rest$activity_curve, aes(x = x)) +
-    geom_ribbon(
-        aes(ymin = lower, ymax = upper),
-        fill = "steelblue",
-        alpha = 0.3
-    ) +
-    geom_line(aes(y = mean), colour = "steelblue") +
-    scale_x_continuous(
-        name = "Time of day",
-        breaks = c(0, pi / 2, pi, 3 * pi / 2, 2 * pi),
-        labels = c("00:00", "06:00", "12:00", "18:00", "24:00")
-    ) +
-    ylab("Activity density") +
-    theme_bw()
+  geom_ribbon(
+    aes(ymin = lower, ymax = upper),
+    fill = "steelblue",
+    alpha = 0.3
+  ) +
+  geom_line(aes(y = mean), colour = "steelblue") +
+  scale_x_continuous(
+    name = "Time of day",
+    breaks = c(0, pi / 2, pi, 3 * pi / 2, 2 * pi),
+    labels = c("00:00", "06:00", "12:00", "18:00", "24:00")
+  ) +
+  ylab("Activity density") +
+  theme_bw()
 ```
 
 ## Multi-species model
@@ -431,22 +425,22 @@ species with fewer detections, such as foxes. (This code may take a few minutes 
 
 ```{code-cell} r
 result_multi <- bayes_rest_multi(
-    formula_stay = Stay ~ 1,
-    formula_density = ~1,
-    formula_enter = ~1,
-    station_effort_data = station_effort_rest,
-    stay_data = stay_data,
-    activity_data = activity_data,
-    activity_estimation = "mixture",
-    stay_family = "lognormal",
-    C = 10,
-    focal_area = 3.125,
-    iter = 10000,
-    warmup = 1000,
-    chains = 4,
-    thin = 4,
-    model = "REST",
-    target_species = c("rabbit", "roe_deer", "muntjac", "fox", "badger")
+  formula_stay = Stay ~ 1,
+  formula_density = ~1,
+  formula_enter = ~1,
+  station_effort_data = station_effort_rest,
+  stay_data = stay_data,
+  activity_data = activity_data,
+  activity_estimation = "mixture",
+  stay_family = "lognormal",
+  C = 10,
+  focal_area = 3.125,
+  iter = 10000,
+  warmup = 1000,
+  chains = 4,
+  thin = 4,
+  model = "REST",
+  target_species = c("rabbit", "roe_deer", "muntjac", "fox", "badger")
 )
 
 print(result_multi)
@@ -462,20 +456,20 @@ model output and combine them with the detection counts:
 # Extract the density parameter estimates from the
 # posterior summary table in the model output
 density_est <- subset(
-    result_multi$summary_result,
-    select=c("Species", "mean", "lower", "upper"),
-    subset=grepl('density', Variable)
+  result_multi$summary_result,
+  select = c("Species", "mean", "lower", "upper"),
+  subset = grepl('density', Variable)
 )
 
 # Combine with the number of detections per species, and express
 # both as a share of the total
 comparison <- species_detections %>%
-    filter(Species %in% density_est$Species) %>%
-    inner_join(density_est, by = "Species") %>%
-    mutate(
-        prop_detections = n / sum(n),
-        prop_density = mean / sum(mean)
-    )
+  filter(Species %in% density_est$Species) %>%
+  inner_join(density_est, by = "Species") %>%
+  mutate(
+    prop_detections = n / sum(n),
+    prop_density = mean / sum(mean)
+  )
 
 print(comparison)
 ```
@@ -485,17 +479,17 @@ shows where the two would be identical:
 
 ```{code-cell} r
 ggplot(
-    comparison,
-    aes(x = prop_detections, y = prop_density, label = Species)
+  comparison,
+  aes(x = prop_detections, y = prop_density, label = Species)
 ) +
-    geom_abline(slope = 1, intercept = 0, linetype = "dashed") +
-    geom_point(size = 3) +
-    geom_text(vjust = -0.8) +
-    labs(
-        x = "Share of detections",
-        y = "Share of estimated density"
-    ) +
-    theme_bw()
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed") +
+  geom_point(size = 3) +
+  geom_text(vjust = -0.8) +
+  labs(
+    x = "Share of detections",
+    y = "Share of estimated density"
+  ) +
+  theme_bw()
 ```
 
 ```{tip} Tasks
@@ -511,4 +505,5 @@ species' activity patterns?
 [^1]: You can see the [pre-processing details](./preprocessing.md): we basically just
     give the image files unique names and generate the template for collecting detection
     data.
+
 [^2]: In the [statistical sense](https://en.wikipedia.org/wiki/Censoring_(statistics)).

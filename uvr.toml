@@ -37,6 +37,7 @@ rev = "e199848"
 
 [dev-dependencies]
 IRkernel = "*"
+geojsonio = "*"
 languageserver = "*"
 
 [activate]

@@ -1,6 +1,6 @@
 ---
 authors:
-- name: Jenna Lawson
+  - name: Jenna Lawson
 jupytext:
   formats: md:myst
   text_representation:
@@ -18,20 +18,17 @@ short_title: Acoustic Indices
 # Calculating Acoustic Indices in R
 
 :::{admonition} Setup check
-
 Check the [setup instructions](../setup.md): have you installed the data and required
 libraries for this practical
-
 :::
 
-This practical introduces acoustic indices: values measured from an acoustic
-recording that have been designed to capture the acoustic environment along ecologically
+This practical introduces acoustic indices: values measured from an acoustic recording
+that have been designed to capture the acoustic environment along ecologically
 interesting axes. Again can start by cleaning up your R environment and loading the
 required packages:
 
 ```{code-cell} r
-:tags: ['remove-output']
-
+:tags: [remove-output]
 #load packages
 library(tuneR)
 library(seewave)
@@ -63,12 +60,10 @@ print(audio)
 ```
 
 :::{admonition} Mono not stereo
-
 Note that the input audio is a mono, not a stereo file. You will see that the outputs
 below include fields for both left and right channels. With stereo inputs, both fields
 would be populated but with mono inputs, only the "left" channel has real values and the
 right channel fields will be `NA`.
-
 :::
 
 ### Acoustic Complexity Index
@@ -78,8 +73,8 @@ See the function help for more details, but the basic idea is that biotic sounds
 be more variable than human generated sounds.[^1]
 
 [^1]: The functions in the `soundecology` package print out quite a lot of processing
-      information to the command line, and do not have a `quiet` option. The
-      `suppressMessages()` function can be used to mute messages from noisy packages.
+    information to the command line, and do not have a `quiet` option. The
+    `suppressMessages()` function can be used to mute messages from noisy packages.
 
 ```{code-cell} r
 # Calculate the ACI
@@ -87,8 +82,8 @@ aci_value <- acoustic_complexity(audio, min_freq = 1000, max_freq = 11000)
 ```
 
 The return value is not just a single number - it is a complex object containing
-different parts of the calculation for the index - but the `AciTotAll_left` slot
-holds the actual ACI value:
+different parts of the calculation for the index - but the `AciTotAll_left` slot holds
+the actual ACI value:
 
 ```{code-cell} r
 str(aci_value)
@@ -116,9 +111,10 @@ The NDSI value is then a normalised ratio of those two component.
 
 ```{code-cell} r
 round(
-    (ndsi_value$biophony_left - ndsi_value$anthrophony_left) /
+  (ndsi_value$biophony_left - ndsi_value$anthrophony_left) /
     (ndsi_value$biophony_left + ndsi_value$anthrophony_left),
-3)
+  3
+)
 ```
 
 ### Bioacoustics Index
@@ -146,9 +142,9 @@ Loading all of the individual WAV files and processing each one in turn is:
 
 2. Slow, because the files are processed one after the other ("in series").
 
-[^2]: You _could_ load all the data into a list and use `lapply`, but WAV files are
-      quite big so the memory usage does not scale well to large folders. The `apply()`
-      family functions can also be hard to read and debug.
+[^2]: You *could* load all the data into a list and use `lapply`, but WAV files are
+    quite big so the memory usage does not scale well to large folders. The `apply()`
+    family functions can also be hard to read and debug.
 
 Fortunately, the `soundecology::multiple_sounds` function provides parallel processing
 of sound inputs in a directory and outputs the results to a CSV file. The three commands
@@ -213,31 +209,33 @@ the file name and index value that is saved as `LEFT_CHANNEL`, and renames the f
 with the index name.
 
 ```{code-cell} r
-monkswood_bi <- subset(monkswood_bi, select=c("FILENAME", "LEFT_CHANNEL"))
+monkswood_bi <- subset(monkswood_bi, select = c("FILENAME", "LEFT_CHANNEL"))
 names(monkswood_bi) <- c("file", "bi")
 
-monkswood_ndsi <- subset(monkswood_ndsi, select=c("FILENAME", "LEFT_CHANNEL"))
+monkswood_ndsi <- subset(monkswood_ndsi, select = c("FILENAME", "LEFT_CHANNEL"))
 names(monkswood_ndsi) <- c("file", "ndsi")
 
-monkswood_aci <- subset(monkswood_aci, select=c("FILENAME", "LEFT_CHANNEL"))
+monkswood_aci <- subset(monkswood_aci, select = c("FILENAME", "LEFT_CHANNEL"))
 names(monkswood_aci) <- c("file", "aci")
 ```
 
 We can now use `merge` to combine those files into a single dataframe: the function
 orders the inputs on the shared `file` field name and then combines the columns. We
-_could_ use `cbind` to just join them together but that unsafely assumes that the
+*could* use `cbind` to just join them together but that unsafely assumes that the
 results are written out in the same order.
 
 ```{code-cell} r
-monkswood_indices <- merge(merge(monkswood_bi,monkswood_ndsi), monkswood_aci)
+monkswood_indices <- merge(merge(monkswood_bi, monkswood_ndsi), monkswood_aci)
 ```
 
 Last, we can add a site label and then extract timestamps from the file name:
 
 ```{code-cell} r
 monkswood_indices$site <- "Monkswood"
-monkswood_indices$datetime<-as.POSIXct(
-  monkswood_indices$file, format = '%Y%m%d_%H%M%S.wav', tz = 'UTC'
+monkswood_indices$datetime <- as.POSIXct(
+  monkswood_indices$file,
+  format = '%Y%m%d_%H%M%S.wav',
+  tz = 'UTC'
 )
 monkswood_indices$date <- as.Date(monkswood_indices$datetime)
 monkswood_indices$time <- format(monkswood_indices$datetime, format = "%H:%M")
@@ -252,22 +250,21 @@ package for combining plots. We start by defining a theme - feel free to modify 
 your own version!
 
 ```{code-cell} r
-theme_new <- function(base_size = 12, base_family = "Helvetica"){
+theme_new <- function(base_size = 12, base_family = "Helvetica") {
   theme_classic(base_size = base_size, base_family = base_family) %+replace%
     theme(
-      #line = element_line(colour="black"),
-      #text = element_text(colour="black"),
-      axis.text.x=element_text(colour = "black", size=12),
-      axis.text.y=element_text(colour = "black", size=12),
-      axis.title=element_text(size=12,face="bold"),
-      legend.position = 'top', legend.direction = "horizontal",
-      #strip.text = element_text(size=21),
-      axis.line = element_line(colour = "black", linewidth = 1, linetype = "solid"),
-      legend.key=element_rect(colour=NA, fill =NA),
-      panel.grid = element_blank(),
-      #panel.border = element_rect(fill = NA, colour = "black", size=0),
-      #panel.background = element_rect(fill = "white", colour = "black"),
-      #strip.background = element_rect(fill = NA)
+      axis.text.x = element_text(colour = "black", size = 12),
+      axis.text.y = element_text(colour = "black", size = 12),
+      axis.title = element_text(size = 12, face = "bold"),
+      legend.position = 'top',
+      legend.direction = "horizontal",
+      axis.line = element_line(
+        colour = "black",
+        linewidth = 1,
+        linetype = "solid"
+      ),
+      legend.key = element_rect(colour = NA, fill = NA),
+      panel.grid = element_blank()
     )
 }
 ```
@@ -282,22 +279,22 @@ so the lines should be drawn between all points.
 # Define shared ggplot elements
 lineplot_elements <- list(
   geom_line(),
-  scale_x_discrete(breaks=c("05:45","06:45","07:45", "08:45", "09:45")),
+  scale_x_discrete(breaks = c("05:45", "06:45", "07:45", "08:45", "09:45")),
   labs(x = "Time"),
   theme_new()
 )
 
-ACI <- ggplot(monkswood_indices, aes(x=time, y=aci , group=1)) +
-      labs(y = "ACI") +
-      lineplot_elements
+ACI <- ggplot(monkswood_indices, aes(x = time, y = aci, group = 1)) +
+  labs(y = "ACI") +
+  lineplot_elements
 
-NDSI <- ggplot(monkswood_indices, aes(x=time, y=ndsi , group=1)) +
-      labs(y = "NDSI") +
-      lineplot_elements
+NDSI <- ggplot(monkswood_indices, aes(x = time, y = ndsi, group = 1)) +
+  labs(y = "NDSI") +
+  lineplot_elements
 
-BI <- ggplot(monkswood_indices, aes(x=time, y=bi , group=1)) +
-      labs(y = "BI") +
-      lineplot_elements
+BI <- ggplot(monkswood_indices, aes(x = time, y = bi, group = 1)) +
+  labs(y = "BI") +
+  lineplot_elements
 ```
 
 We can then use the `/` operator from `patchwork` to stack the plots and the
@@ -359,23 +356,24 @@ parsonage_bi <- read.csv("outputs/parsonage_bi.csv")
 parsonage_ndsi <- read.csv("outputs/parsonage_ndsi.csv")
 parsonage_aci <- read.csv("outputs/parsonage_aci.csv")
 
-parsonage_bi <- subset(parsonage_bi, select=c("FILENAME", "LEFT_CHANNEL"))
+parsonage_bi <- subset(parsonage_bi, select = c("FILENAME", "LEFT_CHANNEL"))
 names(parsonage_bi) <- c("file", "bi")
-parsonage_ndsi <- subset(parsonage_ndsi, select=c("FILENAME", "LEFT_CHANNEL"))
+parsonage_ndsi <- subset(parsonage_ndsi, select = c("FILENAME", "LEFT_CHANNEL"))
 names(parsonage_ndsi) <- c("file", "ndsi")
-parsonage_aci <- subset(parsonage_aci, select=c("FILENAME", "LEFT_CHANNEL"))
+parsonage_aci <- subset(parsonage_aci, select = c("FILENAME", "LEFT_CHANNEL"))
 names(parsonage_aci) <- c("file", "aci")
-parsonage_indices <- merge(merge(parsonage_bi,parsonage_ndsi), parsonage_aci)
+parsonage_indices <- merge(merge(parsonage_bi, parsonage_ndsi), parsonage_aci)
 
 # Add extra data to dataframe
 parsonage_indices$site <- "Parsonage"
-parsonage_indices$datetime<-as.POSIXct(
-  parsonage_indices$file, format = '%Y%m%d_%H%M%S.wav', tz = 'UTC'
+parsonage_indices$datetime <- as.POSIXct(
+  parsonage_indices$file,
+  format = '%Y%m%d_%H%M%S.wav',
+  tz = 'UTC'
 )
 parsonage_indices$date <- as.Date(parsonage_indices$datetime)
 parsonage_indices$time <- format(parsonage_indices$datetime, format = "%H:%M")
 ```
-
 :::
 
 Once you have created `parsonage_indices`, we can combine the sites into a single
@@ -389,25 +387,25 @@ We can then generate plots comparing the two sites through the time series.
 
 ```{code-cell} r
 ACI <- ggplot(
-    combined_indices,
-    aes(x = time, y = aci, colour=site, group=site)
-  ) +
+  combined_indices,
+  aes(x = time, y = aci, colour = site, group = site)
+) +
   labs(y = "ACI") +
   lineplot_elements
 
 
 NDSI <- ggplot(
-    combined_indices,
-    aes(x = time, y = ndsi, colour=site, group=site)
-  ) +
+  combined_indices,
+  aes(x = time, y = ndsi, colour = site, group = site)
+) +
   labs(y = "NDSI") +
   lineplot_elements
 
 BI <- ggplot(
-    combined_indices,
-    aes(x = time, y = bi, colour=site, group=site)
-  ) +
-  labs(y = "BI")+
+  combined_indices,
+  aes(x = time, y = bi, colour = site, group = site)
+) +
+  labs(y = "BI") +
   lineplot_elements
 
 # Vertically stack the plots, collect the legends and place them above the plot and
@@ -427,9 +425,8 @@ compare the average index values between sites:
 
 ```{code-cell} r
 :tags: [remove-cell]
-
 # Setting graphics size
-options(repr.plot.height=4, repr.plot.width=10)
+options(repr.plot.height = 4, repr.plot.width = 10)
 ```
 
 ```{code-cell} r
@@ -442,25 +439,25 @@ boxplot_elements <- list(
 
 
 # Plots for ACI, BI, and NDSI
-aci_boxplot <-   ggplot(
-    data = combined_indices,
-    aes(x = site, y = aci)
-  ) +
-  labs(y= "ACI Score") +
+aci_boxplot <- ggplot(
+  data = combined_indices,
+  aes(x = site, y = aci)
+) +
+  labs(y = "ACI Score") +
   boxplot_elements
 
-bi_boxplot <-   ggplot(
-    data = combined_indices,
-    aes(x = site, y = bi)
-  ) +
-  labs(y= "BI Score") +
+bi_boxplot <- ggplot(
+  data = combined_indices,
+  aes(x = site, y = bi)
+) +
+  labs(y = "BI Score") +
   boxplot_elements
 
-ndsi_boxplot <-   ggplot(
-    data = combined_indices,
-    aes(x = site, y = ndsi)
-  ) +
-  labs(y= "NDSI Score") +
+ndsi_boxplot <- ggplot(
+  data = combined_indices,
+  aes(x = site, y = ndsi)
+) +
+  labs(y = "NDSI Score") +
   boxplot_elements
 
 # Combine the plots side by side
@@ -501,7 +498,10 @@ silwood_acoustics$timestamp <- as.POSIXct(silwood_acoustics$timestamp)
 silwood_acoustics$hour <- hour(silwood_acoustics$timestamp)
 
 # Trim off early recordings - probably recorders activated in the lab?
-silwood_acoustics <- subset(silwood_acoustics, subset=timestamp >= as.POSIXct("2026-10-08"))
+silwood_acoustics <- subset(
+  silwood_acoustics,
+  subset = timestamp >= as.POSIXct("2026-10-08")
+)
 ```
 
 You can see the file structure below. We have the file name, site id, the three acoustic
@@ -521,16 +521,15 @@ recording period.
 
 ```{code-cell} r
 :tags: [remove-cell]
-
 # Setting graphics size
-options(repr.plot.height=10, repr.plot.width=8)
+options(repr.plot.height = 10, repr.plot.width = 8)
 ```
 
 ```{code-cell} r
-ggplot(data=silwood_acoustics, mapping=aes(timestamp, BI)) +
-    geom_line() +
-    facet_wrap(facets=~site, ncol=2) +
-    theme_new()
+ggplot(data = silwood_acoustics, mapping = aes(timestamp, BI)) +
+  geom_line() +
+  facet_wrap(facets = ~site, ncol = 2) +
+  theme_new()
 ```
 
 The second plot shows a very rough representation of the daily cycles of the index
@@ -541,9 +540,8 @@ sense and seem to be consistent across sites?
 
 ```{code-cell} r
 :tags: [remove-stderr]
-
-ggplot(data=silwood_acoustics, mapping=aes(x=hour, y=BI)) +
-    geom_quantile(method='rqss', quantiles = c(0.1, 0.5, 0.9)) +
-    facet_wrap(facets=~site, ncol=2)+
-    theme_new()
+ggplot(data = silwood_acoustics, mapping = aes(x = hour, y = BI)) +
+  geom_quantile(method = 'rqss', quantiles = c(0.1, 0.5, 0.9)) +
+  facet_wrap(facets = ~site, ncol = 2) +
+  theme_new()
 ```

@@ -25,8 +25,8 @@ data consistently and to keep everything organised. Please do stick with this st
 for this module, even if you have a different preferred R project structure!
 
 You will need to create a new folder for the whole module (e.g. `eco_evo_data_science`).
-At the end of the module, the full setup will look like this, although you can choose
-to have more than one script file per practical.
+At the end of the module, the full setup will look like this, although you can choose to
+have more than one script file per practical.
 
 ```text
 eco_evo_data_science
@@ -58,47 +58,50 @@ eco_evo_data_science
 The practical `data` directory contains subfolders with the data needed for each
 practical and can be downloaded as a 1.7 GB zip file from Canvas:
 
-[https://canvas.imperial.ac.uk/courses/10059/files?preview=2960672](https://canvas.imperial.ac.uk/courses/10059/files?preview=2960672)
+<https://canvas.imperial.ac.uk/courses/10059/files?preview=2960672>
 
 :::{admonition} Windows users and Zip files
-
 The File Explorer in Windows can list the contents of zip archive files without actually
 unpacking the archive. This can make it seem like a normal directory until you try and
 load paths from R. You need to actively right click and *extract the files* from the
 archive to use them.
-
 :::
 
-These practicals are designed to teach you how to use the data from the sensors
-and recorders that you put out in the field in October. Some of the sensors will still
-need to be collected and some of the data sets need you to do some processing, so some
-of the practicals will use older example data but you will then be able to apply to the
-field data.
+These practicals are designed to teach you how to use the data from the sensors and
+recorders that you put out in the field in October. Some of the sensors will still need
+to be collected and some of the data sets need you to do some processing, so some of the
+practicals will use older example data but you will then be able to apply to the field
+data.
+
+<!-- panache does not understand definition lists -->
+<!-- panache-ignore-start -->
 
 Acoustics
-: The Song Meters were collected from the field in November and the acoustics recordings
-  have been downloaded for processing. This is a huge dataset and so the practical uses
-  some smaller example datasets to teach the techniques and we provide processed outputs
-  from your field data.
+: The Song Meters were collected from the field in November and the acoustics
+  recordings have been downloaded for processing. This is a huge dataset and so the
+  practical uses some smaller example datasets to teach the techniques and we provide
+  processed outputs from your field data.
 
 Bioinformatics
-: We are using a dataset of eukaryotic 18S RNA sequences recovered from soil samples at
-  the fractal network sites.
+: We are using a dataset of eukaryotic 18S RNA sequences recovered from
+  soil samples at the fractal network sites.
 
 Camera Traps
-: The camera traps were collected from the field in December and the imagery has been
-  uploaded. In the practical, you will be creating a new camera trap dataset from these
-  images and the practical uses an older dataset to demonstrate the modelling
-  techniques.
+: The camera traps were collected from the field in December and the
+  imagery has been uploaded. In the practical, you will be creating a new camera trap
+  dataset from these images and the practical uses an older dataset to demonstrate the
+  modelling techniques.
 
 Microclimate
-: You will be collecting the microclimate recorders from the field at the start of the
-  module and then converting and uploading the datasets. The practical uses similar data
-  from last year to demonstrate the techniques.
+: You will be collecting the microclimate recorders from the field at the
+  start of the module and then converting and uploading the datasets. The practical uses
+  similar data from last year to demonstrate the techniques.
 
 Spatial Methods
-: The spatial methods practical uses a large number of GIS datasets covering the field
-  sites you have used at Silwood Park.
+: The spatial methods practical uses a large number of GIS datasets
+  covering the field sites you have used at Silwood Park.
+
+<!-- panache-ignore-end -->
 
 ## Required R packages
 
@@ -123,14 +126,28 @@ The following packages are used by several of the practicals:
 
 ```r
 # General plotting, data manipulation tools and datetime handling
-pak::pak(c("ggplot2", "patchwork", "dplyr", "tidyr", "lubridate", "hms", "stringr"))
+pak::pak(c(
+  "ggplot2",
+  "patchwork",
+  "dplyr",
+  "tidyr",
+  "lubridate",
+  "hms",
+  "stringr"
+))
 # Community ecology functions
 pak::pak("vegan")
 ```
 
 ### Acoustics methods practicals
 
-You will need to install the following packages:
+The acoustic classifiers practical uses the `birdnetR` package, which requires that you
+have installed Python on your computer. If you do not have Python installed then [follow
+the installation instructions on the Python website](https://www.python.org/downloads/)
+to install it before installing the required R packages. Note that you need to have
+Python 3.11 or higher to run BirdNET.
+
+Once you have Python installed, you will need to install the following R packages:
 
 ```r
 # Core packages for handling WAV files in R, calculating acoustic indices
@@ -221,6 +238,44 @@ pak::pak(c("terra", "sf", "rcartocolor"))
 # Regression tree models for classification
 pak::pak("rpart")
 ```
+
+## Linting and formatting R code
+
+Making sure your code is well-written and readable is a really important part of any
+data science workflow and it is really common for data scientists to use automatic tools
+to help spot common problems and apply consistent formatting. All the code in the
+practical notebooks has been checked using both linting and formatting.
+
+### Linters
+
+Linters spot problems in code including both outright errors - things that make the code
+fail - and bad practice - using a pattern that makes the code harder to read or
+maintain. There are several R linters:
+
+* The [`lintr` package](https://lintr.r-lib.org/): this is an R package that runs
+  linting on R code. It has been around for a very long time and pretty much defines the
+  set of rules used to lint R code, but you don't have to use the R language to lint R
+  code and it is rather slow.
+
+* The [`jarl` R linter](https://jarl.etiennebacher.com/) is a linter for R code written
+  using the Rust programming language. It basically does the same thing as `lintr` but
+  does it much faster and is arguably easier to configure. The practical notebooks are
+  linted using `jarl`.
+
+### Formatters
+
+Code formatters apply a common and consistent code format. This includes things like the
+maximum line length, spacing of elements, quote styles and many other aspects of code
+layout. Note that a formatter *does not change the code* just how it is laid out.
+
+Formatters can feel very intrusive - they will change something to a pattern you do not
+like as much. Modern formatters are often described as "opinionated": they have few
+configuration options and you just have to accept their preferred format. While this can
+be annoying, having a tool apply consistent formatting saves you a lot of bother. This
+is *really* important when collaborating on code, particularly when using GitHub.
+
+* The practical notebooks are formatted with the [`air` R
+  formatter](https://posit-dev.github.io/air/formatter.html).
 
 ## Managing R project libraries
 

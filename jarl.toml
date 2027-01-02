@@ -1,0 +1,2 @@
+[lint.implicit_assignment]
+extend-skipped-functions = ["py_capture_output"]

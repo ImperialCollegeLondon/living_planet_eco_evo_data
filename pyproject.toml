@@ -1,7 +1,7 @@
 [project]
 dependencies = [
   "bio>=1.8.4",
-  "birdnet>=1.1.1",
+  "birdnet==1.8.0",
   "birdnet-analyzer>=2.4.0",
   "box-sdk-gen>=1.17.0",
   "boxsdk>=10",
@@ -36,6 +36,7 @@ package = false
 
 [tool.rumdl]
 # Markdown formatting
+disable = ["MD031"] # conflict with panache within nested codeblocks
 flavor = "myst"
 line-length = 88
 

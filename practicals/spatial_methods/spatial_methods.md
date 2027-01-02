@@ -1,6 +1,6 @@
 ---
 authors:
-- name: David Orme
+  - name: David Orme
 jupytext:
   formats: md:myst
   text_representation:
@@ -38,25 +38,23 @@ There are a lot of other sites that provide information on using R for GIS:
 
 The practical aims to:
 
-* Provide you with some high quality spatial datasets for the Silwood and NHM sites
-  that provide additional information that you can use to develop your hypotheses in
-  your coursework for the module.
+* Provide you with some high quality spatial datasets for the Silwood and NHM sites that
+  provide additional information that you can use to develop your hypotheses in your
+  coursework for the module.
 
 * Run through most of the major GIS techniques that you will need to use to integrate
   raster and vector datasets in order to get to a final dataset addressing your
   hypotheses.
 
-* Provide _simple_ plotting options using the basic R graphics commands. For more
+* Provide *simple* plotting options using the basic R graphics commands. For more
   advanced mapping, see the ["Making maps with R"](https://r.geocompx.org/adv-map)
   chapter in "Geocomputation with R".
 
 ## How to use the practical
 
 :::{admonition} Setup check
-
 Check the [setup instructions](../setup.md): have you installed the data and required
 libraries for this practical.
-
 :::
 
 This practical is self-paced: work through it at your own speed and ask questions as
@@ -74,13 +72,13 @@ assessment, so you will need to:
    again add comments for when you come back to it!
 
 1. The practical contains solutions for all the exercises, but do try and solve them
-  yourself.
+   yourself.
 
 1. At the end of the practical, you should have:
 
-    * A set of GIS data files that allow you to add further environmental context to the
-      outputs of the sensor data exercises.
-    * A complete script that builds up those files from the original source data.
+   * A set of GIS data files that allow you to add further environmental context to the
+     outputs of the sensor data exercises.
+   * A complete script that builds up those files from the original source data.
 
 ## Required packages
 
@@ -88,11 +86,10 @@ We will need to load the following packages:
 
 ```{code-cell} r
 :tags: [remove-stderr]
-
-library(terra)       # core raster GIS package
-library(sf)          # core vector GIS package
+library(terra) # core raster GIS package
+library(sf) # core vector GIS package
 library(rcartocolor) # plotting
-library(rpart)       # classification models
+library(rpart) # classification models
 ```
 
 You will see a whole load of package loading messages about GDAL, GEOS, PROJ which are
@@ -122,8 +119,8 @@ able to use for any UK based GIS whilst you are at the college using your colleg
 credentials. All of these datasets use the the OSGB36 / British National Grid projected
 coordinate system ([`EPSG:27700`](https://epsg.io/27700)), with units in metres.
 
-* Aerial photography: RGB raster data at 25cm resolution with a single 3 x 3 km pane each
-  of the two sites.
+* Aerial photography: RGB raster data at 25cm resolution with a single 3 x 3 km pane
+  each of the two sites.
 * The Ordnance Survey (OS) Terrain 5 digital elevation dataset: raster data at 5m
   resolution with 2 pairs of 5 x 5 km panes for each site.
 * The CEH LandCover Map 2024: a raster land cover classification map with a single 3 x 3
@@ -164,7 +161,11 @@ efn_sites <- read.csv("../data/spatial_methods/Silwood_EFN_sites.csv")
 
 # Convert to an sf object by setting the fields containing coordinate data and
 # the projection of the dataset
-efn_sites <- st_as_sf(efn_sites,  coords=c("longitude","latitude"),  crs="EPSG:4326")
+efn_sites <- st_as_sf(
+  efn_sites,
+  coords = c("longitude", "latitude"),
+  crs = "EPSG:4326"
+)
 ```
 
 We can look at the structure of the new `sf` object:
@@ -248,7 +249,7 @@ See [here for more details](<https://digimap.edina.ac.uk/help/our-maps-and-data/
 ```
 
 These files are `ASC` format files - a very simple text based format that contains the
-cell coordinates but _not_ the projection metadata, so we need to add that information.
+cell coordinates but *not* the projection metadata, so we need to add that information.
 
 ```{code-cell} r
 # Load the DTM data from ASC format files
@@ -295,10 +296,10 @@ silwood_LCM <- rast("../data/spatial_methods/lcm_2024/Silwood_LCM2024.tiff")
 print(silwood_LCM)
 ```
 
-The LCM2024 files contain **two raster bands**. The first band is a numeric code
-giving the land cover category. The second band give the probability of the cell having
-that land cover type, based on the underlying classification. As loaded, these values
-are just numeric, so if we plot the data, we will get two continuous colour legends:
+The LCM2024 files contain **two raster bands**. The first band is a numeric code giving
+the land cover category. The second band give the probability of the cell having that
+land cover type, based on the underlying classification. As loaded, these values are
+just numeric, so if we plot the data, we will get two continuous colour legends:
 
 ```{code-cell} r
 plot(silwood_LCM)
@@ -322,7 +323,8 @@ Now we can now plot a map that has actual category labels:
 plot(silwood_LCM["LandCover"])
 ```
 
-And look at the frequencies of the different categories using the `terra::freq` function:
+And look at the frequencies of the different categories using the `terra::freq`
+function:
 
 ```{code-cell} r
 silwood_LCM_freq <- freq(silwood_LCM["LandCover"])
@@ -339,8 +341,13 @@ par(mar = c(4, 12, 1, 1))
 
 # Plot cell assignment certainties as a function of land cover category
 boxplot(
-  silwood_LCM["Certainty"], silwood_LCM["LandCover"],
-  las = 1, ylab = "", horizontal=TRUE, main="Silwood", xlab="Certainty"
+  silwood_LCM["Certainty"],
+  silwood_LCM["LandCover"],
+  las = 1,
+  ylab = "",
+  horizontal = TRUE,
+  main = "Silwood",
+  xlab = "Certainty"
 )
 ```
 
@@ -362,26 +369,29 @@ VML datasets.
 print(st_layers("../data/spatial_methods/VML/vml-su96ne.gpkg"))
 ```
 
-We can then use the `sf::st_read` function to read specific different layers for
-Silwood Park.
+We can then use the `sf::st_read` function to read specific different layers for Silwood
+Park.
 
 ```{code-cell} r
 :tags: [remove-output]
-
 # Load the two panes of VML road centrelines
 vml_su96nw_roads <- st_read(
-  dsn = "../data/spatial_methods/VML/vml-su96nw.gpkg", layer = "Road_Centreline"
+  dsn = "../data/spatial_methods/VML/vml-su96nw.gpkg",
+  layer = "Road_Centreline"
 )
 vml_su96ne_roads <- st_read(
-  dsn = "../data/spatial_methods/VML/vml-su96ne.gpkg", layer = "Road_Centreline"
+  dsn = "../data/spatial_methods/VML/vml-su96ne.gpkg",
+  layer = "Road_Centreline"
 )
 
 # Same for VML water area
 vml_su96nw_water <- st_read(
-  dsn = "../data/spatial_methods/VML/vml-su96nw.gpkg", layer = "Water_Area"
+  dsn = "../data/spatial_methods/VML/vml-su96nw.gpkg",
+  layer = "Water_Area"
 )
 vml_su96ne_water <- st_read(
-  dsn = "../data/spatial_methods/VML/vml-su96ne.gpkg", layer = "Water_Area"
+  dsn = "../data/spatial_methods/VML/vml-su96ne.gpkg",
+  layer = "Water_Area"
 )
 ```
 
@@ -403,22 +413,23 @@ each band and also to add some extra calculated layers, such as true colour imag
 on this later!).
 
 A single scene of L2A data covers roughly 110 x 110 km and contains about 1 GB of data,
-so has been cropped down to Silwood Park (see [below](#cropping-rasters)). The
-code below loads the four 10m resolution bands into a single raster by
-providing a vector of file names to the `terra::rast` function. It also rescales the
-data: remote sensing data is often stored as integer data to save file space and needs
-converting to actual values, in this case by dividing by 10000.
+so has been cropped down to Silwood Park (see [below](#cropping-rasters)). The code
+below loads the four 10m resolution bands into a single raster by providing a vector of
+file names to the `terra::rast` function. It also rescales the data: remote sensing data
+is often stored as integer data to save file space and needs converting to actual
+values, in this case by dividing by 10000.
 
 ```{code-cell} r
 # Load the four 10m resolution Sentinel 2 bands for Silwood and rescale from integer
 s2_silwood_10m <- rast(
-    c(
-        "../data/spatial_methods/sentinel_2/R10m/T30UXC_20250711T110651_B02_10m.tiff",
-        "../data/spatial_methods/sentinel_2/R10m/T30UXC_20250711T110651_B03_10m.tiff",
-        "../data/spatial_methods/sentinel_2/R10m/T30UXC_20250711T110651_B04_10m.tiff",
-        "../data/spatial_methods/sentinel_2/R10m/T30UXC_20250711T110651_B08_10m.tiff"
-    ),
-)  / 10000
+  c(
+    "../data/spatial_methods/sentinel_2/R10m/T30UXC_20250711T110651_B02_10m.tiff",
+    "../data/spatial_methods/sentinel_2/R10m/T30UXC_20250711T110651_B03_10m.tiff",
+    "../data/spatial_methods/sentinel_2/R10m/T30UXC_20250711T110651_B04_10m.tiff",
+    "../data/spatial_methods/sentinel_2/R10m/T30UXC_20250711T110651_B08_10m.tiff"
+  )
+) /
+  10000
 
 # Name the bands
 names(s2_silwood_10m) <- c("B", "G", "R", "NIR")
@@ -428,7 +439,6 @@ print(s2_silwood_10m)
 ```
 
 ```{admonition} Exercise
-
 The Sentinel 2 dataset directory also includes the band data sampled at 20m and 60m
 resolution. The 60m bands are largely aimed at detecting water vapour and clouds, but
 the 20 metre bands include red edge (`RE`), narrow near infrared (`NNIR`) and short wave
@@ -436,8 +446,8 @@ infrared (`SWIR`) data that can be useful. Use the code above as a template to g
 a raster containing Bands 5, 6, 7, 8A, 11 and 12 from the 20 meter data. Note that the
 20m directory also contains downsampled data from the 10 metre bands.
 
-The resulting objects should be called `s2_silwood_20m` and the bands
-should be named `RE5`, `RE6`, `RE7`, `NNIR`, `SWIR1` and `SWIR2`.
+The resulting objects should be called `s2_silwood_20m` and the bands should be named
+`RE5`, `RE6`, `RE7`, `NNIR`, `SWIR1` and `SWIR2`.
 ```
 
 :::{tip} Show solution
@@ -446,20 +456,20 @@ should be named `RE5`, `RE6`, `RE7`, `NNIR`, `SWIR1` and `SWIR2`.
 ```{code-cell} r
 # Load the six 20m resolution Sentinel 2 bands for Silwood
 s2_silwood_20m <- rast(
-    c(
-        "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B05_20m.tiff",
-        "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B06_20m.tiff",
-        "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B07_20m.tiff",
-        "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B8A_20m.tiff",
-        "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B11_20m.tiff",
-        "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B12_20m.tiff"
-    ),
-) / 10000
+  c(
+    "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B05_20m.tiff",
+    "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B06_20m.tiff",
+    "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B07_20m.tiff",
+    "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B8A_20m.tiff",
+    "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B11_20m.tiff",
+    "../data/spatial_methods/sentinel_2/R20m/T30UXC_20250711T110651_B12_20m.tiff"
+  )
+) /
+  10000
 
 # Name the bands
 names(s2_silwood_20m) <- c("RE5", "RE6", "RE7", "NNIR", "SWIR1", "SWIR2")
 ```
-
 :::
 
 ### Silmas walk/run route
@@ -480,15 +490,15 @@ points along along that route. We will load the `tracks` layer:
 
 ```{code-cell} r
 silmas_route <- st_read(
-  dsn="../data/spatial_methods/Silmas_Fun_Run.gpx", layer="tracks"
+  dsn = "../data/spatial_methods/Silmas_Fun_Run.gpx",
+  layer = "tracks"
 )
 ```
 
 ## Plotting GIS data
 
 ```{hint}
-These are very basic plotting tips for GIS data, but are all we need for this
-practical.
+These are very basic plotting tips for GIS data, but are all we need for this practical.
 ```
 
 ### Plotting vector data
@@ -504,7 +514,7 @@ If you want to plot just one of those attributes, then you can use `[]` subsets 
 so, and R will generate a key for it.
 
 ```{code-cell} r
-plot(nest_boxes['SPlocation'], key.pos=4)
+plot(nest_boxes['SPlocation'], key.pos = 4)
 ```
 
 If you just want to plot the features geometry, then you can use `sf::st_geometry`. You
@@ -522,9 +532,14 @@ plot_extent <- st_union(
 )
 
 # Plot the nest box points and overplot the Silmas route and fractal sampling
-plot(st_geometry(nest_boxes), col="forestgreen", extent=plot_extent, axes=TRUE)
-plot(st_geometry(silmas_route), col="blue", add=TRUE)
-plot(st_geometry(efn_sites), col="red", pch=3, add=TRUE)
+plot(
+  st_geometry(nest_boxes),
+  col = "forestgreen",
+  extent = plot_extent,
+  axes = TRUE
+)
+plot(st_geometry(silmas_route), col = "blue", add = TRUE)
+plot(st_geometry(efn_sites), col = "red", pch = 3, add = TRUE)
 ```
 
 ### Plotting raster data
@@ -534,7 +549,7 @@ If you plot a raster object, it will plot each band separately:
 ```{code-cell} r
 # Plot the 3 bands of the silwood aerial image
 names(silwood_aerial) <- c("Red", "Green", "Blue")
-plot(silwood_aerial, nc=3)
+plot(silwood_aerial, nc = 3)
 ```
 
 If you instead want to combine image bands to create a three colour image, then the
@@ -553,7 +568,7 @@ scale of the values across the bands.
 
 ```{code-cell} r
 # Plot the Sentinel data, setting the bands and scale
-plotRGB(s2_silwood_10m, r=3, g=2, b=1, scale=0.80)
+plotRGB(s2_silwood_10m, r = 3, g = 2, b = 1, scale = 0.80)
 ```
 
 In fact, the L2A Sentinel 2 product provides a True Colour Image (TCI) that orders and
@@ -577,7 +592,7 @@ urban areas and bare ground (tan or grey).
 
 ```{code-cell} r
 # Plot the Sentinel data, setting the bands and scale
-plotRGB(s2_silwood_10m, r=4, g=3, b=2, scale=0.8)
+plotRGB(s2_silwood_10m, r = 4, g = 3, b = 2, scale = 0.8)
 ```
 
 ## Reprojecting spatial data
@@ -608,9 +623,9 @@ to another.
 
 ```{code-cell} r
 # Convert the WGS84 vector datasets to BNG
-efn_sites <- st_transform(efn_sites, crs="EPSG:27700")
-nest_boxes <- st_transform(nest_boxes, crs="EPSG:27700")
-silmas_route <- st_transform(silmas_route, crs="EPSG:27700")
+efn_sites <- st_transform(efn_sites, crs = "EPSG:27700")
+nest_boxes <- st_transform(nest_boxes, crs = "EPSG:27700")
+silmas_route <- st_transform(silmas_route, crs = "EPSG:27700")
 
 # Show the new extent
 ext(efn_sites)
@@ -630,9 +645,9 @@ We can show the issue by showing how two raster grids compare:
 * A very similar 200m grid taken from the extent of the Sentinel 2 data in the UTM30N
   projection for the same site and then reprojected into the BNG (grey cells)
 
-Note that we _cannot_ show this using raster data - this is kind of the point, raster
+Note that we *cannot* show this using raster data - this is kind of the point, raster
 data is constrained to appearing as regular pixels on one coordinate system. What we can
-do is make _vector representations_ of two raster grids and then project one grid into
+do is make *vector representations* of two raster grids and then project one grid into
 the other coordinate system to show where the pixels would be.
 
 The code to do this is a bit tangential to the practical, but do have a look if you are
@@ -640,7 +655,6 @@ interested!
 
 ```{code-cell} r
 :tags: [hide-input]
-
 # Create a BNG raster at 200m resolution for the study site
 grid_BNG <- rast(ext(silwood_aerial), res = 200, crs = "EPSG:27700")
 # Convert to an sf polygon dataset of grid cells
@@ -653,8 +667,8 @@ grid_UTM30N <- st_as_sf(as.polygons(grid_UTM30N))
 grid_UTM30N_in_BNG <- st_transform(grid_UTM30N, "EPSG:27700")
 
 # Plot the two sets of grid cells over each other
-plot(st_geometry(grid_UTM30N_in_BNG), reset=FALSE, border="grey")
-plot(st_geometry(grid_BNG), border='red', add=TRUE)
+plot(st_geometry(grid_UTM30N_in_BNG), reset = FALSE, border = "grey")
+plot(st_geometry(grid_BNG), border = 'red', add = TRUE)
 
 # Add coordinates on the axes
 axis(1)
@@ -688,15 +702,13 @@ simply use the Land Cover map datasets, which are also have a 10m resolution and
 been cropped to the study area.
 
 ```{code-cell} r
-s2_silwood_10m <- project(s2_silwood_10m, silwood_LCM, method="cubic")
+s2_silwood_10m <- project(s2_silwood_10m, silwood_LCM, method = "cubic")
 ```
 
 ```{admonition} Exercise
-
-Repeat this reprojection for the 20 metre resolution Sentinel 2 dataset that you
-created earlier (`s2_silwood_20m`). We do not have an existing BNG raster dataset at
-this resolution, so you will need to create a new empty one to use as a template.
-
+Repeat this reprojection for the 20 metre resolution Sentinel 2 dataset that you created
+earlier (`s2_silwood_20m`). We do not have an existing BNG raster dataset at this
+resolution, so you will need to create a new empty one to use as a template.
 ```
 
 :::{tip} Show solution
@@ -704,12 +716,15 @@ this resolution, so you will need to create a new empty one to use as a template
 
 ```{code-cell} r
 # Make 20 metre resolution template
-silwood_template_20m <- rast(ext(silwood_aerial), res=20, crs="EPSG:27700")
+silwood_template_20m <- rast(ext(silwood_aerial), res = 20, crs = "EPSG:27700")
 
 # Reproject S2 20m bands into BNG
-s2_silwood_20m <- project(s2_silwood_20m, silwood_template_20m, method="cubic")
+s2_silwood_20m <- project(
+  s2_silwood_20m,
+  silwood_template_20m,
+  method = "cubic"
+)
 ```
-
 :::
 
 ## Manipulating raster data
@@ -743,7 +758,7 @@ assign new cell values; the alternative `method=near` would simply duplicate the
 from the nearest coarser resolution cell into each of the smaller cells.
 
 ```{code-cell} r
-s2_silwood_20m_at_10m <- disagg(s2_silwood_20m, fact=2, method="bilinear")
+s2_silwood_20m_at_10m <- disagg(s2_silwood_20m, fact = 2, method = "bilinear")
 ```
 
 We can use the `terra::res` function to show the resolutions of the two versions.
@@ -766,14 +781,14 @@ using only the `terra::project` function. See if you can generate
 
 ```{code-cell} r
 :tags: [skip-execution]
-
 # It is actually very easy - we can just use the existing 10m CEH Land Cover Map
 # datasets as the resampling template.
 s2_silwood_20m_direct_to_10m <- project(
-  s2_silwood_20m, silwood_LCM, method="cubic"
+  s2_silwood_20m,
+  silwood_LCM,
+  method = "cubic"
 )
 ```
-
 :::
 
 ### Mosaicing rasters
@@ -786,34 +801,40 @@ the Terrain 5 panes for both sites, which is why we needed to load two panes.
 
 ```{code-cell} r
 :tags: [remove-input]
-
-options(repr.plot.height=4)
+options(repr.plot.height = 4)
 
 # Calculate the union of the extents of the two rasters
-silwood_dtm_extent <- union(ext(silwood_dtm_SU96NE), ext(silwood_dtm_SU96NW ))
+silwood_dtm_extent <- union(ext(silwood_dtm_SU96NE), ext(silwood_dtm_SU96NW))
 
 # Plot the extent of the first raster, but using the extent of both datasets
-plot(ext(silwood_dtm_SU96NE), border="blue", ext=silwood_dtm_extent, main="Silwood")
+plot(
+  ext(silwood_dtm_SU96NE),
+  border = "blue",
+  ext = silwood_dtm_extent,
+  main = "Silwood"
+)
 
 # Get the middle coordinates of the raster and add a label. The `xFromCol` and
 # `yFromRow` functions extract the X and Y coordinates of cell centres from the
 # raster and `mean` then gives the centre of the raster image.
 text(
-  x=mean(xFromCol(silwood_dtm_SU96NE)),
-  y=mean(yFromRow(silwood_dtm_SU96NE)),
-  labels="SU96NE", col="blue"
+  x = mean(xFromCol(silwood_dtm_SU96NE)),
+  y = mean(yFromRow(silwood_dtm_SU96NE)),
+  labels = "SU96NE",
+  col = "blue"
 )
 
 # Use `add=TRUE` to add the extent of the second raster and add the label
-plot(ext(silwood_dtm_SU96NW), border="red", add=TRUE)
+plot(ext(silwood_dtm_SU96NW), border = "red", add = TRUE)
 text(
-  x=mean(xFromCol(silwood_dtm_SU96NW)),
-  y=mean(yFromRow(silwood_dtm_SU96NW)),
-  labels="SU96NW", col="red"
+  x = mean(xFromCol(silwood_dtm_SU96NW)),
+  y = mean(yFromRow(silwood_dtm_SU96NW)),
+  labels = "SU96NW",
+  col = "red"
 )
 
 # Finally add the extent of the other raster datasets
-plot(ext(silwood_aerial), border="black", add=TRUE)
+plot(ext(silwood_aerial), border = "black", add = TRUE)
 ```
 
 :::{note} Show source code for plot
@@ -829,38 +850,43 @@ You do not need to know these details for the practical, but this might be somet
 come back to and look at.
 
 ```{code-block} r
+options(repr.plot.height = 4)
 
-options(repr.plot.height=4)
-
-par(mfrow=c(1,2))
+par(mfrow = c(1, 2))
 
 # Calculate the union of the extents of the two rasters
-silwood_dtm_extent <- union(ext(silwood_dtm_SU96NE), ext(silwood_dtm_SU96NW ))
+silwood_dtm_extent <- union(ext(silwood_dtm_SU96NE), ext(silwood_dtm_SU96NW))
 
 # Plot the extent of the first raster, but using the extent of both datasets
-plot(ext(silwood_dtm_SU96NE), border="blue", ext=silwood_dtm_extent, main="Silwood")
+plot(
+  ext(silwood_dtm_SU96NE),
+  border = "blue",
+  ext = silwood_dtm_extent,
+  main = "Silwood"
+)
 
 # Get the middle coordinates of the raster and add a label. The `xFromCol` and
 # `yFromRow` functions extract the X and Y coordinates of cell centres from the
 # raster and `mean` then gives the centre of the raster image.
 text(
-  x=mean(xFromCol(silwood_dtm_SU96NE)),
-  y=mean(yFromRow(silwood_dtm_SU96NE)),
-  labels="SU96NE", col="blue"
+  x = mean(xFromCol(silwood_dtm_SU96NE)),
+  y = mean(yFromRow(silwood_dtm_SU96NE)),
+  labels = "SU96NE",
+  col = "blue"
 )
 
 # Use `add=TRUE` to add the extent of the second raster and add the label
-plot(ext(silwood_dtm_SU96NW), border="red", add=TRUE)
+plot(ext(silwood_dtm_SU96NW), border = "red", add = TRUE)
 text(
-  x=mean(xFromCol(silwood_dtm_SU96NW)),
-  y=mean(yFromRow(silwood_dtm_SU96NW)),
-  labels="SU96NW", col="red"
+  x = mean(xFromCol(silwood_dtm_SU96NW)),
+  y = mean(yFromRow(silwood_dtm_SU96NW)),
+  labels = "SU96NW",
+  col = "red"
 )
 
 # Finally add the extent of the other raster datasets
-plot(ext(silwood_aerial), border="black", add=TRUE)
+plot(ext(silwood_aerial), border = "black", add = TRUE)
 ```
-
 :::
 
 We use the `terra::mosaic` function to combine these two panes into a single dataset.
@@ -928,8 +954,8 @@ smaller spatial extent.
 
 ### Merging vector data
 
-Vector data is easier to merge in some ways: because the coordinates are recorded
-as sets of point forming features, you don't have to worry about cell alignment or
+Vector data is easier to merge in some ways: because the coordinates are recorded as
+sets of point forming features, you don't have to worry about cell alignment or
 resolution. However, to merge a set of spatial features:
 
 * The two datasets have to have the same attributes: the data associated with each
@@ -955,15 +981,25 @@ datasets to include features that fall outside the strict pane boundaries.
 
 ```{code-cell} r
 # Merged data
-plot(st_as_sfc(st_bbox(silwood_VML_roads)), border='grey', lwd=4)
+plot(st_as_sfc(st_bbox(silwood_VML_roads)), border = 'grey', lwd = 4)
 
 # SU96NW panes of vector (solid) and raster (dashed) data
-plot(st_as_sfc(st_bbox(vml_su96nw_roads)), border='blue', add=TRUE)
-plot(st_as_sfc(st_bbox(silwood_dtm_SU96NW)), border='blue', add=TRUE, lty=2)
+plot(st_as_sfc(st_bbox(vml_su96nw_roads)), border = 'blue', add = TRUE)
+plot(
+  st_as_sfc(st_bbox(silwood_dtm_SU96NW)),
+  border = 'blue',
+  add = TRUE,
+  lty = 2
+)
 
 # SU96NE panes of vector (solid) and raster (dashed) data
-plot(st_as_sfc(st_bbox(vml_su96ne_roads)), border='red', add=TRUE)
-plot(st_as_sfc(st_bbox(silwood_dtm_SU96NE)), border='red', add=TRUE, lty=2)
+plot(st_as_sfc(st_bbox(vml_su96ne_roads)), border = 'red', add = TRUE)
+plot(
+  st_as_sfc(st_bbox(silwood_dtm_SU96NE)),
+  border = 'red',
+  add = TRUE,
+  lty = 2
+)
 ```
 
 ### Cropping vector data
@@ -983,9 +1019,14 @@ the digital elevations maps, again using `sf::st_geometry` to just show the geom
 of the vector features.
 
 ```{code-cell} r
-plot(silwood_dtm, col=grey.colors(20), main="Silwood")
-plot(st_geometry(silwood_VML_roads), col="firebrick", add = TRUE)
-plot(st_geometry(silwood_VML_water), col="cornflowerblue", border=NA, add = TRUE)
+plot(silwood_dtm, col = grey.colors(20), main = "Silwood")
+plot(st_geometry(silwood_VML_roads), col = "firebrick", add = TRUE)
+plot(
+  st_geometry(silwood_VML_water),
+  col = "cornflowerblue",
+  border = NA,
+  add = TRUE
+)
 ```
 
 <!--
@@ -1014,9 +1055,7 @@ simple vegetation indices.
 
 The normalised difference vegetation index (NDVI) is defined as:
 
-$$
-NDVI = \frac{\text{NIR} - \text{RED}}{\text{NIR} + \text{RED}}
-$$
+$$ NDVI = \frac{\text{NIR} - \text{RED}}{\text{NIR} + \text{RED}} $$
 
 where NIR is band data for the near infrared and RED is band data in the red spectrum,
 which are Sentinel 2 bands B8 and B4. The index returns values from -1 (water) through 0
@@ -1025,12 +1064,10 @@ more details](https://custom-scripts.sentinel-hub.com/sentinel-2/ndvi/).
 
 ```{code-cell} r
 # Calculate the NDVI index
-ndvi_silwood <- (
-  s2_silwood_10m[["NIR"]] - s2_silwood_10m[["R"]]) /
-  (s2_silwood_10m[["NIR"]] + s2_silwood_10m[["R"]]
-)
+ndvi_silwood <- (s2_silwood_10m[["NIR"]] - s2_silwood_10m[["R"]]) /
+  (s2_silwood_10m[["NIR"]] + s2_silwood_10m[["R"]])
 # Rename the single band
-names(ndvi_silwood)  <- "NDVI"
+names(ndvi_silwood) <- "NDVI"
 
 # Plot the NDVI index data
 plot(ndvi_silwood)
@@ -1040,20 +1077,19 @@ plot(ndvi_silwood)
 
 The enhanced vegetation index (EVI) is very similar but includes scaling factors and
 uses the Blue band (Sentinel B2) to improve how well the index captures vegetation. The
-scale again extends from -1 to 1. See [the Sentinel-Hub EVI script page for
-more details](https://custom-scripts.sentinel-hub.com/sentinel-2/evi/).
+scale again extends from -1 to 1. See [the Sentinel-Hub EVI script page for more
+details](https://custom-scripts.sentinel-hub.com/sentinel-2/evi/).
 
-$$
-EVI = 2.5 \cdot \left( \frac{\text{NIR} - \text{RED}}
-  {\text{NIR} + 6 \cdot \text{RED} - 7.5 \cdot \text{BLUE} + 1} \right)
-$$
+$$ EVI = 2.5 \cdot \left( \frac{\text{NIR} - \text{RED}} {\text{NIR} + 6 \cdot
+\text{RED} - 7.5 \cdot \text{BLUE} + 1} \right) $$
 
 ```{code-cell} r
 evi_silwood <- 2.5 *
   (s2_silwood_10m[["NIR"]] - s2_silwood_10m[["R"]]) /
   (s2_silwood_10m[["NIR"]] +
     6 * s2_silwood_10m[["R"]] -
-    7.5 * s2_silwood_10m[["B"]] + 1)
+    7.5 * s2_silwood_10m[["B"]] +
+    1)
 
 # Rename the single band
 names(evi_silwood) <- "EVI"
@@ -1095,7 +1131,7 @@ head(efn_sites)
 
 You might also want to know what the values under a line feature are: either because you
 want a distribution of those values, or possible because you want a sequence of values
-_along_ the feature. These two things are different - we'll look at them using the
+*along* the feature. These two things are different - we'll look at them using the
 Silmas walk/run route.
 
 If we just use extract with the line features, then `terra::extract` returns the values
@@ -1105,19 +1141,23 @@ selected by **rasterising** the route.
 
 ```{code-cell} r
 # Extract the heights under the Silmas route
-silmas_heights <- extract(silwood_dtm, silmas_route, xy=TRUE)
+silmas_heights <- extract(silwood_dtm, silmas_route, xy = TRUE)
 
-par(mfrow=c(1,2))
+par(mfrow = c(1, 2))
 # Convert the Silmas route into a raster to show the sampled cells
 silmas_route_raster <- rasterize(silmas_route, silwood_dtm)
-plot(silwood_dtm, col=grey.colors(20))
-plot(silmas_route_raster, col="red", add=TRUE, legend=FALSE)
+plot(silwood_dtm, col = grey.colors(20))
+plot(silmas_route_raster, col = "red", add = TRUE, legend = FALSE)
 
 # Show the height distribution of all the cells that the route crosses
-hist(silmas_heights$Elevation, xlab = "Elevation of Silmas route cells (m)", main="")
+hist(
+  silmas_heights$Elevation,
+  xlab = "Elevation of Silmas route cells (m)",
+  main = ""
+)
 ```
 
-If you want to get a _sequence of values along a linear feature_ then you need to
+If you want to get a *sequence of values along a linear feature* then you need to
 extract the values in order. To do this, you need to convert the linear feature to
 points by **casting** it to the simpler feature type. This gives us a warning that
 basically just says that it is assigning the attributes for the whole linear feature to
@@ -1140,10 +1180,10 @@ silmas_heights <- extract(silwood_dtm, silmas_points)
 coords <- as.data.frame(st_coordinates(silmas_points))
 coords$distance <- c(0, sqrt(diff(coords$X)**2 + diff(coords$Y)**2))
 coords$total_distance <- cumsum(coords$distance)
-coords$height <-silmas_heights$Elevation
+coords$height <- silmas_heights$Elevation
 
 # Plot the height profile of the Silmas walk
-plot(height~ total_distance, data=coords, type="l")
+plot(height ~ total_distance, data = coords, type = "l")
 ```
 
 ### Polygon features
@@ -1159,13 +1199,13 @@ efn_sites_25 <- st_buffer(efn_sites, 25)
 
 # Plot the resulting buffers over the elevation data
 efn_extent <- ext(efn_sites_25)
-plot(silwood_dtm, ext=efn_extent)
-plot(st_geometry(efn_sites), pch=4, add=TRUE)
-plot(st_geometry(efn_sites_25), add=TRUE)
+plot(silwood_dtm, ext = efn_extent)
+plot(st_geometry(efn_sites), pch = 4, add = TRUE)
+plot(st_geometry(efn_sites_25), add = TRUE)
 ```
 
 You can use `sf::st_buffer` with any features to get polygons extending out from the
-feature, and you can in fact use negative distances to get polygons _within_ existing
+feature, and you can in fact use negative distances to get polygons *within* existing
 polygons. We can then use the polygon features with `terra::extract` to get a data frame
 of the values from the digital elevation map associated with each EFN site location.
 
@@ -1178,12 +1218,12 @@ silwood_efn_heights <- extract(silwood_dtm, efn_sites_25)
 table(silwood_efn_heights$ID)
 ```
 
-Note that the `extract` function labels the extract variables using the _row index_ of
+Note that the `extract` function labels the extract variables using the *row index* of
 the features in the vector inputs. We will come back to this below.
 
 ```{code-cell} r
 # Height variation between sensors
-boxplot(Elevation ~ ID, data= silwood_efn_heights)
+boxplot(Elevation ~ ID, data = silwood_efn_heights)
 ```
 
 We can use this data to look at adding new data into vector datasets: we can then export
@@ -1191,24 +1231,30 @@ a GIS dataset with mean and variance in elevation within 25 metres of each EFN s
 
 ```{code-cell} r
 # First calculate mean and variance by site
-efn_mean_height <- with(silwood_efn_heights, aggregate(Elevation ~ ID, FUN="mean"))
+efn_mean_height <- with(
+  silwood_efn_heights,
+  aggregate(Elevation ~ ID, FUN = "mean")
+)
 names(efn_mean_height) <- c("ID", "mean_25m_elevation")
 
-efn_var_height <- with(silwood_efn_heights, aggregate(Elevation ~ ID, FUN="var"))
+efn_var_height <- with(
+  silwood_efn_heights,
+  aggregate(Elevation ~ ID, FUN = "var")
+)
 names(efn_var_height) <- c("ID", "var_25m_elevation")
 
 # Combine into a single data frame, merging by the common ID column
 efn_elevation_data <- merge(efn_mean_height, efn_var_height)
 ```
 
-Now we _could_ just assume that the row ID values in the summary being in the same order
+Now we *could* just assume that the row ID values in the summary being in the same order
 as the GIS features in the buffered `sf` data, and use `cbind` to add new attributes:
 
 ```{code-cell} r
 head(cbind(efn_sites, efn_elevation_data))
 ```
 
-That might even be correct. In general, though, it is _much safer_ to set up explicit
+That might even be correct. In general, though, it is *much safer* to set up explicit
 labels and then use `merge` to ensure that two data frames are aligned by those labels:
 
 ```{code-cell} r
@@ -1230,7 +1276,11 @@ efn_sites_LCM <- extract(silwood_LCM, efn_sites_25)
 efn_sites_LCM$name <- efn_sites_25$name[efn_sites_LCM$ID]
 
 # Land cover class counts within 25m of each sensor.
-efn_table <- xtabs(~  LandCover + name, data= efn_sites_LCM, drop.unused.levels=TRUE)
+efn_table <- xtabs(
+  ~ LandCover + name,
+  data = efn_sites_LCM,
+  drop.unused.levels = TRUE
+)
 print(efn_table)
 ```
 
@@ -1244,17 +1294,16 @@ in one habitat and others span several classes.
 # row index of the column maximum. For some reason, R only provides a function
 # to find the column index of row maximum values, but we can use the transform
 # function t() to rotate the matrix first.
-class_max_index <- max.col(t(efn_table), ties='random')
+class_max_index <- max.col(t(efn_table), ties = 'random')
 
 site_habitats <- data.frame(
   name = colnames(efn_table),
-  habitat=rownames(efn_table)[class_max_index]
+  habitat = rownames(efn_table)[class_max_index]
 )
 head(site_habitats)
 ```
 
 ```{admonition} Side note
-
 As a side note, the standard way this works is to use the `terra::rasterize` function to
 find all of the raster cells where the cell centre falls within a polygon feature, but
 you can optionally choose to also include any cells that the cell boundary touches,
@@ -1264,52 +1313,85 @@ site.
 
 ```{code-cell} r
 :tags: [hide-input]
-
 # Create an extent around a single site
-site_111 <- efn_sites_25[1,]
+site_111 <- efn_sites_25[1, ]
 zoom_to_site_one <- ext(site_111)
 
 # Rasterize using the two methods
 cell_touches_false <- rasterize(site_111, silwood_dtm)
-cell_touches_true <- rasterize(site_111, silwood_dtm, touches=TRUE)
+cell_touches_true <- rasterize(site_111, silwood_dtm, touches = TRUE)
 
 # Plot side by side as DTM overplotted with rasterized polygon and polygon border
-par(mfrow=c(1,2))
+par(mfrow = c(1, 2))
 
 plot(
-  silwood_dtm, ext=zoom_to_site_one, legend=FALSE,
-  col=gray.colors(20), main="touches=FALSE"
+  silwood_dtm,
+  ext = zoom_to_site_one,
+  legend = FALSE,
+  col = gray.colors(20),
+  main = "touches=FALSE"
 )
-plot(cell_touches_false, add=TRUE, legend=FALSE, col="firebrick")
-plot(st_geometry(site_111), col=NA, add=TRUE)
+plot(cell_touches_false, add = TRUE, legend = FALSE, col = "firebrick")
+plot(st_geometry(site_111), col = NA, add = TRUE)
 
 plot(
-  silwood_dtm, ext=zoom_to_site_one, legend=FALSE,
-  col=gray.colors(20), main="touches=TRUE"
+  silwood_dtm,
+  ext = zoom_to_site_one,
+  legend = FALSE,
+  col = gray.colors(20),
+  main = "touches=TRUE"
 )
-plot(cell_touches_true, add=TRUE, legend=FALSE, col="firebrick")
-plot(st_geometry(site_111), col=NA, add=TRUE)
+plot(cell_touches_true, add = TRUE, legend = FALSE, col = "firebrick")
+plot(st_geometry(site_111), col = NA, add = TRUE)
 ```
 
-### Zonal statistics
+### Merging rasters and zonal statistics
 
 You can also sample from a raster dataset using another raster dataset. In practice,
 this is what is happening when you extract data from a vector feature - the different
 features get converted into raster layers in order to identify which cells to extract.
-But if you already have a categorical raster, you can simply use the `terra::zonal`
-function to extract the values under each raster cateogory.
+
+There are two useful approaches here. First, if you want to look at the distribution of
+values from one raster with values in another then - as long as the two rasters have the
+same projection and resolution - you can combine them into a single raster with multiple
+layers:
 
 ```{code-cell} r
-# Extract the EVI values for each LCM raster cell
-evi_by_LCM <- zonal(evi_silwood, silwood_LCM, wide=FALSE)
-head(evi_by_LCM)
+# Combine the Land Cover and EVI data
+LCM_with_EVI <- c(silwood_LCM["LandCover"], evi_silwood)
+LCM_with_EVI
+```
+
+We can then convert that raster into a data frame containing the cell-by-cell data for
+the two layers:
+
+```{code-cell} r
+# Get a dataframe of LCM and EVI values, dropping the unused
+# land cover classifications
+LCM_EVI_df <- droplevels(values(LCM_with_EVI, dataframe = TRUE))
 ```
 
 We can then visualise the range of EVI values by land cover class:
 
 ```{code-cell} r
-par(mar = c(4,12,1,1))
-plot(value ~ as.factor(LandCover), data=evi_by_LCM, horizontal=TRUE, las=1, xlab="", lab="EVI")
+par(mar = c(4, 12, 1, 1))
+plot(
+  EVI ~ LandCover,
+  data = LCM_EVI_df,
+  horizontal = TRUE,
+  las = 1,
+  xlab = "",
+  lab = "EVI"
+)
+```
+
+If you only want a summary statistic for the values of one raster within the classes of
+another categorical raster, use the `terra::zonal` function to extract so-called 'zonal
+statistics' for each raster category.
+
+```{code-cell} r
+# Extract the median EVI values for each LCM class
+zonal(evi_silwood, silwood_LCM[["LandCover"]], fun = "median")
 ```
 
 ## Image classification
@@ -1317,7 +1399,7 @@ plot(value ~ as.factor(LandCover), data=evi_by_LCM, horizontal=TRUE, las=1, xlab
 We already have the CEH Land Cover map, but we may be able to get a better local model
 of land cover by classifying the Sentinel 2 data. Image classification is the process of
 taking spectral data from an image and identifying particular spectral signatures
-(combinations of values in the different bands) with a land cover category. You _can_
+(combinations of values in the different bands) with a land cover category. You *can*
 classify simple RGB images, but it is often better to use data with more spectral bands:
 as we saw with the false colour infrared image, some bands are great at picking out
 particular features.
@@ -1345,12 +1427,16 @@ head(values)
 # Now we can run the clustering
 n_cats <- 6
 s2_kmeans <- kmeans(
-  values, centers=n_cats, iter.max = 500, nstart = 5, algorithm="Lloyd"
+  values,
+  centers = n_cats,
+  iter.max = 500,
+  nstart = 5,
+  algorithm = "Lloyd"
 )
 
 # We can now take the cluster attribute from the output and put those values
 # back into a 10m resolution raster
-s2_kmeans_map <- rast(s2_silwood_10m, nlyr=1)
+s2_kmeans_map <- rast(s2_silwood_10m, nlyr = 1)
 values(s2_kmeans_map) <- s2_kmeans$cluster
 ```
 
@@ -1358,10 +1444,10 @@ Now that we have the map, we can add labels and category names, as we did above 
 CEH dataset.
 
 ```{code-cell} r
-labels <- data.frame(ID=1:n_cats, category=paste0("Category_", 1:n_cats))
+labels <- data.frame(ID = 1:n_cats, category = paste0("Category_", 1:n_cats))
 #colours <- data.frame(ID=1:n_cats, colours=hcl.colors(n_cats, "Dark 2"))
 
-colours <- data.frame(ID=1:n_cats, colours=carto_pal(n_cats, "Safe"))
+colours <- data.frame(ID = 1:n_cats, colours = carto_pal(n_cats, "Safe"))
 
 levels(s2_kmeans_map) <- labels
 coltab(s2_kmeans_map) <- colours
@@ -1393,14 +1479,18 @@ for each class, giving a distribution of signatures associated with each class.
 ```{code-cell} r
 # Load the classification data and convert it to an SF point dataset
 training_sites <- read.csv("../data/spatial_methods/S2_classification_data.csv")
-training_sites <- st_as_sf(training_sites, coords=c("x","y"), crs="EPSG:27700")
+training_sites <- st_as_sf(
+  training_sites,
+  coords = c("x", "y"),
+  crs = "EPSG:27700"
+)
 
 # Plot the data over the top of an aerial image. This is a bit of a hack
 # as it plots the vector data first to get the legend, then plots the aerial
 # photo over the top and then the training sites _again_.
-plot(training_sites, reset=FALSE)
-plotRGB(silwood_aerial, add=TRUE)
-plot(training_sites, add=TRUE)
+plot(training_sites, reset = FALSE)
+plotRGB(silwood_aerial, add = TRUE)
+plot(training_sites, add = TRUE)
 
 # Show a table of the number of training sites for each category.
 table(training_sites$category)
@@ -1412,7 +1502,7 @@ training dataset to use in classification.
 ```{code-cell} r
 # Extract a data frame of band values at each training site and add the
 # category field to the dataset.
-training_spectra <- extract(s2_silwood_10m, training_sites, ID=FALSE)
+training_spectra <- extract(s2_silwood_10m, training_sites, ID = FALSE)
 training_spectra$category <- training_sites$category
 ```
 
@@ -1424,24 +1514,26 @@ training data that can then be used to classify the whole image.
 ```{code-cell} r
 # Fit a regression tree of the land cover category as a function of the bands
 s2_class_model <- rpart(
-  category ~  B + G + R + NIR + RE5 + RE6 + RE7 + NNIR + SWIR1 + SWIR2,
-  data = training_spectra, method = 'class', minsplit = 5
+  category ~ B + G + R + NIR + RE5 + RE6 + RE7 + NNIR + SWIR1 + SWIR2,
+  data = training_spectra,
+  method = 'class',
+  minsplit = 5
 )
 
 # Show the regression tree.
 print(s2_class_model)
 ```
 
-The model can then be used to predict values for all of the pixels. The resulting
-raster has one layer for each land cover type that gives the probability that the pixel
-is in that class.
+The model can then be used to predict values for all of the pixels. The resulting raster
+has one layer for each land cover type that gives the probability that the pixel is in
+that class.
 
 ```{code-cell} r
 # Generate the predictions for the whole map
 s2_class_probability <- predict(s2_silwood_10m, s2_class_model)
 
 # Plot 3 of the probability layers
-plot(s2_class_probability[[1:3]], nc=3)
+plot(s2_class_probability[[1:3]], nc = 3)
 ```
 
 We can convert it into a land cover map by assigning each pixel to the class where it
@@ -1453,8 +1545,11 @@ has the highest probability.
 s2_class_map <- which.max(s2_class_probability)
 
 # Assign level labels to the index codes.
-levels(s2_class_map) <- data.frame(id=1:7, class=names(s2_class_probability))
-plot(s2_class_map, col=carto_pal(7, "Safe"))
+levels(s2_class_map) <- data.frame(
+  id = 1:7,
+  class = names(s2_class_probability)
+)
+plot(s2_class_map, col = carto_pal(7, "Safe"))
 ```
 
 It is good practice to partition your training dataset to then test the accuracy of the
@@ -1474,24 +1569,23 @@ that can be used to generate a training data frame and then extend it with train
 for different classes.
 
 ```{code-block} r
-
 pick_training_sites <- function(category, df = NULL) {
-    #' Function to add training data locations by clicking on a displayed map.
-    #'
-    #' The function returns a data frame with the X and Y coordinates of the clicked
-    #' points and a category field giving the `category` label for with the points.
-    #' Press 'Escape' to finish collecting points and return a dataframe of coordinates.
-    #' The returned dataframe for one category can be passed back into the `df`
-    #' argument to append sites for a new category to the existing data.
+  #' Function to add training data locations by clicking on a displayed map.
+  #'
+  #' The function returns a data frame with the X and Y coordinates of the clicked
+  #' points and a category field giving the `category` label for with the points.
+  #' Press 'Escape' to finish collecting points and return a dataframe of coordinates.
+  #' The returned dataframe for one category can be passed back into the `df`
+  #' argument to append sites for a new category to the existing data.
 
-    # Pick the points from a plotted GIS map
-    xy <- draw("points", pch=4)
-    # Convert the selected coordinates to a dataframe and add the category label
-    new_data <- as.data.frame(crds(xy))
-    new_data$category <- category
+  # Pick the points from a plotted GIS map
+  xy <- draw("points", pch = 4)
+  # Convert the selected coordinates to a dataframe and add the category label
+  new_data <- as.data.frame(crds(xy))
+  new_data$category <- category
 
-    # Return the new_data appended to any existing data
-    return(rbind(df, new_data))
+  # Return the new_data appended to any existing data
+  return(rbind(df, new_data))
 }
 
 # Plot the image
@@ -1500,28 +1594,30 @@ plotRGB(silwood_aerial)
 # Build up the training set by clicking on the image and then pressing
 # "escape" to finish defining one class and to move onto the next category
 df <- pick_training_sites("Urban")
-df <- pick_training_sites("Grassland", df=df)
-df <- pick_training_sites("Water", df=df)
-df <- pick_training_sites("Silwood Lake", df=df)
-df <- pick_training_sites("Bare Ground", df=df)
-df <- pick_training_sites("Woodland", df=df)
-df <- pick_training_sites("Road", df=df)
+df <- pick_training_sites("Grassland", df = df)
+df <- pick_training_sites("Water", df = df)
+df <- pick_training_sites("Silwood Lake", df = df)
+df <- pick_training_sites("Bare Ground", df = df)
+df <- pick_training_sites("Woodland", df = df)
+df <- pick_training_sites("Road", df = df)
 
 # Export the data
-write.csv(df, "../data/spatial_methods/S2_classification_data.csv", row.names=FALSE)
+write.csv(
+  df,
+  "../data/spatial_methods/S2_classification_data.csv",
+  row.names = FALSE
+)
 ```
-
 :::
 
 ## Saving GIS files
 
 ```{code-cell} r
 :tags: [remove-cell]
-
 # Remove any existing data output folder rather than have to stick a load of
 # overwrite=TRUE arguments in the student facing text.
 if (dir.exists("outputs")) {
-  unlink("outputs", recursive=TRUE)
+  unlink("outputs", recursive = TRUE)
 }
 ```
 
@@ -1536,10 +1632,10 @@ setwd("outputs")
 
 ### Saving raster data
 
- We can write raster data out using the `terra::writeRaster` function. This
-function writes all the bands in the dataset out to a single file. The function uses the
-file suffix of the file name you provide to set the output format: there are lots of
-formats, but GeoTIFF is widely used and a good general choice.
+We can write raster data out using the `terra::writeRaster` function. This function
+writes all the bands in the dataset out to a single file. The function uses the file
+suffix of the file name you provide to set the output format: there are lots of formats,
+but GeoTIFF is widely used and a good general choice.
 
 ```{code-cell} r
 # Save the NDVI and EVI data
@@ -1558,13 +1654,13 @@ complex because file formats work in slightly different ways. The function has t
 main arguments:
 
 * `obj`: The `sf` object you want to write to a file.
-* `dsn`: The _data source name_ that usually gives a filename that the data will be
+* `dsn`: The *data source name* that usually gives a filename that the data will be
   written to.
-* `layer`: A _layer name_ within the data source that the data will be saved under. Not
+* `layer`: A *layer name* within the data source that the data will be saved under. Not
   all formats support multiple layers (e.g. shapefiles), so you do not always need to
   provide a layer name.
 
-There are many, _many_ vector file formats - see the help file on `sf::st_drivers()` and
+There are many, *many* vector file formats - see the help file on `sf::st_drivers()` and
 the output
 
 ```{code-cell} r
@@ -1577,8 +1673,16 @@ GeoPackage file.
 
 ```{code-cell} r
 # Save the VML to GPKG
-st_write(silwood_VML_roads, dsn="OS_VML_Silwood_NHM.gpkg", layer="silwood_VML_roads")
-st_write(silwood_VML_water, dsn="OS_VML_Silwood_NHM.gpkg", layer="silwood_VML_water")
+st_write(
+  silwood_VML_roads,
+  dsn = "OS_VML_Silwood_NHM.gpkg",
+  layer = "silwood_VML_roads"
+)
+st_write(
+  silwood_VML_water,
+  dsn = "OS_VML_Silwood_NHM.gpkg",
+  layer = "silwood_VML_water"
+)
 ```
 
 Although the Shapefile format is more widely known, the inconvience of having multiple
@@ -1589,7 +1693,7 @@ familiar to other users.
 
 ```{code-cell} r
 # Save the sensors as shapefile
-st_write(efn_sites, dsn="efn_sites.shp")
+st_write(efn_sites, dsn = "efn_sites.shp")
 ```
 
 We will also save our fractal network sites as BNG coordinates along with the LCM
@@ -1600,5 +1704,9 @@ file.
 # Merge habitat data to sf object using site name
 efn_sites <- merge(efn_sites, site_habitats)
 
-st_write(efn_sites, "Silwood_EFN_sites_habitat.csv", layer_options = "GEOMETRY=AS_XY")
+st_write(
+  efn_sites,
+  "Silwood_EFN_sites_habitat.csv",
+  layer_options = "GEOMETRY=AS_XY"
+)
 ```

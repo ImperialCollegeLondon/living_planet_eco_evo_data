@@ -1386,8 +1386,8 @@ plot(
 ```
 
 If you only want a summary statistic for the values of one raster within the classes of
-another categorical raster, the `terra::zonal` function to extract so-called 'zonal
-statistics' for each raster cateogory.
+another categorical raster, use the `terra::zonal` function to extract so-called 'zonal
+statistics' for each raster category.
 
 ```{code-cell} r
 # Extract the median EVI values for each LCM class

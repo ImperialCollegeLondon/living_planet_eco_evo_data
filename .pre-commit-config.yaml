@@ -15,7 +15,7 @@ repos:
     rev: v0.4.2
     hooks:
       - id: rumdl      # Lint only; add args [--fix] to auto-fix
-      - id: rumdl-fmt  # Pure format, exits 0 on violationsq
+      - id: rumdl-fmt  # Pure format, exits 0 on violations
   - repo: https://github.com/jolars/panache-pre-commit
     rev: v3.21.1  # use `pre-commit autoupdate` to bump
     hooks:

@@ -152,7 +152,7 @@ There are also various additional databases you can search such as the ‘nr’
 (non-redundant) database that contains finished protein sequences, swissprot that
 contains a subset of annotated protein sequences and the model organisms database
 
-Go to: <http://www.ncbi.nlm.nih.gov/blast/>
+<https://www.ncbi.nlm.nih.gov/blast/>
 
 Click on ‘protein blast' (blastp) Paste in the ‘FASTA’ protein sequence you have just
 created into the search box and run a blastp search against the model organisms database

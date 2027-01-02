@@ -56,7 +56,8 @@ the datasets.
   | Data gatherers                 | Is it clear who was involved in gathered each part of the data?                                                                                                                  |
   | Repetition of information      | Is any information in the categories provided more times than it’s needed?                                                                                                       |
 
-The table above is by no means an exhaustive list. So, if there's anything else you feel is missing from the metadata, please do record that.
+The table above is by no means an exhaustive list. So, if there's anything else you feel
+is missing from the metadata, please do record that.
 
 % TODO - THE LINK BELOW WILL NEED TO BE UPDATED FOR SUBSEQUENT YEARS
 Below, there links to 10 datasets taken from real published papers. In your groups you
